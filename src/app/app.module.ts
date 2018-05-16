@@ -1,18 +1,47 @@
 import { BrowserModule } from '@angular/platform-browser';
 import { NgModule } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 
 import { AppComponent } from './app.component';
+import { AppHomeComponent } from './HomeComponent/app.home.component';
+import { AppAboutComponent } from './AboutComponent/app.about.component';
+import { AppContactComponent } from './ContactComponent/app.contact.component';
+import { AppRouter } from './app.routing';
+
+import { PageComponent } from './page/page.component';
+import {MatCardModule} from '@angular/material/card';
+import {MatToolbarModule} from '@angular/material/toolbar';
+import {MatTabsModule} from '@angular/material/tabs';
+import {MatIconModule} from '@angular/material/icon';
+
+
+
+
 
 @NgModule({
   declarations: [
-    AppComponent
+    AppComponent,
+    AppAboutComponent,
+    AppContactComponent,
+    AppHomeComponent,
+    PageComponent,
+
   ],
   imports: [
     BrowserModule,
-    FormsModule
+    AppRouter,
+    MatCardModule,
+    MatToolbarModule,
+    MatTabsModule,
+    MatIconModule
   ],
   providers: [],
-  bootstrap: [AppComponent]
+  bootstrap: [AppComponent],
+  entryComponents:[
+    PageComponent,
+    AppHomeComponent,
+    AppContactComponent,
+    AppAboutComponent,
+
 })
+
 export class AppModule { }
