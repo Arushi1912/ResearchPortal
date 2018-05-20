@@ -10,7 +10,7 @@ import { PageComponent } from './page/page.component';
 
 
 const routes : Routes = [
-    { path:'', redirectTo:'/page', pathMatch:'full'},
+    { path:'', redirectTo:'/home', pathMatch:'full'},
     { path:'home', component:AppHomeComponent},
     { path:'about', component:AppAboutComponent },
     { path:'contact', component:AppContactComponent },

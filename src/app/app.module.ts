@@ -2,7 +2,7 @@ import { BrowserModule } from '@angular/platform-browser';
 import { NgModule } from '@angular/core';
 
 import { AppComponent } from './app.component';
-import { AppHomeComponent } from './HomeComponent/app.home.component';
+import { AppHomeComponent } from './HomeComponent/app.home.component'
 import { AppAboutComponent } from './AboutComponent/app.about.component';
 import { AppContactComponent } from './ContactComponent/app.contact.component';
 import { AppRouter } from './app.routing';
@@ -41,6 +41,7 @@ import {MatIconModule} from '@angular/material/icon';
     AppHomeComponent,
     AppContactComponent,
     AppAboutComponent,
+  ]
 
 })
 
