@@ -24,6 +24,8 @@ import {MatTabsModule} from '@angular/material/tabs';
 import {MatIconModule} from '@angular/material/icon';
 import {MatButtonModule} from '@angular/material/button';
 import {MatDialogModule} from '@angular/material/dialog';
+import { LoginDialogComponent } from './login-dialog/login-dialog.component';
+import { LoginDialogContentComponent } from './login-dialog/login-dialog-content/login-dialog-content.component';
 
 
 @NgModule({
@@ -33,6 +35,8 @@ import {MatDialogModule} from '@angular/material/dialog';
     AppContactComponent,
     AppHomeComponent,
     PageComponent,
+    LoginDialogComponent,
+    LoginDialogContentComponent,
 
   ],
   imports: [
@@ -57,6 +61,8 @@ import {MatDialogModule} from '@angular/material/dialog';
     AppHomeComponent,
     AppContactComponent,
     AppAboutComponent,
+    LoginDialogComponent,
+    LoginDialogContentComponent
   ]
 
 })
