@@ -1,10 +1,11 @@
 <body>
     <mat-toolbar color="primary">
       <span class ="title-center">The Research Portal </span>
+      <button mat-button>Login</button>
     </mat-toolbar>
 
 
-    <nav mat-tab-nav-bar >
+    <nav mat-tab-nav-bar *ngIf=isLoggedIn >
             <a mat-tab-link
                *ngFor="let routeLink of routeLinks; let i = index;"
                [routerLink]="routeLink.link"

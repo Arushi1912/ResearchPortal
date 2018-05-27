@@ -8,6 +8,7 @@ import { Router } from '@angular/router';
 export class AppComponent implements OnInit {
     routeLinks: any[];
     activeLinkIndex = -1;
+    isLoggedIn=true;
 constructor(private router: Router) {
         this.routeLinks = [
             {
@@ -29,5 +30,7 @@ ngOnInit(): void {
         this.router.events.subscribe((res) => {
             this.activeLinkIndex = this.routeLinks.indexOf(this.routeLinks.find(tab => tab.link === '.' + this.router.url));
         });
+        
     }
+
 }
