@@ -1,3 +1,7 @@
-<p>
-  page works!
-</p>
+
+    <p *ngIf="!authService.isLoggedIn()">
+      <a class="btn btn-lg btn-primary" href="" role="button" (click)="authService.logout()">Login</a>
+    </p>
+    <p *ngIf="authService.isLoggedIn()">
+      <a class="btn btn-lg btn-primary" href="" role="button" (click)="authService.logout()">Logout</a>
+    </p>

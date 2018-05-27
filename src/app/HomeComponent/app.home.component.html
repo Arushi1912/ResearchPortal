@@ -1,18 +1,57 @@
-<div class="a">
-  <mat-card class="example-card">
-      <mat-card-header>
-        <div mat-card-avatar class="example-header-image"></div>
-        <mat-card-title>
-         <h2>Connect teachers and students</h2>
-       </mat-card-title>
-       <mat-card-subtitle>
-         exclusively provided for MIT
-      </mat-card-subtitle>
-      </mat-card-header>
+    <mat-tab-group class="demo-tab-group">
+      <mat-tab label="Home">
+        <div class="a">
+          <mat-card class="example-card">
+              <mat-card-header>
+                <div mat-card-avatar class="example-header-image"></div>
+                <mat-card-title>
+                 <h2>Connect teachers and students</h2>
+               </mat-card-title>
+               <mat-card-subtitle>
+                 exclusively provided for MIT
+              </mat-card-subtitle>
+              </mat-card-header>
 
-      <mat-card-content>
-       Lorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsum
-      </mat-card-content>
+              <mat-card-content>
+               Lorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsum
+              </mat-card-content>
 
-       </mat-card>
-</div>
+               </mat-card>
+        </div>
+      </mat-tab>
+      <mat-tab label="About">
+        <div class="demo-tab-content">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla venenatis ante augue.
+          Phasellus volutpat neque ac dui mattis vulputate. Etiam consequat aliquam cursus.
+          In sodales pretium ultrices. Maecenas lectus est, sollicitudin consectetur felis nec,
+          feugiat ultricies mi. Aliquam erat volutpat. Nam placerat, tortor in ultrices porttitor,
+          orci enim rutrum enim, vel tempor sapien arcu a tellus.
+        </div>
+      </mat-tab>
+      <mat-tab label="Tab 3" disabled>
+        No content
+      </mat-tab>
+      <mat-tab label="Login">
+        <form name="userform" method="post" #formCtrl="ngForm">
+                        <h3 align="center">Login Form</h3>
+                        <div class="form-group">
+                          <label for="exampleInputEmail1">Email address</label>
+                          <input type="email" class="form-control" [(ngModel)]="user.email" name="email" placeholder="Email" required>
+                        </div>
+                        <div class="form-group">
+                          <label for="exampleInputPassword1">Password</label>
+                          <input type="password" class="form-control" [(ngModel)]="user.password" name="password" placeholder="Password" required>
+                        </div>
+
+                        <div class="form-group">
+                            <button type="buton" class="btn btn-primary btn-block" style="margin-bottom: 20px" (click)="signInWithEmail()" [disabled]="formCtrl.form.invalid">
+                              Login with Email
+                            </button>
+                        </div>
+
+
+
+                      </form>
+      </mat-tab>
+
+    </mat-tab-group>
