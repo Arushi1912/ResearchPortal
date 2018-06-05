@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { MatDialog } from '@angular/material';
+import { MatDialog, MatDialogConfig } from '@angular/material';
 import { LoginDialogContentComponent } from './login-dialog-content/login-dialog-content.component';
+import { AuthService } from '../services/auth.service';
 @Component({
   selector: 'app-login-dialog',
   templateUrl: './login-dialog.component.html',
@@ -8,15 +9,17 @@ import { LoginDialogContentComponent } from './login-dialog-content/login-dialog
 })
 export class LoginDialogComponent implements OnInit {
 
-  constructor(public dialog: MatDialog) { }
+  constructor(public dialog: MatDialog,public authService: AuthService) { }
 
   ngOnInit() {
   }
   openDialog(){
-    let dialogRef = this.dialog.open(LoginDialogContentComponent, {
-      width: '600px',
-      data: 'This text is passed into the dialog'
-    });
+    const dialogConfig = new MatDialogConfig();
+     dialogConfig.closeOnNavigation = true;
+     dialogConfig.autoFocus = true;
+     dialogConfig.hasBackdrop = true;
+     console.log('opened dialog')
+    let dialogRef = this.dialog.open(LoginDialogContentComponent, dialogConfig);
   }
 
 }

@@ -1,1 +1,3 @@
-    <button mat-raised-button (click)="openDialog()">Login</button>
+    <button mat-raised-button *ngIf="!authService.isLoggedIn()" (click)="openDialog()">Login</button>
+    <button mat-raised-button *ngIf="authService.isLoggedIn()" (click) = "authService.logout()">Logout</button>
+

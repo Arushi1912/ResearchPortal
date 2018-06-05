@@ -13,21 +13,15 @@ export class LoginDialogContentComponent implements OnInit {
     password: ''
   };
   constructor(private authService: AuthService, private router: Router,public dialog: MatDialog) { }
-
-  onClose(){
-    console.log("hello")
-  }
-  openDialog(){
-    let dialogRef = this.dialog.open(LoginDialogContentComponent, {
-      width: '600px',
-      data: 'This text is passed into the dialog'
-    });
+  closeDialog(){
+   this.dialog.closeAll()
   }
   signInWithEmail() {
 
     this.authService.signInRegular(this.user.email, this.user.password)
       .then((res) => {
         console.log('there is a response',res);
+        this.closeDialog()
         this.router.navigate(['page']);
       })
       .catch((err) => console.log('there has been an error ' + err));

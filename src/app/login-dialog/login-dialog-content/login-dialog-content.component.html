@@ -2,7 +2,6 @@
     <h2 mat-dialog-title> Login </h2>
     <mat-dialog-content>
        <form name="userform" method="post" #formCtrl="ngForm">
-                            <h3 align="center">Login Form</h3>
                             <div class="form-group">
                               <label for="exampleInputEmail1">Email address</label>
                               <input type="email" class="form-control" [(ngModel)]="user.email" name="email" placeholder="Email" required>
@@ -21,6 +20,9 @@
 
 
                           </form>
-                        </mat-dialog-content>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+      <button mat-raised-button color = "primary" mat-dialog-close> Close </button>
+    </mat-dialog-actions>
 
 </div>
