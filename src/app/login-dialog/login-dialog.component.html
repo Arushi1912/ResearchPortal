@@ -1,3 +1,7 @@
     <button mat-raised-button *ngIf="!authService.isLoggedIn()" (click)="openDialog()">Login</button>
-    <button mat-raised-button *ngIf="authService.isLoggedIn()" (click) = "authService.logout()">Logout</button>
-
+    <button  *ngIf="authService.isLoggedIn()" mat-button [matMenuTriggerFor]="menu">Menu</button>
+		<mat-menu #menu="matMenu">
+		  <button mat-menu-item>Dashboard</button>
+		  <button mat-menu-item (click) = "authService.logout()">Logout</button>
+		  <button mat-menu-item>Profile</button>
+		</mat-menu>

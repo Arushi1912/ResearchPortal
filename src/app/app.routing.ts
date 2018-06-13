@@ -1,9 +1,9 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
-import { AppHomeComponent } from './HomeComponent/app.home.component';
-import { AppAboutComponent } from './AboutComponent/app.about.component';
-import { AppContactComponent } from './ContactComponent/app.contact.component';
+import { AppHomeComponent } from './LandingPage/HomeComponent/app.home.component';
+import { AppAboutComponent } from './LandingPage/AboutComponent/app.about.component';
+import { AppContactComponent } from './LandingPage/ContactComponent/app.contact.component';
 import { PageComponent } from './page/page.component';
 
 import { AuthGuard } from './services/auth-guard.service';
@@ -20,7 +20,7 @@ const routes : Routes = [
 ];
 
 @NgModule({
-    imports : [ RouterModule.forRoot( routes ) ] ,
+    imports : [ RouterModule.forRoot( routes, {useHash: true} ) ] ,
     exports : [ RouterModule ]
 })
 
