@@ -30,7 +30,6 @@ import {MatDialogModule} from '@angular/material/dialog';
 import { LoginDialogComponent } from './login-dialog/login-dialog.component';
 import { LoginDialogContentComponent } from './login-dialog/login-dialog-content/login-dialog-content.component';
 import { NotFoundComponent } from './not-found/not-found.component';
-import { HeaderComponent } from './header/header.component';
 import { StudentDashboardComponent } from './Student/student-dashboard/student-dashboard.component';
 import { StudentProfileComponent } from './Student/student-profile/student-profile.component';
 import { OffersComponent } from './Student/offers/offers.component';
@@ -51,7 +50,6 @@ import { OfferStatusComponent } from './Teacher/offer-status/offer-status.compon
     LoginDialogComponent,
     LoginDialogContentComponent,
     NotFoundComponent,
-    HeaderComponent,
     StudentDashboardComponent,
     StudentProfileComponent,
     OffersComponent,
