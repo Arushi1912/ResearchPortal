@@ -26,7 +26,16 @@ import {MatButtonModule} from '@angular/material/button';
 import {MatDialogModule} from '@angular/material/dialog';
 import { LoginDialogComponent } from './login-dialog/login-dialog.component';
 import { LoginDialogContentComponent } from './login-dialog/login-dialog-content/login-dialog-content.component';
-
+import { NotFoundComponent } from './not-found/not-found.component';
+import { HeaderComponent } from './header/header.component';
+import { StudentDashboardComponent } from './Student/student-dashboard/student-dashboard.component';
+import { StudentProfileComponent } from './Student/student-profile/student-profile.component';
+import { OffersComponent } from './Student/offers/offers.component';
+import { AppliedOffersComponent } from './Student/applied-offers/applied-offers.component';
+import { TeacherDashboardComponent } from './Teacher/teacher-dashboard/teacher-dashboard.component';
+import { TeacherProfileComponent } from './Teacher/teacher-profile/teacher-profile.component';
+import { UploadOffersComponent } from './Teacher/upload-offers/upload-offers.component';
+import { OfferStatusComponent } from './Teacher/offer-status/offer-status.component';
 
 @NgModule({
   declarations: [
@@ -37,6 +46,16 @@ import { LoginDialogContentComponent } from './login-dialog/login-dialog-content
     PageComponent,
     LoginDialogComponent,
     LoginDialogContentComponent,
+    NotFoundComponent,
+    HeaderComponent,
+    StudentDashboardComponent,
+    StudentProfileComponent,
+    OffersComponent,
+    AppliedOffersComponent,
+    TeacherDashboardComponent,
+    TeacherProfileComponent,
+    UploadOffersComponent,
+    OfferStatusComponent
 
   ],
   imports: [
