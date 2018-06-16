@@ -22,7 +22,7 @@ export class LoginDialogContentComponent implements OnInit {
       .then((res) => {
         console.log('there is a response',res);
         this.closeDialog()
-        this.router.navigate(['page']);
+        this.router.navigate(['student']);
       })
       .catch((err) => console.log('there has been an error ' + err));
   }
