@@ -16,6 +16,8 @@ import { UploadOffersComponent } from './Teacher/upload-offers/upload-offers.com
 import { OfferStatusComponent } from './Teacher/offer-status/offer-status.component';
 
 import { AuthGuard } from './services/auth-guard.service';
+import { AuthGuardTeacher } from './services/auth-guard-teacher.service';
+import { AuthGuardStudent } from './services/auth-guard-student.service';
 
 const routes : Routes = [
     { path:'', redirectTo:'/home', pathMatch:'full'},
@@ -23,13 +25,13 @@ const routes : Routes = [
     { path:'about', component:AppAboutComponent },
     { path:'contact', component:AppContactComponent },
     { path:'page', canActivate: [AuthGuard], component: PageComponent},
-    { path:'student', children: [
+    { path:'student', canActivate: [AuthGuardStudent], children: [
     	{ path:'', component:StudentDashboardComponent },
         { path:'profile', component:StudentProfileComponent},
         { path:'offers', component:OffersComponent},
         { path:'applied-offers', component:AppliedOffersComponent}
     ]},
-    { path:'teacher', children: [
+    { path:'teacher', canActivate: [AuthGuardTeacher], children: [
         { path:'', component:TeacherDashboardComponent},
         { path:'profile', component: TeacherProfileComponent },
         { path:'offers', component: OfferStatusComponent },
