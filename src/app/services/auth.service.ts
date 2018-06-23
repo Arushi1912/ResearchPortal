@@ -46,16 +46,23 @@ isLoggedIn() {
       return this.isStudent;
     }
   }
+isStudentLoggedIn() {
+  if(this.isStudent == 'yes'){
+    return true;
+  }
+  else {
+    return false;
+  }
+}
 
-logout() {
-    this._firebaseAuth.auth.signOut()
-    .then((res) => this.router.navigate(['/']));
+  logout() {
+  console.log('trying to log out..')
+  this.userDetails = null;
+  this._firebaseAuth.auth.signOut()
+  .then((res) => this.router.navigate(['/page']));
   }
   signInRegular(email, password) {
-
    const credential = firebase.auth.EmailAuthProvider.credential( email, password );
-
-return this._firebaseAuth.auth.signInWithEmailAndPassword(email, password)
-
-}
+   return this._firebaseAuth.auth.signInWithEmailAndPassword(email, password);
+  }
 }

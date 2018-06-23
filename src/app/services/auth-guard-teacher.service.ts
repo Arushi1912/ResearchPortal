@@ -9,7 +9,7 @@ export class AuthGuardTeacher implements CanActivate {
 
     canActivate() {
 
-        if ( this.authService.isLoggedIn() === 'no' ) {
+        if ( !this.authService.isStudentLoggedIn() ) {
 
             return true;
 

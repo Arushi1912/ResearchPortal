@@ -24,8 +24,8 @@ const routes : Routes = [
     { path:'home', component:AppHomeComponent},
     { path:'about', component:AppAboutComponent },
     { path:'contact', component:AppContactComponent },
-    { path:'page', canActivate: [AuthGuard], component: PageComponent},
-    { path:'student', canActivate: [AuthGuardStudent], children: [
+    { path:'page', component: PageComponent},
+    { path:'student', canActivate: [AuthGuardStudent], canActivateChild: [AuthGuardStudent], children: [
     	{ path:'', component:StudentDashboardComponent },
         { path:'profile', component:StudentProfileComponent},
         { path:'offers', component:OffersComponent},

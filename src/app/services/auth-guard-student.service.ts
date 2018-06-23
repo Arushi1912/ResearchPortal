@@ -1,24 +1,26 @@
 import { AuthService } from './auth.service';
 import { Injectable } from '@angular/core';
-import { Router, CanActivate } from '@angular/router';
+import { Router, CanActivate, CanActivateChild } from '@angular/router';
 
 @Injectable()
-export class AuthGuardStudent implements CanActivate {
+export class AuthGuardStudent implements CanActivate, CanActivateChild {
 
     constructor(private router: Router, private authService: AuthService) { }
 
     canActivate() {
 
-        if ( this.authService.isLoggedIn() === 'yes' ) {
-
-            return true;
-
+        if ( this.authService.isStudentLoggedIn()) {
+        	return true;
         }
-
-        this.router.navigate(['/']);
-
-        return false;
-
+        else {
+        	this.router.navigate(['/']);
+        	return false;
+        }
     }
+    canActivateChild() {
+    console.log('checking child route access');
+    return true;
+  }
+
 
 }
