@@ -6,7 +6,7 @@ import { Router, CanActivate, CanActivateChild, ActivatedRouteSnapshot, RouterSt
 export class AuthGuardStudent implements CanActivate, CanActivateChild {
 
     constructor(private router: Router, public authService: AuthService) { }
-    canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<boolean> | Promise <boolean> {
+    canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot) {
         let url: string = state.url;
         let result = this.checkLogin(url);
         console.log('result is', result);
@@ -14,13 +14,13 @@ export class AuthGuardStudent implements CanActivate, CanActivateChild {
     }
     checkLogin(url: string): boolean {
         console.log('inside check login..');
-        var isStudent = localStorage.getItem('isStudent');
+        var isStudent = localStorage.getItem('isStudent') === 'true'? true: false;
         if(isStudent) {
             return true;
-        }   
-            this.authService.redirectUrl = url;
-            this.router.navigate(['page'])
+        }   this.router.navigate(['page']);
             return false;
+            
+            
         }
     
     canActivateChild(childRoute: ActivatedRouteSnapshot, state: RouterStateSnapshot): boolean {
