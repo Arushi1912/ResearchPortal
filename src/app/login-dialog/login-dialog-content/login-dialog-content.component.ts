@@ -14,17 +14,12 @@ export class LoginDialogContentComponent implements OnInit {
   };
   constructor(private authService: AuthService, private router: Router,public dialog: MatDialog) { }
   closeDialog(){
-   this.dialog.closeAll()
+   this.dialog.closeAll();
   }
-  signInWithEmail() {
 
-    this.authService.signInRegular(this.user.email, this.user.password)
-      .then((res) => {
-        console.log('there is a response',res);
-        this.closeDialog()
-        this.router.navigate(['/']);
-      })
-      .catch((err) => console.log('there has been an error ' + err));
+  signInWithEmail_() {
+    this.closeDialog();
+    this.authService.signInWithEmail(this.user.email,this.user.password)
   }
   ngOnInit() {
   }

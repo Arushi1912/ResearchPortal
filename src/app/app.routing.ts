@@ -15,7 +15,7 @@ import { TeacherProfileComponent } from './Teacher/teacher-profile/teacher-profi
 import { UploadOffersComponent } from './Teacher/upload-offers/upload-offers.component';
 import { OfferStatusComponent } from './Teacher/offer-status/offer-status.component';
 
-import { AuthGuard } from './services/auth-guard.service';
+// import { AuthGuard } from './services/auth-guard.service';
 import { AuthGuardTeacher } from './services/auth-guard-teacher.service';
 import { AuthGuardStudent } from './services/auth-guard-student.service';
 
@@ -31,7 +31,7 @@ const routes : Routes = [
         { path:'offers', component:OffersComponent},
         { path:'applied-offers', component:AppliedOffersComponent}
     ]},
-    { path:'teacher', canActivate: [AuthGuardTeacher], children: [
+    { path:'teacher', canActivate: [AuthGuardTeacher], canActivateChild: [AuthGuardTeacher], children: [
         { path:'', component:TeacherDashboardComponent},
         { path:'profile', component: TeacherProfileComponent },
         { path:'offers', component: OfferStatusComponent },
@@ -41,9 +41,9 @@ const routes : Routes = [
 
 
 ];
-
+//, {useHash: true} 
 @NgModule({
-    imports : [ RouterModule.forRoot( routes, {useHash: true} ) ] ,
+    imports : [ RouterModule.forRoot( routes) ] ,
     exports : [ RouterModule ]
 })
 

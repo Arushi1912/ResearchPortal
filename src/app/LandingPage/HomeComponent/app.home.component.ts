@@ -9,25 +9,8 @@ import { AuthService } from '../../services/auth.service';
 
 })
 export class AppHomeComponent implements OnInit {
-  user = {
-    email: '',
-    password: ''
-  };
-
   constructor(private authService: AuthService, private router: Router) {
   }
-
-
-    signInWithEmail() {
-
-      this.authService.signInRegular(this.user.email, this.user.password)
-        .then((res) => {
-          console.log('there is a response',res);
-          this.router.navigate(['page']);
-        })
-        .catch((err) => console.log('there has been an error ' + err));
-    }
-
 
 
   ngOnInit() {

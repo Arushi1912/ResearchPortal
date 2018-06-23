@@ -15,7 +15,7 @@ import { AngularFireModule } from 'angularfire2';
 import { AngularFireDatabaseModule } from 'angularfire2/database';
 import { AngularFireAuthModule } from 'angularfire2/auth';
 import { AuthService } from './services/auth.service';
-import { AuthGuard } from './services/auth-guard.service';
+//import { AuthGuard } from './services/auth-guard.service';
 import { AuthGuardTeacher } from './services/auth-guard-teacher.service';
 import { AuthGuardStudent } from './services/auth-guard-student.service';
 import { FormsModule } from '@angular/forms';
@@ -78,7 +78,7 @@ import { OfferStatusComponent } from './Teacher/offer-status/offer-status.compon
      AngularFireDatabaseModule,
      AngularFireAuthModule
   ],
-  providers: [AuthService,AuthGuard,AuthGuardTeacher,AuthGuardStudent],
+  providers: [AuthService,AuthGuardTeacher,AuthGuardStudent],
   bootstrap: [AppComponent],
   entryComponents:[
     PageComponent,
