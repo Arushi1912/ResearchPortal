@@ -30,7 +30,7 @@ import {MatDialogModule} from '@angular/material/dialog';
 
 import { LoginDialogComponent } from './components/loginDialog/login-dialog.component';
 import { LoginDialogContentComponent } from './components/loginDialog/login-dialog-content/login-dialog-content.component';
-import { NotFoundComponent } from './components/not-found/not-found.component';
+import { NotFoundComponent } from './components/notFound/not-found.component';
 import { StudentDashboardComponent } from './pages/Student/student-dashboard/student-dashboard.component';
 import { StudentProfileComponent } from './pages/Student/student-profile/student-profile.component';
 import { OffersComponent } from './pages/Student/offers/offers.component';

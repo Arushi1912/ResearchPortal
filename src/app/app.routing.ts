@@ -4,7 +4,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { AppHomeComponent } from './pages/landingPage/HomeComponent/app.home.component';
 import { AppAboutComponent } from './pages/landingPage/AboutComponent/app.about.component';
 import { AppContactComponent } from './pages/landingPage/ContactComponent/app.contact.component';
-import { NotFoundComponent } from './components/not-found/not-found.component';
+import { NotFoundComponent } from './components/notFound/not-found.component';
 import { StudentDashboardComponent } from './pages/Student/student-dashboard/student-dashboard.component';
 import { StudentProfileComponent } from './pages/Student/student-profile/student-profile.component';
 import { OffersComponent } from './pages/Student/offers/offers.component';
