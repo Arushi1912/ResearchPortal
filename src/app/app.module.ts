@@ -1,11 +1,10 @@
 import { BrowserModule } from '@angular/platform-browser';
 import { NgModule } from '@angular/core';
-import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { AppComponent } from './app.component';
-import { AppHomeComponent } from './LandingPage/HomeComponent/app.home.component'
-import { AppAboutComponent } from './LandingPage/AboutComponent/app.about.component';
-import { AppContactComponent } from './LandingPage/ContactComponent/app.contact.component';
-import { PageComponent } from './page/page.component';
+import { AppHomeComponent } from './pages/landingPage/HomeComponent/app.home.component'
+import { AppAboutComponent } from './pages/landingPage/AboutComponent/app.about.component';
+import { AppContactComponent } from './pages/landingPage/ContactComponent/app.contact.component';
 import { AppRouter } from './app.routing';
 
 
@@ -29,17 +28,17 @@ import {MatButtonModule} from '@angular/material/button';
 import {MatDialogModule} from '@angular/material/dialog';
 
 
-import { LoginDialogComponent } from './login-dialog/login-dialog.component';
-import { LoginDialogContentComponent } from './login-dialog/login-dialog-content/login-dialog-content.component';
-import { NotFoundComponent } from './not-found/not-found.component';
-import { StudentDashboardComponent } from './Student/student-dashboard/student-dashboard.component';
-import { StudentProfileComponent } from './Student/student-profile/student-profile.component';
-import { OffersComponent } from './Student/offers/offers.component';
-import { AppliedOffersComponent } from './Student/applied-offers/applied-offers.component';
-import { TeacherDashboardComponent } from './Teacher/teacher-dashboard/teacher-dashboard.component';
-import { TeacherProfileComponent } from './Teacher/teacher-profile/teacher-profile.component';
-import { UploadOffersComponent } from './Teacher/upload-offers/upload-offers.component';
-import { OfferStatusComponent } from './Teacher/offer-status/offer-status.component';
+import { LoginDialogComponent } from './components/loginDialog/login-dialog.component';
+import { LoginDialogContentComponent } from './components/loginDialog/login-dialog-content/login-dialog-content.component';
+import { NotFoundComponent } from './components/not-found/not-found.component';
+import { StudentDashboardComponent } from './pages/Student/student-dashboard/student-dashboard.component';
+import { StudentProfileComponent } from './pages/Student/student-profile/student-profile.component';
+import { OffersComponent } from './pages/Student/offers/offers.component';
+import { AppliedOffersComponent } from './pages/Student/applied-offers/applied-offers.component';
+import { TeacherDashboardComponent } from './pages/Teacher/teacher-dashboard/teacher-dashboard.component';
+import { TeacherProfileComponent } from './pages/Teacher/teacher-profile/teacher-profile.component';
+import { UploadOffersComponent } from './pages/Teacher/upload-offers/upload-offers.component';
+import { OfferStatusComponent } from './pages/Teacher/offer-status/offer-status.component';
 
 
 @NgModule({
@@ -48,7 +47,6 @@ import { OfferStatusComponent } from './Teacher/offer-status/offer-status.compon
     AppAboutComponent,
     AppContactComponent,
     AppHomeComponent,
-    PageComponent,
     LoginDialogComponent,
     LoginDialogContentComponent,
     NotFoundComponent,
@@ -81,7 +79,6 @@ import { OfferStatusComponent } from './Teacher/offer-status/offer-status.compon
   providers: [AuthService,AuthGuardTeacher,AuthGuardStudent],
   bootstrap: [AppComponent],
   entryComponents:[
-    PageComponent,
     AppHomeComponent,
     AppContactComponent,
     AppAboutComponent,

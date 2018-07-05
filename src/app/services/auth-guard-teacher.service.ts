@@ -18,7 +18,7 @@ export class AuthGuardTeacher implements CanActivate, CanActivateChild {
         if(isTeacher) {
             return true;
         }   
-            this.router.navigate(['page'])
+            this.router.navigate(['home'])
             return false;
         }
 

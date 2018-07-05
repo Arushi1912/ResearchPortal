@@ -17,7 +17,7 @@ export class AuthGuardStudent implements CanActivate, CanActivateChild {
         var isStudent = localStorage.getItem('isStudent') === 'true'? true: false;
         if(isStudent) {
             return true;
-        }   this.router.navigate(['page']);
+        }   this.router.navigate(['home']);
             return false;
             
             
