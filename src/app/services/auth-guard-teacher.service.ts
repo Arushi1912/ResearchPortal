@@ -1,4 +1,4 @@
-import { AuthService } from './auth.service';
+import { AuthService, UserType, localUserType } from './auth.service';
 import { Injectable } from '@angular/core';
 import { Router, CanActivate, CanActivateChild, ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
 
@@ -6,27 +6,27 @@ import { Router, CanActivate, CanActivateChild, ActivatedRouteSnapshot, RouterSt
 export class AuthGuardTeacher implements CanActivate, CanActivateChild {
 
     constructor(private router: Router, public authService: AuthService) { }
+
     canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot) {
         let url: string = state.url;
         let result = this.checkLogin(url);
         console.log('result is', result);
         return result;
     }
-  	 checkLogin(url: string): boolean {
+     
+    checkLogin(url: string): boolean {
         console.log('inside check login..');
-        var isTeacher = localStorage.getItem('isStudent') === 'false' ? true : false;
-        if(isTeacher) {
+        const userType = localUserType();
+        if(userType == UserType.Teacher) {
             return true;
         }   
-            this.router.navigate(['home'])
-            return false;
-        }
+        this.router.navigate(['home'])
+        return false;
+    }
 
     canActivateChild(childRoute: ActivatedRouteSnapshot, state: RouterStateSnapshot): boolean {
-    let url: string = state.url;
-    console.log('checking child route access');
-    return this.checkLogin(url);
-  }
-
-
+        let url: string = state.url;
+        console.log('checking child route access');
+        return this.checkLogin(url);
+    }
 }
