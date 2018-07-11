@@ -27,8 +27,8 @@ constructor(private _firebaseAuth: AngularFireAuth, private router: Router, priv
               let userData = action.payload.val() as UserData;
               console.log(user.uid);
               this.userType = (userData.isStudent) ? UserType.Student : UserType.Teacher;
-              this.router.navigate([routeTable(this.userType)]);
               localStorage.setItem('userType', this.userType);
+              this.router.navigate([routeTable(this.userType)]);
             })
           }
           else {
