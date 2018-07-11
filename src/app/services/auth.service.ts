@@ -6,106 +6,84 @@ import * as firebase from 'firebase/app';
 import { Observable, of } from 'rxjs';
 import { AngularFireDatabase } from 'angularfire2/database';
 
+export enum UserType {
+  Anonymous = 'Anonymous',
+  Student = 'Student',
+  Teacher = 'Teacher'
+}
+
 @Injectable()
 export class AuthService {
-  private user: Observable<firebase.User>;
-  private userDetails: firebase.User = null;
-   isStudent: boolean = false;
-   isTeacher: boolean = false;
-   redirectUrl: string;
+  private user: Observable<firebase.User | null>;
+  private userType: UserType = UserType.Anonymous;
 
 constructor(private _firebaseAuth: AngularFireAuth, private router: Router, private db: AngularFireDatabase) {
-      this.user = _firebaseAuth.authState;
-
-this.user.subscribe(
+  this.user = _firebaseAuth.authState;
+  this.user.subscribe(
         (user) => {
           if (user) {
-            this.userDetails = user;
-            const itemRef = this.db.object('/users');
+            const itemRef = this.db.object(`/users/${user.uid}`);
             itemRef.snapshotChanges().subscribe(action => {
-              const theRef = action.payload.val();
-              var isStudent = theRef[this.userDetails.uid].isStudent;
-         
-              var isTeacher = !theRef[this.userDetails.uid].isStudent;
-              localStorage.setItem('isStudent', isStudent);
-             // localStorage.setItem('isTeacher', isTeacher);
-              if(isStudent){
-                this.isStudent = true;
-                this.router.navigate(['/student'])
-              }
-              if(isStudent === false){
-               // localStorage.setItem('isTeacher', isTeacher);
-                this.router.navigate(['/teacher'])
-              }
+              let userData = action.payload.val() as UserData;
+              console.log(user.uid);
+              this.userType = (userData.isStudent) ? UserType.Student : UserType.Teacher;
+              localStorage.setItem('userType', this.userType);
+              this.router.navigate([routeTable(this.userType)]);
             })
           }
           else {
-            this.userDetails = null;
-            this.isStudent = null;
-
+            this.userType = UserType.Anonymous;
           }
         }
       );
   }
 
-isLoggedIn() {
-  if (this.userDetails == null ) {
-      return false;
-    } else {
-      return true;
-      // this.isStudent = true;
-      // console.log('this is isStudent = ',this.isStudent);
-      // if(this.redirectUrl) {
-      //   console.log('redirect url is..',this.redirectUrl);
-      //   this.router.navigate([this.redirectUrl]);
-      //   this.redirectUrl = null;
-      }
-    
-}
+  isLoggedIn(): boolean {
+    return this.userType != UserType.Anonymous
+  }
 
-signInWithEmail(email,password) {
-  console.log('email is',email)
-    this.signInRegular(email,password).then((res) => {
+  signInWithEmail(email: string, password: string): void {
+    console.log('email is', email)
+    this.signInRegular(email, password).then((res) => {
            localStorage.clear();
            console.log('response..');
       })
       .catch((err) => console.log('there has been an error ' + err));
   }
-  // setUserState(res){
-  
-  //         let user = res.user;
-  //         this.userDetails = user;
-  //         const itemRef = this.db.object('/users');
-  //           itemRef.snapshotChanges().subscribe(action => {
-  //             const theRef = action.payload.val();
-  //             var isStudent = theRef[this.userDetails.uid].isStudent;
-  //             localStorage.setItem('isStudent', isStudent);
-  //             if(isStudent)
-  //               this.router.navigate(['student']);
-  //             localStorage.setItem('isTeacher',isStudent);
-  //           })
- // }
-  goToRoute() {
-    var isStudent = localStorage.getItem('isStudent')
-    var isTeacher = localStorage.getItem('isTeacher')
-    if (isStudent) {
-      this.router.navigate['student'];
-    }
-    if (isTeacher) {
-      this.router.navigate['teacher'];
+
+  goToRoute(): void {
+    if (this.userType != UserType.Anonymous) {
+      this.router.navigate([routeTable(this.userType)])
     }
   }
+
   logout(): void {
     localStorage.clear();
-  console.log('trying to log out..')
-  this.userDetails = null;
-  this.isStudent = false;
-  this.isTeacher = false;
-  this._firebaseAuth.auth.signOut()
-  .then((res) => this.router.navigate(['/home']));
+    console.log('trying to log out..')
+    this.userType = UserType.Anonymous;
+    this._firebaseAuth.auth.signOut().then((res) => this.router.navigate(['/home']));
   }
-  signInRegular(email, password) {
+
+  signInRegular(email: string, password: string) {
    const credential = firebase.auth.EmailAuthProvider.credential( email, password );
    return this._firebaseAuth.auth.signInWithEmailAndPassword(email, password);
   }
+}
+
+export function localUserType(): UserType {
+  return UserType[(localStorage.getItem('userType') || UserType.Anonymous) as keyof typeof UserType]
+}
+
+interface UserData {
+  isStudent: boolean
+  //TODO: TypeScript needs to know the shape of the the database
+}
+
+function routeTable(userType: UserType): string {
+  if (userType == UserType.Teacher) {
+    return '/teacher';
+  } else if (userType == UserType.Student) {
+    return '/student';
+  }
+  return '/home';
 }
