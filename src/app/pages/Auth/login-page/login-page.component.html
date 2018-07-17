@@ -33,7 +33,7 @@
   	</mat-card>
 </div>
 <ng-template #resetPasswordContainer>
-	<mat-card>
+	<mat-card class="sent-email">
 		<mat-card-title>Reset Password</mat-card-title>
 		<mat-card *ngIf="resetEmail">
 			<p>
@@ -46,6 +46,7 @@
 				If you need further assistance, <a routerLink='/home'>contact us</a>.
 			</p>
 		</mat-card>
+		<p *ngIf="resetEmail"></p>
 		<mat-card-content>
 			<p>
 		      Please enter your email address below and we will send you instructions for setting a new password.
