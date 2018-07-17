@@ -90,4 +90,9 @@ export class LoginPageComponent implements OnInit {
     }
   }
 
+  home() {
+    this.router.navigate(['home'])
+  }
+
+
 }
