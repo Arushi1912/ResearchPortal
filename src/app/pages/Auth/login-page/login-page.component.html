@@ -1,0 +1,64 @@
+<div class="login-container" *ngIf="showLogin; else resetPasswordContainer">
+	<mat-card>
+		<mat-card-title>Log In</mat-card-title>
+
+		<mat-card-content>
+			<mat-form-field appearance="standard">
+    			<mat-label>Email</mat-label>
+    			<input #email matInput placeholder="username@domain.com" [formControl]="emailControl">
+    			<mat-hint>The email address asociated with your SLcM account</mat-hint>
+    			<mat-error *ngIf="emailControl.invalid">{{emailInvalidReason()}}</mat-error>
+  			</mat-form-field>
+  		</mat-card-content>
+
+		<mat-card-content>
+			<mat-form-field>
+				<input #password matInput placeholder="Password" [type]="hide ? 'password' : 'text'" [formControl]="passwordControl">
+		    	<mat-icon matSuffix (click)="hide = !hide">{{hide ? 'visibility' : 'visibility_off'}}</mat-icon>
+		    	<mat-error *ngIf="passwordControl.invalid">{{passwordInvalidReason()}}</mat-error>
+  			</mat-form-field>
+  		</mat-card-content>
+
+  		<mat-card-content>
+			<mat-checkbox [(ngModel)]="remember">Remember me</mat-checkbox>
+		</mat-card-content>
+
+		<mat-card-actions>
+			<button mat-button (click)="showLogin = false">Forgot password?</button>
+  			<button mat-raised-button color="primary" (click)="login(email.value, password.value)" style="float: right;">Log In</button>
+  		</mat-card-actions>
+  	</mat-card>
+</div>
+<ng-template #resetPasswordContainer>
+	<mat-card>
+		<mat-card-title>Reset Password</mat-card-title>
+		<mat-card *ngIf="resetEmail">
+			<p>
+				You entered <em>{{resetEmail}}</em>. If this email address is associated with your SLcM account, we will send a message with password reset instructions to this email address.
+			</p>
+			<p>
+				If you do not receive a password reset message, verify that you entered the correct email address, or check your spam folder.
+			</p>
+			<p>
+				If you need further assistance, <a routerLink='/home'>contact us</a>.
+			</p>
+		</mat-card>
+		<mat-card-content>
+			<p>
+		      Please enter your email address below and we will send you instructions for setting a new password.
+    		</p>
+		</mat-card-content>
+		<mat-card-content>
+			<mat-form-field appearance="standard">
+    			<mat-label>Email</mat-label>
+    			<input #email matInput placeholder="username@domain.com" [formControl]="emailControl">
+    			<mat-hint>The email address asociated with your SLcM account</mat-hint>
+    			<mat-error *ngIf="emailControl.invalid">{{emailInvalidReason()}}</mat-error>
+  			</mat-form-field>
+  		</mat-card-content>
+
+		<mat-card-actions align="center">
+  			<button mat-raised-button color="primary" (click)="resetPassword(email.value)">Reset my password</button>
+  		</mat-card-actions>
+  	</mat-card>
+</ng-template>
