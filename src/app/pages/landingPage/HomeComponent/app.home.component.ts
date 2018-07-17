@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import {MatCardModule} from '@angular/material/card';
 import { Router } from '@angular/router';
-import { AuthService } from '../../../services/auth.service';
 @Component({
   selector: 'app-home',
   templateUrl: './app.home.component.html',
@@ -9,7 +8,7 @@ import { AuthService } from '../../../services/auth.service';
 
 })
 export class AppHomeComponent implements OnInit {
-  constructor(private authService: AuthService, private router: Router) {
+  constructor(private router: Router) {
   }
 
 

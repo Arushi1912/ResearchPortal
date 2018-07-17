@@ -13,37 +13,36 @@ import { TeacherDashboardComponent } from './pages/Teacher/teacher-dashboard/tea
 import { TeacherProfileComponent } from './pages/Teacher/teacher-profile/teacher-profile.component';
 import { UploadOffersComponent } from './pages/Teacher/upload-offers/upload-offers.component';
 import { OfferStatusComponent } from './pages/Teacher/offer-status/offer-status.component';
+import { LoginPageComponent } from './pages/Auth/login-page/login-page.component';
+import { StudentGuard } from './guards/student.guard';
+import { TeacherGuard } from './guards/teacher.guard';
 
-// import { AuthGuard } from './services/auth-guard.service';
-import { AuthGuardTeacher } from './services/auth-guard-teacher.service';
-import { AuthGuardStudent } from './services/auth-guard-student.service';
-
-const routes : Routes = [
-    { path:'', redirectTo:'/home', pathMatch:'full'},
-    { path:'home', component:AppHomeComponent},
-    { path:'about', component:AppAboutComponent },
-    { path:'contact', component:AppContactComponent },
-    { path:'student', canActivate: [AuthGuardStudent], canActivateChild: [AuthGuardStudent], children: [
-    	{ path:'', component:StudentDashboardComponent },
-        { path:'profile', component:StudentProfileComponent},
-        { path:'offers', component:OffersComponent},
-        { path:'applied-offers', component:AppliedOffersComponent}
+const routes: Routes = [
+    { path: '', redirectTo: '/home', pathMatch: 'full'},
+    { path: 'home', component: AppHomeComponent},
+    { path: 'about', component: AppAboutComponent },
+    { path: 'contact', component: AppContactComponent },
+    { path: 'student', canActivate: [StudentGuard], children: [
+        { path: '', component: StudentDashboardComponent },
+        { path: 'profile', component: StudentProfileComponent},
+        { path: 'offers', component: OffersComponent},
+        { path: 'applied-offers', component: AppliedOffersComponent}
     ]},
-    { path:'teacher', canActivate: [AuthGuardTeacher], canActivateChild: [AuthGuardTeacher], children: [
-        { path:'', component:TeacherDashboardComponent},
-        { path:'profile', component: TeacherProfileComponent },
-        { path:'offers', component: OfferStatusComponent },
-        { path:'upload', component: UploadOffersComponent}
+    { path: 'teacher', canActivate: [TeacherGuard], children: [
+        { path: '', component: TeacherDashboardComponent},
+        { path: 'profile', component: TeacherProfileComponent },
+        { path: 'offers', component: OfferStatusComponent },
+        { path: 'upload', component: UploadOffersComponent}
     ]},
-    { path:'**', component:NotFoundComponent}
+    { path: 'login', component: LoginPageComponent },
+    { path: '**', component: NotFoundComponent}
 
 
 ];
-//, {useHash: true} 
+
 @NgModule({
-    
-    imports : [ RouterModule.forRoot(routes)] ,
+    imports : [ RouterModule.forRoot(routes, {useHash: true})] ,
     exports : [ RouterModule ]
 })
 
-export class AppRouter{ }
+export class AppRouter { }

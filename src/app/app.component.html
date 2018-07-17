@@ -1,21 +1,5 @@
-
-    <mat-toolbar color="primary">
-      <span class ="title-center">The Research Portal </span>
-       <app-login-dialog></app-login-dialog>
-    </mat-toolbar>
-
-<!--
-    <nav mat-tab-nav-bar *ngIf=isLoggedIn >
-            <a mat-tab-link
-               *ngFor="let routeLink of routeLinks; let i = index;"
-               [routerLink]="routeLink.link"
-               routerLinkActive="mat-tab-link-active"
-               #rla="routerLinkActive"
-               [active]="activeLinkIndex === i"
-               (click)="activeLinkIndex = i"
-               [routerLinkActiveOptions]="{exact: true}"
-            >
-                {{routeLink.label}}
-            </a>
-        </nav> -->
-    <router-outlet></router-outlet>
+<mat-toolbar color="primary">
+  <span class ="title-center">The Research Portal </span>
+  	<app-user-navigation></app-user-navigation>
+</mat-toolbar>
+<router-outlet></router-outlet>

@@ -1,89 +1,55 @@
 import { Injectable } from '@angular/core';
-import { Router } from "@angular/router";
-
-import { AngularFireAuth } from 'angularfire2/auth';
-import * as firebase from 'firebase/app';
-import { Observable, of } from 'rxjs';
+import { AngularFireAuth  } from 'angularfire2/auth';
 import { AngularFireDatabase } from 'angularfire2/database';
+import { Router } from '@angular/router';
+import { User } from 'firebase';
+import { Observable, of } from 'rxjs';
+import { map, switchMap } from 'rxjs/operators';
 
 export enum UserType {
-  Anonymous = 'Anonymous',
-  Student = 'Student',
-  Teacher = 'Teacher'
+  Anonymous, Student, Teacher
 }
 
-@Injectable()
+@Injectable({
+  providedIn: 'root'
+})
 export class AuthService {
-  private user: Observable<firebase.User | null>;
-  private userType: UserType = UserType.Anonymous;
+  private userType: Observable<UserType>;
 
-constructor(private _firebaseAuth: AngularFireAuth, private router: Router, private db: AngularFireDatabase) {
-  this.user = _firebaseAuth.authState;
-  this.user.subscribe(
-        (user) => {
-          if (user) {
-            const itemRef = this.db.object(`/users/${user.uid}`);
-            itemRef.snapshotChanges().subscribe(action => {
-              let userData = action.payload.val() as UserData;
-              console.log(user.uid);
-              this.userType = (userData.isStudent) ? UserType.Student : UserType.Teacher;
-              localStorage.setItem('userType', this.userType);
-              this.router.navigate([routeTable(this.userType)]);
-            })
-          }
-          else {
-            this.userType = UserType.Anonymous;
-          }
-        }
-      );
+  get loggedIn() {
+    return this.userType.pipe(map(userType => userType !== UserType.Anonymous));
   }
 
-  isLoggedIn(): boolean {
-    return this.userType != UserType.Anonymous
+  get student() {
+    return this.userType.pipe(map(userType => userType === UserType.Student));
   }
 
-  signInWithEmail(email: string, password: string): void {
-    console.log('email is', email)
-    this.signInRegular(email, password).then((res) => {
-           localStorage.clear();
-           console.log('response..');
-      })
-      .catch((err) => console.log('there has been an error ' + err));
+  get teacher() {
+    return this.userType.pipe(map(userType => userType === UserType.Teacher));
   }
 
-  goToRoute(): void {
-    if (this.userType != UserType.Anonymous) {
-      this.router.navigate([routeTable(this.userType)])
-    }
+  constructor(private afAuth: AngularFireAuth, private db: AngularFireDatabase, private router: Router) {
+    this.userType = this.afAuth.authState.pipe(switchMap((user) => {
+      if (user) {
+        return this.db.object(`/users/${user.uid}/isStudent`).valueChanges()
+                .pipe(map(student => student ? UserType.Student : UserType.Teacher));
+      } else {
+        return of(UserType.Anonymous);
+      }
+    }));
   }
 
-  logout(): void {
-    localStorage.clear();
-    console.log('trying to log out..')
-    this.userType = UserType.Anonymous;
-    this._firebaseAuth.auth.signOut().then((res) => this.router.navigate(['/home']));
+  guardHelper(allow: Observable<boolean>, url: string) {
+    return allow.pipe(map(isAllowed => {
+      if (!isAllowed) {
+        this.router.navigate(['login'], { queryParams: {redirectURL: url} });
+      }
+      return isAllowed;
+    }));
   }
 
-  signInRegular(email: string, password: string) {
-   const credential = firebase.auth.EmailAuthProvider.credential( email, password );
-   return this._firebaseAuth.auth.signInWithEmailAndPassword(email, password);
+  logout() {
+    this.afAuth.auth.signOut();
+    this.router.navigate(['']);
   }
-}
-
-export function localUserType(): UserType {
-  return UserType[(localStorage.getItem('userType') || UserType.Anonymous) as keyof typeof UserType]
-}
-
-interface UserData {
-  isStudent: boolean
-  //TODO: TypeScript needs to know the shape of the the database
-}
-
-function routeTable(userType: UserType): string {
-  if (userType == UserType.Teacher) {
-    return '/teacher';
-  } else if (userType == UserType.Student) {
-    return '/student';
-  }
-  return '/home';
 }
