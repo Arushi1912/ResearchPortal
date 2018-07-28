@@ -28,6 +28,8 @@ import {MatDialogModule} from '@angular/material/dialog';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatInputModule} from '@angular/material/input';
 import {MatCheckboxModule} from '@angular/material/checkbox';
+import {MatTableModule} from '@angular/material/table';
+
 
 import { NotFoundComponent } from './components/notFound/not-found.component';
 import { StudentDashboardComponent } from './pages/Student/student-dashboard/student-dashboard.component';
@@ -76,6 +78,7 @@ import { UserNavigationComponent } from './components/user-navigation/user-navig
     MatInputModule,
     MatFormFieldModule,
     MatCheckboxModule,
+    MatTableModule,
     ReactiveFormsModule,
     AngularFireModule.initializeApp(environment.firebase, 'angular-auth-firebase'),
     AngularFireDatabaseModule,

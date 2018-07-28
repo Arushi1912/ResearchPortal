@@ -1,0 +1,18 @@
+.mat-elevation-z8{
+	width:100%;
+}
+
+.container {
+    margin:  30px auto;
+    width: 1000px;
+}
+
+.container > div {
+    width: 50%;
+}
+.col1 {
+    float: left;
+}
+.col2 {
+    float: right;
+}

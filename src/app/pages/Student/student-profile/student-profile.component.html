@@ -1,3 +1,49 @@
 <p>
   student-profile works!
 </p>
+<div class="container">
+    <div class="col1">
+        <h3>Arsh Jain</h3>
+        <div class="image">
+            <img src="data:image/jpeg;base64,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">
+ 
+        </div>
+        <div class="change-password">
+            <button mat-button color="primary">Change Password</button>
+        </div>
+        <div class="edit-profile">
+            <button mat-button color="primary">Edit Profile</button>
+        </div>
+    </div>
+    <div class="col2">
+        <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+
+            <!-- Position Column -->
+            <ng-container matColumnDef="position">
+                <th mat-header-cell *matHeaderCellDef> No. </th>
+                <td mat-cell *matCellDef="let element"> {{element.position}} </td>
+            </ng-container>
+
+            <!-- Name Column -->
+            <ng-container matColumnDef="name">
+                <th mat-header-cell *matHeaderCellDef> Name </th>
+                <td mat-cell *matCellDef="let element"> {{element.name}} </td>
+            </ng-container>
+
+            <!-- Weight Column -->
+            <ng-container matColumnDef="weight">
+                <th mat-header-cell *matHeaderCellDef> Weight </th>
+                <td mat-cell *matCellDef="let element"> {{element.weight}} </td>
+            </ng-container>
+
+            <!-- Symbol Column -->
+            <ng-container matColumnDef="symbol">
+                <th mat-header-cell *matHeaderCellDef> Symbol </th>
+                <td mat-cell *matCellDef="let element"> {{element.symbol}} </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+    </div>
+</div>
