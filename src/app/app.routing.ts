@@ -23,7 +23,8 @@ const routes: Routes = [
     { path: 'about', component: AppAboutComponent },
     { path: 'contact', component: AppContactComponent },
     { path: 'student', canActivate: [StudentGuard], children: [
-        { path: '', component: StudentDashboardComponent },
+        { path: '', redirectTo: 'dashboard', pathMatch: 'full'},
+        { path: 'dashboard', component: StudentDashboardComponent},
         { path: 'profile', component: StudentProfileComponent},
         { path: 'offers', component: OffersComponent},
         { path: 'applied-offers', component: AppliedOffersComponent}

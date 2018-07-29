@@ -4,9 +4,7 @@ import { BrowserModule } from '@angular/platform-browser';
 import { NgModule } from '@angular/core';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { AppComponent } from './app.component';
-import { AppHomeComponent } from './pages/landingPage/HomeComponent/app.home.component';
-import { AppAboutComponent } from './pages/landingPage/AboutComponent/app.about.component';
-import { AppContactComponent } from './pages/landingPage/ContactComponent/app.contact.component';
+
 import { AppRouter } from './app.routing';
 
 
@@ -28,6 +26,7 @@ import {MatDialogModule} from '@angular/material/dialog';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatInputModule} from '@angular/material/input';
 import {MatCheckboxModule} from '@angular/material/checkbox';
+import {MatTableModule} from '@angular/material/table';
 
 import { NotFoundComponent } from './components/notFound/not-found.component';
 import { StudentDashboardComponent } from './pages/Student/student-dashboard/student-dashboard.component';
@@ -40,7 +39,12 @@ import { UploadOffersComponent } from './pages/Teacher/upload-offers/upload-offe
 import { OfferStatusComponent } from './pages/Teacher/offer-status/offer-status.component';
 import { LoginPageComponent } from './pages/Auth/login-page/login-page.component';
 import { UserNavigationComponent } from './components/user-navigation/user-navigation.component';
-
+import { DatatableComponent } from './components/datatable/datatable.component';
+import { AppHomeComponent } from './pages/landingPage/HomeComponent/app.home.component';
+import { AppAboutComponent } from './pages/landingPage/AboutComponent/app.about.component';
+import { AppContactComponent } from './pages/landingPage/ContactComponent/app.contact.component';
+//services
+import { OffersService } from './services/offers.service'; 
 
 @NgModule({
   declarations: [
@@ -58,7 +62,8 @@ import { UserNavigationComponent } from './components/user-navigation/user-navig
     UploadOffersComponent,
     OfferStatusComponent,
     LoginPageComponent,
-    UserNavigationComponent
+    UserNavigationComponent,
+    DatatableComponent
 
   ],
   imports: [
@@ -74,6 +79,7 @@ import { UserNavigationComponent } from './components/user-navigation/user-navig
     MatButtonModule,
     MatDialogModule,
     MatInputModule,
+    MatTableModule,
     MatFormFieldModule,
     MatCheckboxModule,
     ReactiveFormsModule,
@@ -81,7 +87,7 @@ import { UserNavigationComponent } from './components/user-navigation/user-navig
     AngularFireDatabaseModule,
     AngularFireAuthModule
   ],
-  providers: [],
+  providers: [OffersService],
   bootstrap: [AppComponent],
   entryComponents: [
     AppHomeComponent,
