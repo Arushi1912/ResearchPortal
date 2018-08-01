@@ -83,15 +83,15 @@ export class LoginPageComponent implements OnInit {
   resetPassword(email: string) {
     if (this.emailControl.valid) {
       this.afAuth.auth.sendPasswordResetEmail(email)
-      .then(_ => this.resetEmail = email)
-      .catch(error => console.log(`Error ${error.code}: ${error.message}`));
+      .catch(error => console.log(`Error ${error.code}: ${error.message}`))
+      .then(_ => this.resetEmail = email);
     } else {
       this.emailControl.markAsTouched();
     }
   }
 
   home() {
-    this.router.navigate(['home'])
+    this.router.navigate(['home']);
   }
 
 

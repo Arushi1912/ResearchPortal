@@ -1,5 +1,5 @@
 <div *ngIf = "loggedIn|async; else login">
-	<button mat-icon-button [matMenuTriggerFor]="appMenu" *ngIf="router.url != '/login'">
+	<button mat-icon-button [matMenuTriggerFor]="appMenu" *ngIf="!router.url.startsWith('/login')">
   		<mat-icon>account_circle</mat-icon>
 	</button>
 	<mat-menu #appMenu="matMenu">
@@ -10,5 +10,5 @@
 </div>
 
 <ng-template #login>
-	<button mat-raised-button routerLink="login" *ngIf="router.url != '/login'">Log In</button>
+	<button mat-raised-button routerLink="login" *ngIf="!router.url.startsWith('/login')">Log In</button>
 </ng-template>
