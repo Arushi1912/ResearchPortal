@@ -1,24 +1,22 @@
-<div>
-<h5> {{(offers$ | async)?.length }} Offers and 36 Professors </h5>
-</div>
 <div class="OffersTable">
-	<table class = "Offers_Table" mat-table [dataSource]="offers$" class="mat-elevation-z8">
+	<table class = "Offers_Table" mat-table [dataSource]="datatableSource" class="mat-elevation-z8">
 
 	  <!-- Position Column -->
 	  <ng-container matColumnDef="title">
 	    <th mat-header-cell *matHeaderCellDef> Title </th>
-	    <td mat-cell *matCellDef="let element"> <a routerLink="idofoffer"> {{element.title}} </a> </td>
+	    <td mat-cell *matCellDef="let element"> <div> <a style="color:purple" (click)="openDialog(element[0])"> {{element[1].title }} </a> </div> </td>
 	  </ng-container>
 
 	  <!-- Name Column -->
-	  <ng-container matColumnDef="desc">
-	    <th mat-header-cell *matHeaderCellDef> Description </th>
-	    <td mat-cell *matCellDef="let element"> {{element.desc}} </td>
-	  </ng-container>
-
 	   <ng-container matColumnDef="duration">
 	    <th mat-header-cell *matHeaderCellDef> Duration </th>
-	    <td mat-cell *matCellDef="let element"> {{element.duration}} </td>
+	    <td mat-cell *matCellDef="let element"> {{element[1].duration}} </td>
+	  </ng-container>
+
+
+	   <ng-container matColumnDef="prerequisites">
+	    <th mat-header-cell *matHeaderCellDef> Prerequisites  </th>
+	    <td mat-cell *matCellDef="let element"> {{element[1].prerequisites}} </td>
 	  </ng-container>
 	  
 
@@ -26,4 +24,11 @@
 	  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
 	  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
 	</table>
-</div>
+	</div>
+
+
+<ul>
+  <li>
+    <a [routerLink]="[ {outlets: { modal: 'login' } } ]">Login</a>
+  </li>
+</ul>

@@ -9,12 +9,8 @@ export interface IOffer {
 	title: string;
 	desc: string;
 	active: boolean;
-
-	// constructor(offerData) {
-	// 	this.title = offerData.title;
-	// 	this.description = offerData.description;
-	// 	this.active = offerData.active;
-	// }
+  duration: string;
+  prerequisites: string;
 }
 
 
@@ -33,7 +29,7 @@ export class OffersService {
   	// 		this.offers = offers
   	// 		return this.offers
   	// })
-  	return this.db.list<IOffer>('offers').valueChanges();
+  	return this.db.list<IOffer>('offers').snapshotChanges();
   }
   getBranches(){
   	return this.db.object('/branches').valueChanges()

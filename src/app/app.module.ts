@@ -44,7 +44,8 @@ import { AppHomeComponent } from './pages/landingPage/HomeComponent/app.home.com
 import { AppAboutComponent } from './pages/landingPage/AboutComponent/app.about.component';
 import { AppContactComponent } from './pages/landingPage/ContactComponent/app.contact.component';
 //services
-import { OffersService } from './services/offers.service'; 
+import { OffersService } from './services/offers.service';
+import { DetailOfferComponent } from './components/detail-offer/detail-offer.component'; 
 
 @NgModule({
   declarations: [
@@ -63,7 +64,8 @@ import { OffersService } from './services/offers.service';
     OfferStatusComponent,
     LoginPageComponent,
     UserNavigationComponent,
-    DatatableComponent
+    DatatableComponent,
+    DetailOfferComponent
 
   ],
   imports: [
