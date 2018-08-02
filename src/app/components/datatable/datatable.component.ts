@@ -1,10 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { OffersService, IOffer } from '../../services/offers.service';
+
 import {DetailOfferComponent} from '../detail-offer/detail-offer.component';
 import { Observable, of } from 'rxjs';
 import { map } from 'rxjs/operators';
 import {MatDialog, MatDialogConfig} from '@angular/material';
-
+import {MatPaginator, MatTableDataSource, MatSort} from '@angular/material';
 //interface for offers
 
 @Component({
@@ -16,18 +17,25 @@ export class DatatableComponent implements OnInit {
 	public offers$: Observable<IOffer[] | null> = of(null);
 	displayedColumns = ['title','duration', 'prerequisites'];
   offerKeyValues: Map<string, IOffer> = new Map();
-  detailOffer: {}
+  detailOffer={}
+  dataSource: MatTableDataSource<IOffer> 
 
-  get datatableSource() {
-    return Array.from(this.offerKeyValues.entries());
+
+  @ViewChild(MatPaginator) paginator!: MatPaginator;
+  @ViewChild(MatSort) sort: MatSort;
+
+  get dataTableLength() {
+    return this.offerKeyValues.size;
   }
 
   constructor(private Offers: OffersService, public dialog: MatDialog) { 
     this.fetchOfferKeys();
   }
 
-  public ngOnInit() {
-}
+  ngOnInit(): void {
+
+  }
+
   private fetchOfferKeys() {
     this.Offers.fetchOffers().subscribe(actions => {
       actions.forEach(action => {
@@ -35,18 +43,22 @@ export class DatatableComponent implements OnInit {
         const id = action.payload.key;
         this.offerKeyValues.set(id, value);
       });
-    });
+      this.dataSource = new MatTableDataSource<IOffer>(Array.from(this.offerKeyValues.entries()));
+      this.dataSource.paginator = this.paginator;
+      this.dataSource.sort = this.sort;
+    })
   }
   openDialog(offer: IOffer): void {
     const dialogConfig = new MatDialogConfig();
      dialogConfig.closeOnNavigation = true;
      dialogConfig.autoFocus = true;
      dialogConfig.hasBackdrop = true;
+     dialogConfig.maxWidth=500;
+     dialogConfig.maxHeight=500;
      this.detailOffer=this.getOfferDetail(offer);
      dialogConfig.data = {
       detailOffer: this.detailOffer
     };
-    console.log(this.detailOffer);
     let dialogRef = this.dialog.open(DetailOfferComponent, dialogConfig);
   }
 
@@ -55,11 +67,10 @@ export class DatatableComponent implements OnInit {
   }
   getOfferDetail(offer: IOffer) {
     var offer_detail = this.offerKeyValues.get(offer);
-    return offer_detail
+    return offer_detail;
 
-  }
-  detail(){
-  	console.log('i got clicked!');
   }
 
 }
+
+

@@ -27,6 +27,8 @@ import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatInputModule} from '@angular/material/input';
 import {MatCheckboxModule} from '@angular/material/checkbox';
 import {MatTableModule} from '@angular/material/table';
+import {MatPaginatorModule} from '@angular/material/paginator';
+import {MatSortModule} from '@angular/material/sort';
 
 import { NotFoundComponent } from './components/notFound/not-found.component';
 import { StudentDashboardComponent } from './pages/Student/student-dashboard/student-dashboard.component';
@@ -82,6 +84,8 @@ import { DetailOfferComponent } from './components/detail-offer/detail-offer.com
     MatDialogModule,
     MatInputModule,
     MatTableModule,
+    MatPaginatorModule,
+    MatSortModule,
     MatFormFieldModule,
     MatCheckboxModule,
     ReactiveFormsModule,
