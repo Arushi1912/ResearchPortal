@@ -16,7 +16,7 @@ export class DetailOfferComponent{
   constructor( private router : Router, public dialogRef: MatDialogRef<DetailOfferComponent>, @Inject(MAT_DIALOG_DATA) public data: any) {
 
   }
-  goToEnroll() {
+  goEnroll() {
   	this.router.navigate(['student/enroll',this.data.detailOffer.uid])
   }
     
