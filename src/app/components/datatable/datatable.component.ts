@@ -67,6 +67,7 @@ export class DatatableComponent implements OnInit {
   }
   getOfferDetail(offer: IOffer) {
     var offer_detail = this.offerKeyValues.get(offer);
+    offer_detail.uid=offer;
     return offer_detail;
 
   }

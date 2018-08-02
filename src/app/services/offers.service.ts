@@ -11,6 +11,7 @@ export interface IOffer {
 	active: boolean;
   duration: string;
   prerequisites: string;
+  uid: string;
 }
 
 

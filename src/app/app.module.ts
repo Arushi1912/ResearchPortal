@@ -31,6 +31,8 @@ import {MatPaginatorModule} from '@angular/material/paginator';
 import {MatSortModule} from '@angular/material/sort';
 
 import { NotFoundComponent } from './components/notFound/not-found.component';
+import { DetailOfferComponent } from './components/detail-offer/detail-offer.component';
+import { EnrollOfferComponent } from './pages/Student/enroll-offer/enroll-offer.component'; 
 import { StudentDashboardComponent } from './pages/Student/student-dashboard/student-dashboard.component';
 import { StudentProfileComponent } from './pages/Student/student-profile/student-profile.component';
 import { OffersComponent } from './pages/Student/offers/offers.component';
@@ -47,7 +49,7 @@ import { AppAboutComponent } from './pages/landingPage/AboutComponent/app.about.
 import { AppContactComponent } from './pages/landingPage/ContactComponent/app.contact.component';
 //services
 import { OffersService } from './services/offers.service';
-import { DetailOfferComponent } from './components/detail-offer/detail-offer.component'; 
+
 
 @NgModule({
   declarations: [
@@ -67,7 +69,8 @@ import { DetailOfferComponent } from './components/detail-offer/detail-offer.com
     LoginPageComponent,
     UserNavigationComponent,
     DatatableComponent,
-    DetailOfferComponent
+    DetailOfferComponent,
+    EnrollOfferComponent
 
   ],
   imports: [
