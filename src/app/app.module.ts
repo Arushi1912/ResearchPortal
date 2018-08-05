@@ -15,6 +15,7 @@ import { environment } from '../environments/environment';
 import { AngularFireModule } from 'angularfire2';
 import { AngularFireDatabaseModule } from 'angularfire2/database';
 import { AngularFireAuthModule } from 'angularfire2/auth';
+import { AngularFireStorageModule } from 'angularfire2/storage';
 import { FormsModule, FormControl, ReactiveFormsModule } from '@angular/forms';
 
 // material components
@@ -28,6 +29,11 @@ import {MatDialogModule} from '@angular/material/dialog';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatInputModule} from '@angular/material/input';
 import {MatCheckboxModule} from '@angular/material/checkbox';
+import {MatSelectModule} from '@angular/material/select';
+import {MatDatepickerModule} from '@angular/material/datepicker';
+import {MatMomentDateModule} from '@angular/material-moment-adapter';
+import {MatChipsModule} from '@angular/material/chips';
+import {MatAutocompleteModule} from '@angular/material';
 
 import { NotFoundComponent } from './components/notFound/not-found.component';
 import { StudentDashboardComponent } from './pages/Student/student-dashboard/student-dashboard.component';
@@ -40,6 +46,7 @@ import { UploadOffersComponent } from './pages/Teacher/upload-offers/upload-offe
 import { OfferStatusComponent } from './pages/Teacher/offer-status/offer-status.component';
 import { LoginPageComponent } from './pages/Auth/login-page/login-page.component';
 import { UserNavigationComponent } from './components/user-navigation/user-navigation.component';
+import { FileUploadComponent } from './components/file-upload/file-upload.component';
 
 
 @NgModule({
@@ -58,7 +65,8 @@ import { UserNavigationComponent } from './components/user-navigation/user-navig
     UploadOffersComponent,
     OfferStatusComponent,
     LoginPageComponent,
-    UserNavigationComponent
+    UserNavigationComponent,
+    FileUploadComponent,
 
   ],
   imports: [
@@ -76,11 +84,18 @@ import { UserNavigationComponent } from './components/user-navigation/user-navig
     MatInputModule,
     MatFormFieldModule,
     MatCheckboxModule,
+    MatSelectModule,
+    MatDatepickerModule,
+    MatMomentDateModule,
+    MatChipsModule,
+    MatAutocompleteModule,
     ReactiveFormsModule,
     AngularFireModule.initializeApp(environment.firebase, 'angular-auth-firebase'),
     AngularFireDatabaseModule,
-    AngularFireAuthModule
+    AngularFireAuthModule,
+    AngularFireStorageModule
   ],
+  exports: [MatMomentDateModule],
   providers: [],
   bootstrap: [AppComponent],
   entryComponents: [

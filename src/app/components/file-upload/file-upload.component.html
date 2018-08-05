@@ -1,0 +1,11 @@
+<mat-form-field>
+    <input #fileInput type=file [hidden]="true" (change)="onFileInput($event)" accept="application/pdf">
+    <input #fileName matInput placeholder="Select a file" (click)="fileInput.click()" readonly>
+	<button *ngIf="!hasFile" mat-button matSuffix mat-icon-button aria-label="Upload a file" (click)="fileInput.click()">
+	    <mat-icon>attach_file</mat-icon>
+	</button>
+	<button *ngIf="hasFile" mat-button matSuffix mat-icon-button aria-label="Remove file" (click)="clear()">
+	    <mat-icon>close</mat-icon>
+	</button>
+    <mat-hint>You may upload a PDF with more information about your project</mat-hint>
+</mat-form-field>
