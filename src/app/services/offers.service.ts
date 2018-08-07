@@ -14,6 +14,14 @@ export interface IOffer {
   uid: string;
 }
 
+export const DEFAULT_OFFER: IOffer = {
+  title: '',
+  desc: '',
+  active: false,
+  duration: '',
+  prerequisites: '',
+  uid: '' 
+}
 
 @Injectable({
   providedIn: 'root'
