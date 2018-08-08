@@ -237,7 +237,7 @@ export class UploadOffersComponent implements OnInit {
   submit(description: string, questionnaire: string): void {
     if (this.nameControl.valid && this.durationControl.valid && this.dateControl.valid
         && this.nPositionsControl.valid && this.fieldControl.valid) {
-    this.fieldToUID.pipe(
+    this.fieldToUID.pipe( first(),
       map(fieldToUID => this.fields.map(x => fieldToUID.get(x))
       .reduce((o, key) => ({...o, [key as string]: true}), {})))
       .subscribe(fields =>
@@ -256,14 +256,13 @@ export class UploadOffersComponent implements OnInit {
               teacherUID: tUID,
               title: this.nameControl.value,
             }).then(oUID => {
-                console.log(oUID);
                 if (this.pdf) {
-                  this.storage.ref(`offers/${oUID}/${this.pdf.name}`).put(this.pdf);
+                  this.storage.ref(`offers/${oUID.key}/${this.pdf.name}`).put(this.pdf);
                 }
                 // TODO: implement as cloud function
                 Object.keys(fields).forEach(field => {
                   const offerRef = this.db.object(`branches/${field}/offers`);
-                  offerRef.valueChanges().pipe(first(null, {})).subscribe(data => offerRef.update({...data, [oUID as string]: true}));
+                  offerRef.valueChanges().pipe(first(null, {})).subscribe(data => offerRef.update({...data, [oUID.key as string]: true}));
                   const teacherRef = this.db.object(`branches/${field}/teachers`);
                   teacherRef.valueChanges().pipe(first(null, {})).subscribe(data => {
                     if (!(data || {}).hasOwnProperty(tUID || 'FATAL_ERROR_IN_UPLOAD_OFFER')) {
