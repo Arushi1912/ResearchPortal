@@ -27,6 +27,7 @@ export const DATE_FORMAT = {
 const VALID_STYLE = { };
 const INVALID_STYLE = { backgroundColor: '#F44336', color: '#FFFFFF' };
 
+
 @Component({
   selector: 'app-upload-offers',
   templateUrl: './upload-offers.component.html',
@@ -73,46 +74,33 @@ export class UploadOffersComponent implements OnInit {
     private authService: AuthService, private storage: AngularFireStorage) {
     adapter.setLocale('en-gb');
 
-    this.allFields = db.list<BranchData>('branches').valueChanges().pipe(
-                        map(branches => branches.map(branch => branch.name))
-                      );
-
     this.fieldToUID = db.list('branches').snapshotChanges().pipe(
       map(branches => new Map(branches.map(
-        branch => [(branch.payload.val() as BranchData).name, branch.payload.key || ''] as [string, string]
+        branch => [(branch.payload.val() as BranchData).name.toLowerCase(), branch.payload.key || ''] as [string, string]
         ))));
 
-    this.filteredFields = this.fieldControl.valueChanges.pipe(
-      startWith(null),
-      switchMap(
-        (partial: string | null) =>
-          this.allFields.pipe(
-            map(branches => branches.filter(
-                branch =>
-                branch.includes((partial || '').toUpperCase()) && !this.fields.includes(branch)
-              )
-            )
-          )
-      )
-    );
+    this.allFields = this.fieldToUID.pipe(map(branches => Array.from(branches.keys())));
+
+    this.filteredFields = this.tagFilter(this.fieldControl, this.allFields, this.fields);
 
     this.allPrereqs = db.list<OfferData>('offers').valueChanges().pipe(
       map(offers => [].concat.apply([], offers.map(offer => offer.prerequisites.toLowerCase().split(/\s*,\s*/))))
     );
 
-    this.filteredPrereqs = this.prereqControl.valueChanges.pipe(
+    this.filteredPrereqs = this.tagFilter(this.prereqControl, this.allPrereqs, this.prereqs);
+  }
+
+  private tagFilter(control: FormControl, collection: Observable<string[]>, ignore: string[]) {
+    return control.valueChanges.pipe(
       startWith(null),
-      switchMap(
-        (partial: string | null) =>
-          this.allPrereqs.pipe(
-            map(prereqs => prereqs.filter(
-                prereq =>
-                prereq.includes((partial || '').toLowerCase()) && !this.prereqs.includes(prereq)
-              )
-            )
-          )
+      switchMap(_partial => {
+        const partial = (_partial || '').toLowerCase();
+        return collection.pipe(map(
+          collectionRef => collectionRef.filter(item => item.includes(partial) && !ignore.includes(item))
+        ));
+      }
       )
-    );
+    )
   }
 
   dateFilter(m: moment.Moment): boolean {
@@ -188,7 +176,7 @@ export class UploadOffersComponent implements OnInit {
 
   addField(event: MatChipInputEvent): void {
     if ((event.value || '').trim()) {
-      const f = event.value.trim().toUpperCase();
+      const f = event.value.trim().toLowerCase();
       this.fields.push(f);
       this.validFieldObservable(f).subscribe(valid => {
         if (!valid) {
@@ -209,12 +197,17 @@ export class UploadOffersComponent implements OnInit {
   }
 
   private selectHelper(event: MatAutocompleteSelectedEvent, A: string[], elem: ElementRef, control: FormControl): void {
-    A.push(event.option.viewValue);
+    A.push(event.option.viewValue.trim());
     this.resetHelper(elem, control);
   }
 
   selectedField(event: MatAutocompleteSelectedEvent): void {
     this.selectHelper(event, this.fields, this.fieldInput, this.fieldControl);
+    setTimeout(() => {
+      if (this.invalidFields.length > 0) {
+        this.fieldControl.setErrors({'invalidField': this.invalidFields});
+      }
+    }, 200);
   }
 
   selectedPrereq(event: MatAutocompleteSelectedEvent): void {
@@ -263,9 +256,21 @@ export class UploadOffersComponent implements OnInit {
               teacherUID: tUID,
               title: this.nameControl.value,
             }).then(oUID => {
+                console.log(oUID);
                 if (this.pdf) {
                   this.storage.ref(`offers/${oUID}/${this.pdf.name}`).put(this.pdf);
                 }
+                // TODO: implement as cloud function
+                Object.keys(fields).forEach(field => {
+                  const offerRef = this.db.object(`branches/${field}/offers`);
+                  offerRef.valueChanges().pipe(first(null, {})).subscribe(data => offerRef.update({...data, [oUID as string]: true}));
+                  const teacherRef = this.db.object(`branches/${field}/teachers`);
+                  teacherRef.valueChanges().pipe(first(null, {})).subscribe(data => {
+                    if (!(data || {}).hasOwnProperty(tUID || 'FATAL_ERROR_IN_UPLOAD_OFFER')) {
+                      teacherRef.update({...data, [tUID as string]: true});
+                    }
+                  });
+                });
               })
         )
       );
@@ -284,3 +289,5 @@ interface BranchData {
 interface OfferData {
   prerequisites: string;
 }
+
+type ChildData = {[key: string]: any};

@@ -40,7 +40,7 @@ export class AuthService {
     }));
   }
 
-  get uid(): Observable<String | null> {
+  get uid(): Observable<string | null> {
     return this.afAuth.authState.pipe(map(user => user ? user.uid : null));
   }
 

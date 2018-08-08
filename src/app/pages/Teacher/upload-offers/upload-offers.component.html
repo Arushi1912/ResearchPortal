@@ -25,7 +25,8 @@
                     [matChipInputFor]="fieldList"
                     [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
                     [matChipInputAddOnBlur]="fieldAddOnBlur"
-                    (matChipInputTokenEnd)="addField($event)">
+                    (matChipInputTokenEnd)="addField($event)"
+                    (change)="revalidate($event)">
             </mat-chip-list>
             <mat-autocomplete #fieldAuto="matAutocomplete" (optionSelected)="selectedField($event)">
                 <mat-option *ngFor="let field of filteredFields | async" [value]="field">
