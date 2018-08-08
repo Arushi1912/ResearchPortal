@@ -10,6 +10,7 @@ import { AppContactComponent } from './pages/landingPage/ContactComponent/app.co
 import { AppRouter } from './app.routing';
 
 
+
 // firebase config and authentication
 import { environment } from '../environments/environment';
 import { AngularFireModule } from 'angularfire2';
@@ -28,6 +29,8 @@ import {MatDialogModule} from '@angular/material/dialog';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatInputModule} from '@angular/material/input';
 import {MatCheckboxModule} from '@angular/material/checkbox';
+import {MatSidenavModule} from '@angular/material/sidenav';
+import {MatListModule} from '@angular/material/list';
 
 import { NotFoundComponent } from './components/notFound/not-found.component';
 import { StudentDashboardComponent } from './pages/Student/student-dashboard/student-dashboard.component';
@@ -40,6 +43,7 @@ import { UploadOffersComponent } from './pages/Teacher/upload-offers/upload-offe
 import { OfferStatusComponent } from './pages/Teacher/offer-status/offer-status.component';
 import { LoginPageComponent } from './pages/Auth/login-page/login-page.component';
 import { UserNavigationComponent } from './components/user-navigation/user-navigation.component';
+import { SidenavComponent } from './components/sidenav/sidenav.component';
 
 
 @NgModule({
@@ -58,8 +62,8 @@ import { UserNavigationComponent } from './components/user-navigation/user-navig
     UploadOffersComponent,
     OfferStatusComponent,
     LoginPageComponent,
-    UserNavigationComponent
-
+    UserNavigationComponent,
+    SidenavComponent,
   ],
   imports: [
     BrowserModule,
@@ -76,6 +80,9 @@ import { UserNavigationComponent } from './components/user-navigation/user-navig
     MatInputModule,
     MatFormFieldModule,
     MatCheckboxModule,
+    MatCheckboxModule,
+    MatSidenavModule,
+    MatListModule,
     ReactiveFormsModule,
     AngularFireModule.initializeApp(environment.firebase, 'angular-auth-firebase'),
     AngularFireDatabaseModule,
