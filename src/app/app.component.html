@@ -1,9 +1,13 @@
 <mat-toolbar color="primary">
   <span class ="title-center">The Research Portal </span>
   	<app-user-navigation></app-user-navigation>
+  	
 </mat-toolbar>
-<app-sidenav></app-sidenav>
+<app-sidenav> </app-sidenav>
+<router-outlet> </router-outlet>
+
+<!-- <app-sidenav></app-sidenav>
 <div *ngIf = "loggedIn|async; else logg"></div>
 <ng-template #logg>
 	<router-outlet></router-outlet>
-</ng-template>
+</ng-template> -->
