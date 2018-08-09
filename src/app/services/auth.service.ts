@@ -15,7 +15,6 @@ export enum UserType {
 })
 export class AuthService {
   userType: Observable<UserType>;
-
   get loggedIn(): Observable<boolean> {
     return this.userType.pipe(map(userType => userType !== UserType.Anonymous));
   }
