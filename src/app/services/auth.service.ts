@@ -14,7 +14,7 @@ export enum UserType {
   providedIn: 'root'
 })
 export class AuthService {
-  private userType: Observable<UserType>;
+  public userType: Observable<UserType>;
 
   get loggedIn() {
     return this.userType.pipe(map(userType => userType !== UserType.Anonymous));
