@@ -6,7 +6,7 @@ import { auth as fireAuth } from 'firebase';
 import { AuthService } from '../../../services/auth.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Observable, of } from 'rxjs';
-import { map, switchMap } from 'rxjs/operators';
+import { map, switchMap, first } from 'rxjs/operators';
 
 @Component({
   selector: 'app-login-page',
@@ -37,8 +37,7 @@ export class LoginPageComponent implements OnInit {
 
         this.afAuth.auth.signInWithEmailAndPassword(email, password)
           .then(credential =>  this.redirectURL
-            .pipe(switchMap(url => url ? of(url) : this.auth.student
-              .pipe(map( student => student ? 'student' : 'teacher'))))
+            .pipe(switchMap(url => url ? of(url) : this.auth.redirectURL), first())
             .subscribe(url => this.router.navigate([url]))
           )
           .catch((error: FirebaseError) => {
