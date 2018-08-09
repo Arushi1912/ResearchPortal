@@ -14,24 +14,39 @@ export enum UserType {
   providedIn: 'root'
 })
 export class AuthService {
-  public userType: Observable<UserType>;
-
-  get loggedIn() {
+  userType: Observable<UserType>;
+  get loggedIn(): Observable<boolean> {
     return this.userType.pipe(map(userType => userType !== UserType.Anonymous));
   }
 
-  get student() {
+  get student(): Observable<boolean> {
     return this.userType.pipe(map(userType => userType === UserType.Student));
   }
 
-  get teacher() {
+  get teacher(): Observable<boolean> {
     return this.userType.pipe(map(userType => userType === UserType.Teacher));
   }
 
-  constructor(private afAuth: AngularFireAuth, private db: AngularFireDatabase, private router: Router) {
+  get redirectURL(): Observable<string> {
+    return this.userType.pipe(map(userType => {
+      if (userType === UserType.Student) {
+        return 'student';
+      } else if (userType === UserType.Teacher) {
+        return 'teacher';
+      } else {
+        return 'home';
+      }
+    }));
+  }
+
+  get uid(): Observable<string | null> {
+    return this.afAuth.authState.pipe(map(user => user ? user.uid : null));
+  }
+
+  constructor(private afAuth: AngularFireAuth, db: AngularFireDatabase, private router: Router) {
     this.userType = this.afAuth.authState.pipe(switchMap((user) => {
       if (user) {
-        return this.db.object(`/users/${user.uid}/isStudent`).valueChanges()
+        return db.object(`/users/${user.uid}/isStudent`).valueChanges()
                 .pipe(map(student => student ? UserType.Student : UserType.Teacher));
       } else {
         return of(UserType.Anonymous);
@@ -39,7 +54,7 @@ export class AuthService {
     }));
   }
 
-  guardHelper(allow: Observable<boolean>, url: string) {
+  guardHelper(allow: Observable<boolean>, url: string): Observable<boolean> {
     return allow.pipe(map(isAllowed => {
       if (!isAllowed) {
         this.router.navigate(['login'], { queryParams: {redirectURL: url} });
@@ -48,8 +63,9 @@ export class AuthService {
     }));
   }
 
-  logout() {
+  logout(): void {
     this.afAuth.auth.signOut();
-    this.router.navigate(['']);
+    this.router.navigate(['home']);
   }
+
 }

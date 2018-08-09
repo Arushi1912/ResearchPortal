@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { AuthService } from '../../services/auth.service';
+import { AuthService, UserType } from '../../services/auth.service';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
-import { map } from 'rxjs/operators';
+import { first } from 'rxjs/operators';
 
 @Component({
   selector: 'app-user-navigation',
@@ -20,7 +20,7 @@ export class UserNavigationComponent implements OnInit {
   }
 
   dashboard() {
-    this.auth.student.pipe(map(student => student ? 'student' : 'teacher')).subscribe(url => this.router.navigate([url]));
+    this.auth.redirectURL.pipe(first()).subscribe(url => this.router.navigate([url]));
   }
 
 }
