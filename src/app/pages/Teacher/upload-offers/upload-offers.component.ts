@@ -100,7 +100,7 @@ export class UploadOffersComponent implements OnInit {
         ));
       }
       )
-    )
+    );
   }
 
   dateFilter(m: moment.Moment): boolean {
@@ -289,4 +289,6 @@ interface OfferData {
   prerequisites: string;
 }
 
-type ChildData = {[key: string]: any};
+interface ChildData {
+  [key: string]: any;
+}
