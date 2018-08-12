@@ -1,0 +1,20 @@
+table {
+	width: 100%;
+	text-align: center;
+}
+
+.mat-column-title {
+  width: 40%;
+}
+
+.mat-column-fields {
+  width: 40%;
+}
+
+.mat-column-responses {
+  width: 5%;
+}
+
+.mat-column-deadline {
+  width: 15%;
+}

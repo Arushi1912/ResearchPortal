@@ -13,5 +13,4 @@ export const environment = {
         storageBucket: 'researchportal-d4766.appspot.com',
         messagingSenderId: '783445932099'
   }
-
 };
