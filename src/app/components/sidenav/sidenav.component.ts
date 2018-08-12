@@ -32,7 +32,7 @@ const STUDENT_ENTRIES = [
 
 const TEACHER_ENTRIES = [
         {
-          name: 'Applications Due',
+          name: 'Applications due',
           link: './teacher/upload',
           icon: 'view_list'
         },
