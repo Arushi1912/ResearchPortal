@@ -1,4 +1,4 @@
-<table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+<div class="mat-elevation-z8"><table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
 	<ng-container matColumnDef="title">
 		<th mat-header-cell *matHeaderCellDef> Name </th>
 		<td mat-cell *matCellDef="let row">{{row.title}}</td>
@@ -7,9 +7,7 @@
 	<ng-container matColumnDef="fields">
 		<th mat-header-cell *matHeaderCellDef> Fields </th>
 		<td mat-cell *matCellDef="let row">
-			<mat-list>
-				<mat-list-item *ngFor="let field of row.fields">{{field|async}}</mat-list-item>
-			</mat-list>
+			<mat-label *ngFor="let field of row.fields">{{field|async}}<br></mat-label>
 		</td>
 	</ng-container>
 
@@ -33,4 +31,4 @@
 	<tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
 </table>
 
-<mat-paginator [length]="2" [pageSize]="1"></mat-paginator>
+<mat-paginator [pageSizeOptions]="[1, 5, 10, 25, 100]"></mat-paginator>

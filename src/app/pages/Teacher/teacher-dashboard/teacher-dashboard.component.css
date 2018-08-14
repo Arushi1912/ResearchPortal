@@ -1,6 +1,6 @@
-table {
-	width: 100%;
-	text-align: center;
+.mat-table {
+	width: 50%;
+	/*text-align: center;*/
 }
 
 .mat-column-title {
@@ -17,4 +17,8 @@ table {
 
 .mat-column-deadline {
   width: 15%;
+}
+
+.mat-header-cell {
+	/*text-align: center;*/
 }
