@@ -18,6 +18,7 @@ import { LoginPageComponent } from './pages/Auth/login-page/login-page.component
 import { DetailOfferComponent } from './components/detail-offer/detail-offer.component'; 
 import { StudentGuard } from './guards/student.guard';
 import { TeacherGuard } from './guards/teacher.guard';
+import { SidenavComponent } from './components/sidenav/sidenav.component';
 
 const routes: Routes = [
     { path: '', redirectTo: '/home', pathMatch: 'full'},

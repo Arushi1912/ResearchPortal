@@ -8,11 +8,13 @@ import { AppComponent } from './app.component';
 import { AppRouter } from './app.routing';
 
 
+
 // firebase config and authentication
 import { environment } from '../environments/environment';
 import { AngularFireModule } from 'angularfire2';
 import { AngularFireDatabaseModule } from 'angularfire2/database';
 import { AngularFireAuthModule } from 'angularfire2/auth';
+import { AngularFireStorageModule } from 'angularfire2/storage';
 import { FormsModule, FormControl, ReactiveFormsModule } from '@angular/forms';
 
 // material components
@@ -29,6 +31,16 @@ import {MatCheckboxModule} from '@angular/material/checkbox';
 import {MatTableModule} from '@angular/material/table';
 import {MatPaginatorModule} from '@angular/material/paginator';
 import {MatSortModule} from '@angular/material/sort';
+
+import {MatSidenavModule} from '@angular/material/sidenav';
+import {MatListModule} from '@angular/material/list';
+
+import {MatSelectModule} from '@angular/material/select';
+import {MatDatepickerModule} from '@angular/material/datepicker';
+import {MatMomentDateModule} from '@angular/material-moment-adapter';
+import {MatChipsModule} from '@angular/material/chips';
+import {MatAutocompleteModule} from '@angular/material';
+
 
 import { NotFoundComponent } from './components/notFound/not-found.component';
 import { DetailOfferComponent } from './components/detail-offer/detail-offer.component';
@@ -50,6 +62,11 @@ import { AppContactComponent } from './pages/landingPage/ContactComponent/app.co
 //services
 import { OffersService } from './services/offers.service';
 
+import { SidenavComponent } from './components/sidenav/sidenav.component';
+
+import { FileUploadComponent } from './components/file-upload/file-upload.component';
+
+
 
 @NgModule({
   declarations: [
@@ -70,8 +87,9 @@ import { OffersService } from './services/offers.service';
     UserNavigationComponent,
     DatatableComponent,
     DetailOfferComponent,
-    EnrollOfferComponent
-
+    EnrollOfferComponent,
+    SidenavComponent,
+    FileUploadComponent,
   ],
   imports: [
     BrowserModule,
@@ -91,12 +109,23 @@ import { OffersService } from './services/offers.service';
     MatSortModule,
     MatFormFieldModule,
     MatCheckboxModule,
+    MatCheckboxModule,
+    MatSidenavModule,
+    MatListModule,
+    MatSelectModule,
+    MatDatepickerModule,
+    MatMomentDateModule,
+    MatChipsModule,
+    MatAutocompleteModule,
     ReactiveFormsModule,
     AngularFireModule.initializeApp(environment.firebase, 'angular-auth-firebase'),
     AngularFireDatabaseModule,
-    AngularFireAuthModule
+    AngularFireAuthModule,
+    AngularFireStorageModule
   ],
   providers: [OffersService],
+  exports: [MatMomentDateModule],
+  providers: [],
   bootstrap: [AppComponent],
   entryComponents: [
     AppHomeComponent,

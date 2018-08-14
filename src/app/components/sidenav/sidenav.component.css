@@ -1,0 +1,41 @@
+mat-sidenav-container {
+	height: 100vh;
+}
+
+mat-toolbar {
+  position: relative;
+  z-index: 10;
+  overflow-x: auto;
+}
+
+mat-toolbar-row {
+  justify-content:space-between;
+}
+
+.mat-tab-link-active,
+.mat-tab-label-active {
+
+    color: #D5FEFF;
+    border: 1px solid #6B7F7F;
+    font-weight: bold;
+}
+
+.mat-tab-link,
+.mat-tab-label {
+    line-height: 30px !important;
+    height: 40px !important;
+    min-width: 100px !important;
+    border:0.5px solid #7e7e7e;
+    color:black;
+
+}
+
+.title-center{
+  margin:0 auto;
+}
+
+.header { text-align:center; color:red; margin:15px 0px; }
+ul { list-style-type: none; margin: 0; padding: 0; overflow: hidden; background-color: #333; }
+li { float: left; }
+li a { display: block; color: white; text-align: center; padding: 15px; text-decoration: none; }
+li a:hover { background-color: #111; }
