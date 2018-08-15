@@ -6,7 +6,7 @@ import { Observable, of } from 'rxjs';
 import { map } from 'rxjs/operators';
 import {MatDialog, MatDialogConfig} from '@angular/material';
 import {MatPaginator, MatTableDataSource, MatSort} from '@angular/material';
-//interface for offers
+// interface for offers
 
 @Component({
   selector: 'app-datatable',
@@ -14,10 +14,10 @@ import {MatPaginator, MatTableDataSource, MatSort} from '@angular/material';
   styleUrls: ['./datatable.component.css']
 })
 export class DatatableComponent implements OnInit {
-	public offers$: Observable<IOffer[] | null> = of(null);
-	displayedColumns = ['title','duration', 'prerequisites','positions'];
+  public offers$: Observable<IOffer[] | null> = of(null);
+  displayedColumns = ['title', 'duration', 'prerequisites', 'positions'];
   offerKeyValues: Map<string, IOffer> = new Map();
-  dataSource!: MatTableDataSource<[string, IOffer]> 
+  dataSource!: MatTableDataSource<[string, IOffer]>;
 
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
@@ -27,7 +27,7 @@ export class DatatableComponent implements OnInit {
     return this.offerKeyValues.size;
   }
 
-  constructor(private Offers: OffersService, public dialog: MatDialog) { 
+  constructor(private Offers: OffersService, public dialog: MatDialog) {
     this.fetchOfferKeys();
   }
 
@@ -45,27 +45,27 @@ export class DatatableComponent implements OnInit {
       this.dataSource = new MatTableDataSource(Array.from(this.offerKeyValues.entries()));
       this.dataSource.paginator = this.paginator;
       this.dataSource.sort = this.sort;
-    })
+    });
   }
   openDialog(offer: string): void {
     const dialogConfig = new MatDialogConfig();
      dialogConfig.closeOnNavigation = true;
      dialogConfig.autoFocus = true;
      dialogConfig.hasBackdrop = true;
-     dialogConfig.maxWidth=500;
-     dialogConfig.maxHeight=500;
+     dialogConfig.maxWidth = 500;
+     dialogConfig.maxHeight = 500;
      dialogConfig.data = {
       detailOffer: this.getOfferDetail(offer)
     };
-    let dialogRef = this.dialog.open(DetailOfferComponent, dialogConfig);
+    const dialogRef = this.dialog.open(DetailOfferComponent, dialogConfig);
   }
 
   getOffers(offer: IOffer) {
- 		return offer;
+    return offer;
   }
   getOfferDetail(offer: string): IOffer {
     const offer_detail = this.offerKeyValues.get(offer) || DEFAULT_OFFER;
-    offer_detail.uid=offer;
+    offer_detail.uid = offer;
     return offer_detail;
 
   }

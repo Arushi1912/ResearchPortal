@@ -6,9 +6,9 @@ import { Observable, of } from 'rxjs';
 import { map, switchMap } from 'rxjs/operators';
 
 export interface IOffer {
-	title: string;
-	desc: string;
-	active: boolean;
+  title: string;
+  desc: string;
+  active: boolean;
   duration: string;
   prerequisites: string;
   uid: string;
@@ -20,30 +20,31 @@ export const DEFAULT_OFFER: IOffer = {
   active: false,
   duration: '',
   prerequisites: '',
-  uid: '' 
-}
+  uid: ''
+};
 
 @Injectable({
   providedIn: 'root'
 })
 export class OffersService {
-	public offers: Observable<IOffer[] | null> = of(null);
+  public offers: Observable<IOffer[] | null> = of(null);
 
-  constructor(private db: AngularFireDatabase) { 
+  constructor(private db: AngularFireDatabase) {
    }
-  fetchOffers(){
+  fetchOffers() {
    // this.db.object('/offers').valueChanges().subscribe((offers: IOffer) => {
-  	// 		//processing
-  	// 		console.log(offers)
-  	// 		this.offers = offers
-  	// 		return this.offers
-  	// })
-  	return this.db.list<IOffer>('offers').snapshotChanges();
+    //    //processing
+    //    console.log(offers)
+    //    this.offers = offers
+    //    return this.offers
+    // })
+    return this.db.list<IOffer>('offers').snapshotChanges();
   }
-  getBranches(){
-  	return this.db.object('/branches').valueChanges()
+  getBranches() {
+    return this.db.object('/branches').valueChanges();
   }
-  fetchOfferPDF(uid){
-    return this.db.object(`offers/${uid}`).valueChanges();
+
+  fetchOfferPDF(uid: string): Observable<string | null> {
+    return this.db.object(`offers/${uid}/pdf`).valueChanges() as Observable<string | null>;
   }
 }

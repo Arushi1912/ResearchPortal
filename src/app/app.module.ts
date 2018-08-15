@@ -39,12 +39,12 @@ import {MatMomentDateModule} from '@angular/material-moment-adapter';
 import {MatChipsModule} from '@angular/material/chips';
 import {MatAutocompleteModule} from '@angular/material';
 
-//npm 
+// npm
 import { PdfViewerModule } from 'ng2-pdf-viewer';
 
 import { NotFoundComponent } from './components/notFound/not-found.component';
 import { DetailOfferComponent } from './components/detail-offer/detail-offer.component';
-import { EnrollOfferComponent } from './pages/Student/enroll-offer/enroll-offer.component'; 
+import { EnrollOfferComponent } from './pages/Student/enroll-offer/enroll-offer.component';
 import { StudentDashboardComponent } from './pages/Student/student-dashboard/student-dashboard.component';
 import { StudentProfileComponent } from './pages/Student/student-profile/student-profile.component';
 import { OffersComponent } from './pages/Student/offers/offers.component';
@@ -59,7 +59,7 @@ import { DatatableComponent } from './components/datatable/datatable.component';
 import { AppHomeComponent } from './pages/landingPage/HomeComponent/app.home.component';
 import { AppAboutComponent } from './pages/landingPage/AboutComponent/app.about.component';
 import { AppContactComponent } from './pages/landingPage/ContactComponent/app.contact.component';
-//services
+// services
 import { OffersService } from './services/offers.service';
 
 import { SidenavComponent } from './components/sidenav/sidenav.component';

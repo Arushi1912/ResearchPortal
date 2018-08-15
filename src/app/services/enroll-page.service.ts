@@ -6,9 +6,9 @@ import { Observable, of } from 'rxjs';
 import { map, switchMap } from 'rxjs/operators';
 
 export interface IOffer {
-	title: string;
-	desc: string;
-	active: boolean;
+  title: string;
+  desc: string;
+  active: boolean;
   duration: string;
   prerequisites: string;
   uid: string;
@@ -20,24 +20,25 @@ export const DEFAULT_OFFER: IOffer = {
   active: false,
   duration: '',
   prerequisites: '',
-  uid: '' 
-}
+  uid: ''
+};
 
 @Injectable({
   providedIn: 'root'
 })
 export class DetailedOfferService {
-	public offers: Observable<IOffer[] | null> = of(null);
+  public offers: Observable<IOffer[] | null> = of(null);
 
-  constructor(private afAuth: AngularFireAuth, private db: AngularFireDatabase) { 
+  constructor(private afAuth: AngularFireAuth, private db: AngularFireDatabase) {
    }
-  fetchOfferPDF(uid){
+
+  fetchOfferPDF(uid: string) {
    // this.db.object('/offers').valueChanges().subscribe((offers: IOffer) => {
-  	// 		//processing
-  	// 		console.log(offers)
-  	// 		this.offers = offers
-  	// 		return this.offers
-  	// })
-  	return this.db.list<IOffer>('offers/uid').valueChanges();
+    //    //processing
+    //    console.log(offers)
+    //    this.offers = offers
+    //    return this.offers
+    // })
+    return this.db.list<IOffer>('offers/uid').valueChanges();
   }
 }

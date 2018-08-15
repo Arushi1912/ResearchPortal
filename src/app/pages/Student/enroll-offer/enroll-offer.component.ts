@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
-import { map } from 'rxjs/operators';
+import { Observable, from, zip } from 'rxjs';
+import { map, switchMap } from 'rxjs/operators';
 import { DetailedOfferService } from '../../../services/enroll-page.service';
 import { OffersService, IOffer, DEFAULT_OFFER } from '../../../services/offers.service';
 import { AngularFireStorage, AngularFireStorageReference, AngularFireUploadTask } from 'angularfire2/storage';
@@ -11,44 +12,34 @@ import { AngularFireStorage, AngularFireStorageReference, AngularFireUploadTask 
   styleUrls: ['./enroll-offer.component.css']
 })
 export class EnrollOfferComponent implements OnInit {
-	offerID: string;
-	pdfSRC: Observable<string>;
-  ref: AngularFireStorageReference;
-  task: AngularFireUploadTask;
-  page: number = 1;
-  totalPages: number;
-  isLoaded: boolean = false;
+  pdfSrc: Observable<string>;
+  page = 1;
+  totalPages = 100;
+  isLoaded = false;
 
-  constructor(private router : Router,private afStorage: AngularFireStorage, route: ActivatedRoute, detail: DetailedOfferService, private Offers: OffersService) { 
-  	this.offerID = route.queryParams._value.offer
-  	this.fetchOfferDetails(this.offerID);
-  	this.pdf="";
-  	console.log(this.offerID);
+  constructor(afStorage: AngularFireStorage, route: ActivatedRoute, offersService: OffersService) {
+    const uid$ = route.queryParams.pipe( map(params => params['offer']) );
+    const name$ = uid$.pipe( switchMap(uid => offersService.fetchOfferPDF(uid)) );
+    this.pdfSrc = zip(uid$, name$).pipe(
+      switchMap(zval => from(afStorage.ref(`offers/${zval[0]}/${zval[1]}`).getDownloadURL()) )
+      );
+    this.pdfSrc.subscribe(url => console.log(url) );
   }
 
   ngOnInit(): void {
-  	
+
   }
 
-  private fetchOfferDetails(uid) {
-  	
-  	this.Offers.fetchOfferPDF(this.offerID).subscribe(offer => {
-  		this.ref = this.afStorage.ref(`offers/${uid}/${offer['pdf']}`);
-  		this.task = this.ref.getDownloadURL();
-  		this.pdfSRC = this.task;
-  		this.task.subscribe(pdf => {console.log(pdf)});
-  	} 
-  }
- afterLoadComplete(pdfData: any) {
+  afterLoadComplete(pdfData: any): void {
     this.totalPages = pdfData.numPages;
     this.isLoaded = true;
   }
 
-  nextPage() {
+  nextPage(): void {
     this.page++;
   }
 
-  prevPage() {
+  prevPage(): void {
     this.page--;
   }
 }
