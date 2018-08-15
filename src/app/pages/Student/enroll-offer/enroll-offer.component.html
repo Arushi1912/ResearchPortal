@@ -1,3 +1,12 @@
-<p>
-  enroll-offer works!
-</p>
+<div *ngIf="isLoaded" style="text-align: center;">
+  <button (click)="prevPage()" [disabled]="page === 1">Prev</button>
+  <span>{{ page }} / {{ totalPages }}</span>
+  <button (click)="nextPage()" [disabled]="page === totalPages">Next</button>
+</div>
+
+<pdf-viewer src="https://vadimdez.github.io/ng2-pdf-viewer/pdf-test.pdf"
+            [show-all]="false"
+            [page]="page"
+            (after-load-complete)="afterLoadComplete($event)"
+            style="display: block;"
+></pdf-viewer>

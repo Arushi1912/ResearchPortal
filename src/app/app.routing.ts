@@ -28,11 +28,11 @@ const routes: Routes = [
     { path: 'student', canActivate: [StudentGuard], children: [
         { path: '', redirectTo: 'dashboard', pathMatch: 'full'},
         { path: 'dashboard', component: StudentDashboardComponent},
-        { path: 'dashboard/:name', component: DetailOfferComponent, outlet: 'modal'},
+        { path: 'dashboard/:name', component: DetailOfferComponent},
         { path: 'profile', component: StudentProfileComponent},
         { path: 'offers', component: OffersComponent},
         { path: 'applied-offers', component: AppliedOffersComponent},
-        { path: 'enroll/:id', component: EnrollOfferComponent}
+        { path: 'enroll', component: EnrollOfferComponent}
     ]},
     { path: 'teacher', canActivate: [TeacherGuard], children: [
         { path: '', component: TeacherDashboardComponent},

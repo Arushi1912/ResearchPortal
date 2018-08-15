@@ -15,7 +15,7 @@ import {MatPaginator, MatTableDataSource, MatSort} from '@angular/material';
 })
 export class DatatableComponent implements OnInit {
 	public offers$: Observable<IOffer[] | null> = of(null);
-	displayedColumns = ['title','duration', 'prerequisites'];
+	displayedColumns = ['title','duration', 'prerequisites','positions'];
   offerKeyValues: Map<string, IOffer> = new Map();
   dataSource!: MatTableDataSource<[string, IOffer]> 
 

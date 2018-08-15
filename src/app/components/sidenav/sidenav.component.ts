@@ -28,6 +28,11 @@ const STUDENT_ENTRIES = [
           link: './student/profile',
           icon: 'view_list'
         },
+        {
+          name: 'Dashboard',
+          link: './student/dashboard',
+          icon: 'view_list'
+        }
       ]
 
 const TEACHER_ENTRIES = [

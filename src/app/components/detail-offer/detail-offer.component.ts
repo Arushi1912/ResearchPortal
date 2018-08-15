@@ -1,5 +1,5 @@
 import { Component, OnInit, Output, EventEmitter, Inject } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import {MatDialog, MatDialogRef, MAT_DIALOG_DATA} from '@angular/material';
 import {IOffer} from '../../services/offers.service';
 import {Observable,of} from 'rxjs';
@@ -10,14 +10,13 @@ import {Observable,of} from 'rxjs';
   styleUrls: ['./detail-offer.component.css']
 })
 export class DetailOfferComponent{
-
    @Output() modalClose : EventEmitter<any> = new EventEmitter<any>();
 
-  constructor( private router : Router, public dialogRef: MatDialogRef<DetailOfferComponent>, @Inject(MAT_DIALOG_DATA) public data: any) {
-
+  constructor( private router : Router, route: ActivatedRoute, public dialogRef: MatDialogRef<DetailOfferComponent>, @Inject(MAT_DIALOG_DATA) public data: any) {
+  
   }
   goEnroll() {
-  	this.router.navigate(['student/enroll',this.data.detailOffer.uid])
+     this.router.navigate(['student/enroll'], { queryParams: {offer: this.data.detailOffer.uid} });
   }
     
   closeModal( $event: any) {

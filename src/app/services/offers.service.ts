@@ -29,7 +29,7 @@ export const DEFAULT_OFFER: IOffer = {
 export class OffersService {
 	public offers: Observable<IOffer[] | null> = of(null);
 
-  constructor(private afAuth: AngularFireAuth, private db: AngularFireDatabase) { 
+  constructor(private db: AngularFireDatabase) { 
    }
   fetchOffers(){
    // this.db.object('/offers').valueChanges().subscribe((offers: IOffer) => {
@@ -42,5 +42,8 @@ export class OffersService {
   }
   getBranches(){
   	return this.db.object('/branches').valueChanges()
+  }
+  fetchOfferPDF(uid){
+    return this.db.object(`offers/${uid}`).valueChanges();
   }
 }

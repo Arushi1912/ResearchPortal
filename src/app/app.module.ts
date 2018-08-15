@@ -31,16 +31,16 @@ import {MatCheckboxModule} from '@angular/material/checkbox';
 import {MatTableModule} from '@angular/material/table';
 import {MatPaginatorModule} from '@angular/material/paginator';
 import {MatSortModule} from '@angular/material/sort';
-
 import {MatSidenavModule} from '@angular/material/sidenav';
 import {MatListModule} from '@angular/material/list';
-
 import {MatSelectModule} from '@angular/material/select';
 import {MatDatepickerModule} from '@angular/material/datepicker';
 import {MatMomentDateModule} from '@angular/material-moment-adapter';
 import {MatChipsModule} from '@angular/material/chips';
 import {MatAutocompleteModule} from '@angular/material';
 
+//npm 
+import { PdfViewerModule } from 'ng2-pdf-viewer';
 
 import { NotFoundComponent } from './components/notFound/not-found.component';
 import { DetailOfferComponent } from './components/detail-offer/detail-offer.component';
@@ -121,11 +121,11 @@ import { FileUploadComponent } from './components/file-upload/file-upload.compon
     AngularFireModule.initializeApp(environment.firebase, 'angular-auth-firebase'),
     AngularFireDatabaseModule,
     AngularFireAuthModule,
-    AngularFireStorageModule
+    AngularFireStorageModule,
+    PdfViewerModule
   ],
   providers: [OffersService],
   exports: [MatMomentDateModule],
-  providers: [],
   bootstrap: [AppComponent],
   entryComponents: [
     AppHomeComponent,
