@@ -1,8 +1,4 @@
-<mat-toolbar color="primary">
-  <span class ="title-center">The Research Portal </span>
-    <app-user-navigation></app-user-navigation>
-</mat-toolbar>
-<div *ngIf="loggedIn|async; else login">
+<div *ngIf="loggedIn|async">
 <mat-sidenav-container>
     <mat-sidenav fxLayout="column" mode="side" opened="true">
       <mat-nav-list *ngFor = 'let ent of entry | async'>
@@ -13,8 +9,6 @@
     <router-outlet> </router-outlet>
 </mat-sidenav-container>
 </div>
-<ng-template #login> 
-  <router-outlet> </router-outlet>
-</ng-template>
+
 
 
