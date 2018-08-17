@@ -13,17 +13,25 @@ import { map } from 'rxjs/operators';
 })
 export class UserNavigationComponent implements OnInit {
   loggedIn: Observable<boolean>;
-  img_url: string;
+  img_url: any;
+  user_name: string;
+  user: Observable<any>;
   constructor(private auth: AuthService, private router: Router, private afAuth: AngularFireAuth, private db: AngularFireDatabase) {
     this.loggedIn = auth.loggedIn;
     this.user = afAuth.authState;
+    this.img_url = "";
+    this.user_name = "";
     this.user.subscribe((user) => {
       if(user) {
-        this.db.object(`/users/${user.uid}/photoURL`).valueChanges().subscribe((imgURL) => {
-          if(imgURL) {
-            this.img_url = imgURL;
-          }
-        });   
+        console.log(user);
+        this.img_url = user.photoURL;
+        this.user_name = user.displayName;
+        
+        // this.db.object(`/users/${user.uid}`).valueChanges().subscribe((imgURL) => {
+        //   if(imgURL) {
+        //     this.img_url = imgURL;
+        //   }
+        // });   
       }
       else {
         console.log('not logged in');
