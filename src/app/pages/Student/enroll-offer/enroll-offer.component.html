@@ -1,7 +1,11 @@
 <div *ngIf="isLoaded" style="text-align: center;">
-  <button (click)="prevPage()" [disabled]="page === 1">Prev</button>
+  <button mat-icon-button (click)="prevPage()" [disabled]="page === 1">
+  	<mat-icon aria-label="Next page">navigate_before</mat-icon>
+  </button>
   <span>{{ page }} / {{ totalPages }}</span>
-  <button (click)="nextPage()" [disabled]="page === totalPages">Next</button>
+  <button mat-icon-button (click)="nextPage()" [disabled]="page === totalPages">
+  	<mat-icon aria-label="Next page">navigate_next</mat-icon>
+  </button>
 </div>
 
 <pdf-viewer src="{{pdfSrc|async}}"
