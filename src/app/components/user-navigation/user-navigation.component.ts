@@ -26,12 +26,7 @@ export class UserNavigationComponent implements OnInit {
         console.log(user);
         this.img_url = user.photoURL;
         this.user_name = user.displayName;
-        
-        // this.db.object(`/users/${user.uid}`).valueChanges().subscribe((imgURL) => {
-        //   if(imgURL) {
-        //     this.img_url = imgURL;
-        //   }
-        // });   
+           
       }
       else {
         console.log('not logged in');
