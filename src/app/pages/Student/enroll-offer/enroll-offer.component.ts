@@ -2,9 +2,12 @@ import { Component, OnInit } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Observable, from, zip } from 'rxjs';
 import { map, switchMap } from 'rxjs/operators';
+import { AngularFireDatabase } from 'angularfire2/database';
+import { AngularFireStorage, AngularFireStorageReference, AngularFireUploadTask } from 'angularfire2/storage';
 import { DetailedOfferService } from '../../../services/enroll-page.service';
 import { OffersService, IOffer, DEFAULT_OFFER } from '../../../services/offers.service';
-import { AngularFireStorage, AngularFireStorageReference, AngularFireUploadTask } from 'angularfire2/storage';
+import { AuthService } from '../../../services/auth.service';
+
 
 @Component({
   selector: 'app-enroll-offer',
@@ -16,11 +19,13 @@ export class EnrollOfferComponent implements OnInit {
   page = 1;
   totalPages = 100;
   isLoaded = false;
+  pdf: File | null = null;
+  uid$: Observable<string>;
 
-  constructor(afStorage: AngularFireStorage, route: ActivatedRoute, offersService: OffersService) {
-    const uid$ = route.queryParams.pipe( map(params => params['offer']) );
-    const name$ = uid$.pipe( switchMap(uid => offersService.fetchOfferPDF(uid)) );
-    this.pdfSrc = zip(uid$, name$).pipe(
+  constructor(afStorage: AngularFireStorage, route: ActivatedRoute, offersService: OffersService, private authService: AuthService, private db: AngularFireDatabase) {
+    this.uid$ = route.queryParams.pipe( map(params => params['offer']) );
+    const name$ = this.uid$.pipe( switchMap(uid => offersService.fetchOfferPDF(uid)) );
+    this.pdfSrc = zip(this.uid$, name$).pipe(
       switchMap(zval => from(afStorage.ref(`offers/${zval[0]}/${zval[1]}`).getDownloadURL()) )
       );
     this.pdfSrc.subscribe(url => console.log(url) );
@@ -28,6 +33,9 @@ export class EnrollOfferComponent implements OnInit {
 
   ngOnInit(): void {
 
+  }
+  fileSelected(file: File) {
+    this.pdf = file;
   }
 
   afterLoadComplete(pdfData: any): void {
@@ -41,6 +49,20 @@ export class EnrollOfferComponent implements OnInit {
 
   prevPage(): void {
     this.page--;
+  }
+
+  submit(): void {
+    let confirm = window.confirm("Are you sure you want to enroll?");
+    if (confirm) {
+      zip(this.authService.uid, this.uid$).subscribe(UID => {
+        let updates = {};
+        updates[`users/${UID[0]}/my_offers`] = { [UID[1] as key]: 'pending' };
+        updates[`offers/${UID[1]}/status/students`] = { [UID[0] as key]: 'pending' };
+        this.db.object(`/`).update(updates);
+      }
+      );
+//TODO: A student can't enroll to the same offer twice.
+    }
   }
 }
 
