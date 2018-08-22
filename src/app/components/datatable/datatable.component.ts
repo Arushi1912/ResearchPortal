@@ -52,8 +52,6 @@ export class DatatableComponent implements OnInit {
      dialogConfig.closeOnNavigation = true;
      dialogConfig.autoFocus = true;
      dialogConfig.hasBackdrop = true;
-     dialogConfig.maxWidth = 500;
-     dialogConfig.maxHeight = 500;
      dialogConfig.data = {
       detailOffer: this.getOfferDetail(offer)
     };
