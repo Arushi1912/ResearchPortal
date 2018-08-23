@@ -2,7 +2,13 @@ mat-card {
 	margin-left: auto;
 	margin-right: auto;
 	min-width: 250px;
-	max-width: 500px;
+	height: 100%;
+	display:flex;
+	flex: 1 1 auto;
+	justify-content: center;
+}
+form {
+  max-width:800px;
 }
 
 mat-card-title {
