@@ -3,13 +3,10 @@
 		<p style="float: left; padding-right: 10px; font-size: 18px;">Hey, {{user_name}} </p> 
 	 -->
 	<div style="float: left;" class="button-row">
-  		<button mat-flat-button color="primary">HOME</button>
+  		<button mat-flat-button routerLink="home"><b>HOME</b></button>
   	</div>
   	<div style="float: left;" class="button-row">
-  		<button mat-flat-button color="primary">COMPLAINTS</button>
-  	</div>
-  	<div style="float: left;" class="button-row">
-  		<button mat-flat-button color="primary">DASHBOARD</button>
+  		<button mat-flat-button color="primary" routerLink="teacher"><b>DASHBOARD</b></button>
   	</div>
 	 <button style="float: right; margin-right: 10px;" mat-icon-button [matMenuTriggerFor]="appMenu" *ngIf="router.url != '/login'">
   		<img [src]="img_url" width="85%" height="85%">
