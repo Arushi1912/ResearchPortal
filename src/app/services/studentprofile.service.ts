@@ -11,17 +11,13 @@ import { map, switchMap } from 'rxjs/operators';
   providedIn: 'root'
 })
 export class StudentprofileService {
-  User: Observable<any>;
-  person: Observable<any>;
+  person: Observable<User | null>;
   constructor(private afAuth: AngularFireAuth, private db: AngularFireDatabase) {
-  	this.User = afAuth.authState.subscribe((user) =>
-      if(user) {
-        this.person = user;
-      }
-    )
+  	this.person = afAuth.authState;
   }
 
+  //TODO: Type this
   thFunc() {
-  	return this.db.object(`/users/${this.person.uid}`).valueChanges();
+  	return this.person.pipe(switchMap(user => user ? this.db.object(`/users/${user.uid}`).valueChanges() : of({})));
   }
 }
