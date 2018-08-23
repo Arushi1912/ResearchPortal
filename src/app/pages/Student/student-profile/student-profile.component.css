@@ -1,5 +1,6 @@
 .mat-elevation-z8{
-	width:100%;
+	width:80%;
+	margin-bottom: 30px;
 }
 
 .container {
@@ -15,4 +16,8 @@
 }
 .col2 {
     float: right;
+}
+
+.skillschips{
+	margin: 20px;
 }

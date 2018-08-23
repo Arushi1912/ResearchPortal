@@ -29,6 +29,8 @@ import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatInputModule} from '@angular/material/input';
 import {MatCheckboxModule} from '@angular/material/checkbox';
 import {MatTableModule} from '@angular/material/table';
+import {MatChipsModule} from '@angular/material/chips';
+
 
 
 import { NotFoundComponent } from './components/notFound/not-found.component';
@@ -79,10 +81,11 @@ import { UserNavigationComponent } from './components/user-navigation/user-navig
     MatFormFieldModule,
     MatCheckboxModule,
     MatTableModule,
+    MatChipsModule,
     ReactiveFormsModule,
     AngularFireModule.initializeApp(environment.firebase, 'angular-auth-firebase'),
     AngularFireDatabaseModule,
-    AngularFireAuthModule
+    AngularFireAuthModule,
   ],
   providers: [],
   bootstrap: [AppComponent],
