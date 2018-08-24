@@ -36,6 +36,7 @@ import {MatChipsModule} from '@angular/material/chips';
 import {MatAutocompleteModule} from '@angular/material';
 import {MatTableModule} from '@angular/material/table';
 import {MatPaginatorModule} from '@angular/material/paginator';
+import {MatSortModule} from '@angular/material/sort';
 import {MatListModule} from '@angular/material/list';
 
 import { NotFoundComponent } from './components/notFound/not-found.component';
@@ -94,6 +95,7 @@ import { FileUploadComponent } from './components/file-upload/file-upload.compon
     MatAutocompleteModule,
     MatTableModule,
     MatPaginatorModule,
+    MatSortModule,
     MatListModule,
     ReactiveFormsModule,
     AngularFireModule.initializeApp(environment.firebase, 'angular-auth-firebase'),

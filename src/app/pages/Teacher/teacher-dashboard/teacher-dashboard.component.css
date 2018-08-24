@@ -1,24 +1,39 @@
 .mat-table {
-	width: 50%;
 	/*text-align: center;*/
+	margin-right: auto;
+	margin-left: auto;
+	width: 100%;
 }
 
 .mat-column-title {
-  width: 40%;
+  width: 35%;
 }
 
 .mat-column-fields {
-  width: 40%;
+  width: 35%;
 }
 
 .mat-column-responses {
-  width: 5%;
+  width: 10%;
 }
 
 .mat-column-deadline {
-  width: 15%;
+  width: 20%;
 }
 
 .mat-header-cell {
 	/*text-align: center;*/
+}
+
+.mat-paginator {
+}
+
+.mat-form-field {
+	width: 100%;
+}
+
+.dashboard {
+	width: 60%;
+	margin-right: auto;
+	margin-left: auto;
 }

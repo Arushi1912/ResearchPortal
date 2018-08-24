@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { MatPaginator, MatTableDataSource } from '@angular/material';
+import { MatPaginator, MatTableDataSource, MatSort } from '@angular/material';
 import { DataSource } from '@angular/cdk/table';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
@@ -13,9 +13,9 @@ import { TeacherDashboardDataService, TeacherDashboardOfferData } from 'src/app/
 export class TeacherDashboardComponent implements OnInit {
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
-  dataSource!: MatTableDataSource<TeacherDashboardOfferData>;
+  @ViewChild(MatSort) sort!: MatSort;
+  dataSource: MatTableDataSource<TeacherDashboardOfferData>;
   displayedColumns = ['title', 'fields', 'responses', 'deadline'];
-  objectKeys = Object.keys;
 
   constructor(dataService: TeacherDashboardDataService) {
     this.dataSource = new MatTableDataSource();
@@ -27,29 +27,19 @@ export class TeacherDashboardComponent implements OnInit {
 
   ngOnInit() {
     this.dataSource.paginator = this.paginator;
+    this.dataSource.sort = this.sort;
   }
 
   displayResponse(applicants: Number, positions: Number): string {
     return `${applicants}/${positions}`;
   }
 
+  applyFilter(filterValue: string): void {
+    this.dataSource.filter = filterValue.trim().toLowerCase();
+  }
+
+  showDetails(uid: string): void {
+    alert(`Should now display details for ${uid}`);
+  }
+
 }
-
-// class Source extends DataSource<TeacherDashboardOfferData> {
-//   constructor(private dataStream: Observable<TeacherDashboardOfferData[]>, private paginator: MatPaginator) {
-//     super();
-//   }
-
-//   connect() {
-//     console.log(this.paginator.pageIndex * this.paginator.pageSize);
-//     return this.dataStream.pipe(map(data => {
-//       console.log(this.paginator.pageIndex * this.paginator.pageSize);
-//       return data.slice().splice(this.paginator.pageIndex * this.paginator.pageSize, this.paginator.pageSize)
-//     }
-//     ));
-//   }
-
-//   disconnect() {
-
-//   }
-// }
