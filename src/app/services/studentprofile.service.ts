@@ -1,9 +1,7 @@
 import { Injectable } from '@angular/core';
 import { AngularFireAuth  } from 'angularfire2/auth';
 import { AngularFireDatabase } from 'angularfire2/database';
-import { Router } from '@angular/router';
-import { User } from 'firebase';
-import { Observable, of } from 'rxjs';
+import { Observable, zip } from 'rxjs';
 import { map, switchMap } from 'rxjs/operators';
 
 
@@ -11,13 +9,18 @@ import { map, switchMap } from 'rxjs/operators';
   providedIn: 'root'
 })
 export class StudentprofileService {
-  person: Observable<User | null>;
-  constructor(private afAuth: AngularFireAuth, private db: AngularFireDatabase) {
-  	this.person = afAuth.authState;
-  }
+  constructor(private afAuth: AngularFireAuth, private db: AngularFireDatabase) {}
 
-  //TODO: Type this
-  thFunc() {
-  	return this.person.pipe(switchMap(user => user ? this.db.object(`/users/${user.uid}`).valueChanges() : of({})));
+  fetchData(): Observable<ProfileData> {
+    const uid$ = this.afAuth.authState.pipe(map(user => user!.uid));
+    const displayName$ = uid$.pipe(switchMap(uid => this.db.object(`/users/${uid}/displayName`).valueChanges()));
+    const branch$ = uid$.pipe(switchMap(uid => this.db.object(`/users/${uid}/branch`).valueChanges()));
+    const year$ = uid$.pipe(switchMap(uid => this.db.object(`/users/${uid}/year_of_study`).valueChanges()));
+    return zip(displayName$, branch$, year$).pipe(map(
+      ([displayName, branch, year]) => {return {name: displayName, branch: branch, year: year} as ProfileData;}));
   }
+}
+
+export interface ProfileData {
+  [key: string]: any;
 }

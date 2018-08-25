@@ -1,19 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { StudentprofileService } from '../../../services/studentprofile.service';
-import { Observable, of } from 'rxjs';
+import { MatTableDataSource } from '@angular/material';
+import { StudentprofileService, ProfileData } from '../../../services/studentprofile.service';
+import { Observable } from 'rxjs';
 import { map, switchMap } from 'rxjs/operators';
-
-export interface PeriodicElement {
-  name: string;
-  symbol: string;
-}
-
-const ELEMENT_DATA: PeriodicElement[] = [
-  {name: 'Name', symbol: 'Arsh Jain'},
-  {name: 'Branch', symbol: 'dasdas'},
-  {name: 'Year', symbol: '2nd'},
-
-];
 
 @Component({
   selector: 'app-student-profile',
@@ -23,15 +12,14 @@ const ELEMENT_DATA: PeriodicElement[] = [
 
 export class StudentProfileComponent implements OnInit {
   displayedColumns: string[] = ['name', 'symbol'];
-  dataSource = ELEMENT_DATA;
-  skills = ['HTML','CSS','JS'];
+  dataSource: MatTableDataSource<ProfileData> = new MatTableDataSource();
   
   constructor(private studentProfile: StudentprofileService) { }
   
   ngOnInit() {
-    this.studentProfile.thFunc().subscribe((action) => {
-      console.log(action);
-    })
+    this.studentProfile.fetchData().pipe(
+      map(data => Object.keys(data).map(key => {return {name: key, symbol: data[key]} })))
+      .subscribe(data => this.dataSource.data = data);
   }
 
 }
