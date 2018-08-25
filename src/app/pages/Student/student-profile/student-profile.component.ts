@@ -13,6 +13,8 @@ import { map, switchMap } from 'rxjs/operators';
 export class StudentProfileComponent implements OnInit {
   displayedColumns: string[] = ['name', 'symbol'];
   dataSource: MatTableDataSource<ProfileData> = new MatTableDataSource();
+  skills = ['HTML','CSS','JS'];
+  columns = ['Name','Branch', 'Year'];
   
   constructor(private studentProfile: StudentprofileService) { }
   
