@@ -38,12 +38,15 @@ export class UserNavigationComponent implements OnInit {
   //    const url: Observable<string> = route.url.map(segments => segments.join(''));
   //    const user = route.data.map(d => d.user);
   //   }
-   }
+   });
   }
- }
+ 
   dashboard() {
     this.auth.student.pipe(map(student => student ? 'student' : 'teacher')).subscribe(url => this.router.navigate([url]));
   }
+
+  ngOnInit() { }
+}
   // profile() {
   //   this.auth.student.pipe(map(student => student ? 'student' : 'teacher')).subscribe(url => this.router.navigate([url]));
   // }
