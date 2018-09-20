@@ -21,7 +21,11 @@ export class StudentProfileComponent implements OnInit {
   ngOnInit() {
     this.studentProfile.fetchData().pipe(
       map(data => Object.keys(data).map(key => {return {name: key, symbol: data[key]} })))
-      .subscribe(data => this.dataSource.data = data);
+      .subscribe(data => { console.log(data); this.dataSource.data = data }) ;
+  }
+
+  get profilePic() {
+    return this.studentProfile.fetchProfilePic();
   }
 
 }
