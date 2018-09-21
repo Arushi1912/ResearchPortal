@@ -9,7 +9,6 @@ import { AppAboutComponent } from './pages/landingPage/AboutComponent/app.about.
 import { AppContactComponent } from './pages/landingPage/ContactComponent/app.contact.component';
 import { AppRouter } from './app.routing';
 
-
 // firebase config and authentication
 import { environment } from '../environments/environment';
 import { AngularFireModule } from 'angularfire2';

@@ -1,16 +1,15 @@
 
 <div class="container">
     <div class="col1">
-        <h3>Student</h3>
-        <div class="image">
-            <img src="{{profilePic|async}}">
- 
-        </div>
+    <h3>Student</h3>
+     <ng-container *ngIf="show">
+      <img name='profilePicture' src={{url}}>
+    </ng-container>
         <div class="change-password">
             <button mat-button color="primary">Change Password</button>
         </div>
         <div class="edit-profile">
-            <button mat-button color="primary">Edit Profile</button>
+            <button mat-button color="primary">Edit Profile</button> 
         </div>
     </div>
     <br>
