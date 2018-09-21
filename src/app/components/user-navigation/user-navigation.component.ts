@@ -33,12 +33,14 @@ export class UserNavigationComponent implements OnInit {
       else {
         console.log('not logged in');
       }
-    })
+  // constructor(route: ActivatedRoute) {
+  //    const id: Observable<string> = route.params.map(p => p.id);
+  //    const url: Observable<string> = route.url.map(segments => segments.join(''));
+  //    const user = route.data.map(d => d.user);
+  //   }
+   });
   }
-
-  ngOnInit() {
-  }
-
+ 
   dashboard() {
     this.auth.redirectURL.pipe(first()).subscribe(url => this.router.navigate([url]));
   }
@@ -46,4 +48,7 @@ export class UserNavigationComponent implements OnInit {
   profile() {
     this.auth.student.pipe(map(student => student ? 'student' : 'teacher')).subscribe(url => this.router.navigate([url]));
   }
+
+  ngOnInit() { }
 }
+
