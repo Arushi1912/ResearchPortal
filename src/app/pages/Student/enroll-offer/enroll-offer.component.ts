@@ -56,8 +56,8 @@ export class EnrollOfferComponent implements OnInit {
     if (confirm) {
       zip(this.authService.uid, this.uid$).subscribe(UID => {
         let updates = {};
-        updates[`users/${UID[0]}/my_offers`] = { [UID[1] as key]: 'pending' };
-        updates[`offers/${UID[1]}/status/students`] = { [UID[0] as key]: 'pending' };
+        updates[`users/${UID[0]}/my_offers`] = { [UID[1]]: 'pending' };
+        updates[`offers/${UID[1]}/status/students`] = { [UID[0]]: 'pending' };
         this.db.object(`/`).update(updates);
       }
       );
