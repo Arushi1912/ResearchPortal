@@ -4,7 +4,7 @@ import { AngularFireAuth } from 'angularfire2/auth' ;
 import { AngularFireDatabase } from 'angularfire2/database' ;
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
-import { first } from 'rxjs/operators';
+import { first, map } from 'rxjs/operators';
 
 @Component({
   selector: 'app-user-navigation',
@@ -12,7 +12,7 @@ import { first } from 'rxjs/operators';
   styleUrls: ['./user-navigation.component.css']
 })
 export class UserNavigationComponent implements OnInit {
-  loggedIn: Observable<boolean>;
+  loggedIn: Observable<boolean>
   img_url: any;
   user_name: string;
   email: string;
