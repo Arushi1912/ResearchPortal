@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService, UserType } from '../../services/auth.service';
+import { AngularFireAuth } from 'angularfire2/auth' ;
+import { AngularFireDatabase } from 'angularfire2/database' ;
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import { first } from 'rxjs/operators';
@@ -11,9 +13,27 @@ import { first } from 'rxjs/operators';
 })
 export class UserNavigationComponent implements OnInit {
   loggedIn: Observable<boolean>;
-
-  constructor(private auth: AuthService, private router: Router) {
+  img_url: any;
+  user_name: string;
+  email: string;
+  user: Observable<any>;
+  constructor(private auth: AuthService, private router: Router, private afAuth: AngularFireAuth, private db: AngularFireDatabase) {
     this.loggedIn = auth.loggedIn;
+    this.user = afAuth.authState;
+    this.img_url = "";
+    this.user_name = "";
+    this.email = "";
+    this.user.subscribe((user) => {
+      if(user) {
+        console.log(user);
+        this.img_url = user.photoURL;
+        this.user_name = user.displayName;
+        this.email = user.email;  
+      }
+      else {
+        console.log('not logged in');
+      }
+    })
   }
 
   ngOnInit() {
@@ -22,5 +42,8 @@ export class UserNavigationComponent implements OnInit {
   dashboard() {
     this.auth.redirectURL.pipe(first()).subscribe(url => this.router.navigate([url]));
   }
-
+  
+  profile() {
+    this.auth.student.pipe(map(student => student ? 'student' : 'teacher')).subscribe(url => this.router.navigate([url]));
+  }
 }
