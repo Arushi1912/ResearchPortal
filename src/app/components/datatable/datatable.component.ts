@@ -31,6 +31,10 @@ export class DatatableComponent implements OnInit {
     this.fetchOfferKeys();
   }
 
+  applyFilter(filterValue: string): void {
+    this.dataSource.filter = filterValue.trim().toLowerCase();
+  }
+
   ngOnInit(): void {
 
   }

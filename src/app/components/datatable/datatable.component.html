@@ -1,5 +1,11 @@
 <div class="offers-container mat-elevation-z8">
-	<table mat-table [dataSource]="dataSource" matSort>
+
+<mat-form-field appearance="standard">
+	<input matInput placeholder="Filter..." (keyup)="applyFilter($event.target.value)">
+	<mat-icon matSuffix>search</mat-icon>
+</mat-form-field>
+
+<table mat-table [dataSource]="dataSource" matSort>
 
 	  <!-- Title Column -->
 	  <ng-container matColumnDef="title">
@@ -27,7 +33,7 @@
 	  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
 	  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
 	</table>
-	<mat-paginator  [length]="dataTableLength"  [pageSize]="8" > </mat-paginator>
+	<mat-paginator  [length]="dataTableLength"  [pageSize]="8" [pageSizeOptions]="[1, 5, 10, 25, 100]" > </mat-paginator>
 </div>
 
 

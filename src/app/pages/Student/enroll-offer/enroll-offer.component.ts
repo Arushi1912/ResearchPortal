@@ -48,11 +48,11 @@ export class EnrollOfferComponent implements OnInit {
   }
 
   prevPage(): void {
-    this.page--;
+    this.page--
   }
 
   submit(): void {
-    let confirm = window.confirm("Are you sure you want to enroll?");
+    let confirm = window.confirm("Are you sure you want to enroll?")
     if (confirm) {
       zip(this.authService.uid, this.uid$).subscribe(UID => {
         let updates = {};
