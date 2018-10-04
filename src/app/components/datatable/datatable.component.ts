@@ -77,10 +77,7 @@ export class DatatableComponent implements OnInit {
   }
 
   getOfferDetail(offer: string): IOffer {
-    console.log(offer);
-
     const offer_detail = this.offerKeyValues.get(offer) || DEFAULT_OFFER;
-    console.log(offer_detail);
     return offer_detail;
 
   }
