@@ -7,7 +7,12 @@ import { Component, OnInit } from '@angular/core';
 })
 export class TeacherProfileComponent implements OnInit {
 
-  constructor() { }
+  constructor() {
+  // TODO rebase 
+   // const id: Observable<string> = route.params.map(user => user.id);
+   //   const url: Observable<string> = route.url.map(segments => segments.join(''));
+   //   const user = route.data.map(d => d.user);
+   }
 
   ngOnInit() {
   }

@@ -1,0 +1,28 @@
+<mat-card> <form>
+	<mat-card-title></mat-card-title>
+	<mat-card-content>
+	 <div class="enroll">
+	    <mat-label> Upload Document </mat-label>
+	    <app-file-upload (fileSelected)="fileSelected($event)"></app-file-upload>
+	    <button mat-raised-button color="primary" style="float:right" (click)="submit()"> Enroll </button> 
+	 </div>
+	 <br><br>
+		<div *ngIf="isLoaded" style="text-align: center;" class="project">
+		  <button mat-icon-button (click)="prevPage()" [disabled]="page === 1">
+		  	<mat-icon aria-label="Next page">navigate_before</mat-icon>
+		  </button>
+		  <span>{{ page }} / {{ totalPages }}</span>
+		  <button mat-icon-button (click)="nextPage()" [disabled]="page === totalPages">
+		  	<mat-icon aria-label="Next page">navigate_next</mat-icon>
+		  </button>
+		</div>
+		<div class="project">
+		<pdf-viewer src="{{pdfSrc|async}}"
+		            [show-all]="false"
+		            [page]="page"
+		            (after-load-complete)="afterLoadComplete($event)"
+		            style="display: block"
+		></pdf-viewer>
+	</div>
+	</mat-card-content>
+</form> </mat-card>

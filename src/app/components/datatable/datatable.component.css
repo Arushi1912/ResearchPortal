@@ -1,0 +1,15 @@
+h4 {
+	text-align:center;
+}
+h6 {
+	color:blue;
+}
+table {
+  width: 100%;
+}
+.offers-container {
+  display: flex;
+  flex-direction: column;
+  min-width: 300px;
+  padding:'5%';
+}

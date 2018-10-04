@@ -1,0 +1,43 @@
+.mat-table {
+	text-align: center;
+	margin-right: auto;
+	margin-left: auto;
+	width: 100%;
+}
+
+.mat-column-name {
+  width: 30%;
+}
+
+.mat-column-skills {
+  width: 30%;
+}
+
+.mat-column-pdf {
+  width: 20%;
+}
+
+.mat-column-status {
+  width: 20%;
+}
+
+::ng-deep .mat-header-cell .mat-sort-header-container {
+    justify-content: center;
+}
+
+.mat-paginator {
+}
+
+.mat-form-field {
+	width: 100%;
+}
+
+.offer-status {
+	width: 60%;
+	margin-right: auto;
+	margin-left: auto;
+}
+
+.save-changes {
+	float: right;
+}

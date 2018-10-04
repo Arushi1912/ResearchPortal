@@ -11,9 +11,11 @@ import { OffersComponent } from './pages/Student/offers/offers.component';
 import { AppliedOffersComponent } from './pages/Student/applied-offers/applied-offers.component';
 import { TeacherDashboardComponent } from './pages/Teacher/teacher-dashboard/teacher-dashboard.component';
 import { TeacherProfileComponent } from './pages/Teacher/teacher-profile/teacher-profile.component';
+import { EnrollOfferComponent } from './pages/Student/enroll-offer/enroll-offer.component';
 import { UploadOffersComponent } from './pages/Teacher/upload-offers/upload-offers.component';
 import { OfferStatusComponent } from './pages/Teacher/offer-status/offer-status.component';
 import { LoginPageComponent } from './pages/Auth/login-page/login-page.component';
+import { DetailOfferComponent } from './components/detail-offer/detail-offer.component';
 import { StudentGuard } from './guards/student.guard';
 import { TeacherGuard } from './guards/teacher.guard';
 import { SidenavComponent } from './components/sidenav/sidenav.component';
@@ -24,10 +26,13 @@ const routes: Routes = [
     { path: 'about', component: AppAboutComponent },
     { path: 'contact', component: AppContactComponent },
     { path: 'student', canActivate: [StudentGuard], children: [
-        { path: '', component: StudentDashboardComponent },
+        { path: '', redirectTo: 'dashboard', pathMatch: 'full'},
+        { path: 'dashboard', component: StudentDashboardComponent},
+        { path: 'dashboard/:name', component: DetailOfferComponent},
         { path: 'profile', component: StudentProfileComponent},
         { path: 'offers', component: OffersComponent},
-        { path: 'applied-offers', component: AppliedOffersComponent}
+        { path: 'applied-offers', component: AppliedOffersComponent},
+        { path: 'enroll', component: EnrollOfferComponent}
     ]},
     { path: 'teacher', canActivate: [TeacherGuard], children: [
         { path: '', component: TeacherDashboardComponent},

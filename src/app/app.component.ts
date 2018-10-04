@@ -3,6 +3,7 @@ import { AuthService } from './services/auth.service';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { Router } from '@angular/router';
+
 @Component({
     selector: 'app-root',
     templateUrl: './app.component.html',
@@ -34,7 +35,6 @@ ngOnInit(): void {
         this.router.events.subscribe((res) => {
             this.activeLinkIndex = this.routeLinks.indexOf(this.routeLinks.find(tab => tab.link === '.' + this.router.url));
         });
-
     }
 
 }

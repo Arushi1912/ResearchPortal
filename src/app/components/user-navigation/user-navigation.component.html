@@ -1,14 +1,25 @@
 <div *ngIf = "loggedIn|async; else login">
 	<button mat-icon-button [matMenuTriggerFor]="appMenu" *ngIf="!router.url.startsWith('/login')">
   		<mat-icon>account_circle</mat-icon>
+	<!-- <div style="margin: auto;">
+		<p style="float: left; padding-right: 10px; font-size: 18px;">Hey, {{user_name}} </p> 
+	 -->
 	</button>
+	<div style="float: left;" class="button-row">
+  		<button mat-flat-button routerLink="home"><b>HOME</b></button>
+  	</div>
+  	<div style="float: left;" class="button-row">
+  		<button mat-flat-button color="primary" (click)=dashboard()><b>DASHBOARD</b></button>
+  	</div>
+	 <button style="float: right; margin-right: 10px;" mat-icon-button [matMenuTriggerFor]="appMenu" *ngIf="router.url != '/login'">
+  		<img [src]="img_url" width="85%" height="85%">
+  		 <mat-icon>keyboard_arrow_down</mat-icon>
+	</button>
+</div>
 	<mat-menu #appMenu="matMenu">
-  		<button mat-menu-item (click)=dashboard()>Dashboard</button>
-  		<button mat-menu-item>Profile</button>
+  		<button mat-menu-item >{{email}}</button>
   		<button mat-menu-item (click)=auth.logout()>Log Out</button>
 	</mat-menu>
-</div>
-
 <ng-template #login>
 	<button mat-raised-button routerLink="login" *ngIf="!router.url.startsWith('/login')">Log In</button>
 </ng-template>
