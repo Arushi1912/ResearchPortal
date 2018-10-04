@@ -21,7 +21,7 @@ export class DatatableComponent implements OnInit {
 
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
-  @ViewChild(MatSort) sort!: MatSort;
+  @ViewChild(MatSort) sort!: MatSort
 
   get dataTableLength() {
     return this.offerKeyValues.size;
