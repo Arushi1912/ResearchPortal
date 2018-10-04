@@ -1,3 +1,20 @@
-<p>
-  applied-offers works!
-</p>
+<div class="dashboard mat-elevation-z8">
+
+	<mat-form-field appearance="standard">
+		<input matInput placeholder="Filter..." (keyup)="applyFilter($event.target.value)">
+		<mat-icon matSuffix>search</mat-icon>
+	</mat-form-field>
+
+<table mat-table [dataSource]="dataSource" matSort>
+
+	  <!-- Title Column -->
+	  <ng-container matColumnDef="title">
+	    <th mat-header-cell *matHeaderCellDef mat-sort-header> Title </th>
+	    <td mat-cell *matCellDef="let element"> <div> <a style="color:purple"> {{element }} </a> </div> </td>
+	  </ng-container>
+
+	  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+	  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+	</table>
+	<mat-paginator  [length]="dataTableLength"  [pageSize]="7" [pageSizeOptions]="[1, 5, 10, 25, 100]" > </mat-paginator>
+</div>
