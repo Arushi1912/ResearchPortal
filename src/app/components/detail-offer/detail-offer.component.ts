@@ -18,7 +18,7 @@ export class DetailOfferComponent {
 
   }
   goEnroll() {
-     this.router.navigate(['student/enroll'], { queryParams: {offer: this.data.detailOffer.uid} });
+     this.router.navigate(['student/enroll'], { queryParams: {offer: this.data.detailOffer._id} });
   }
 
   closeModal( $event: any) {
