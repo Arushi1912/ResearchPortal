@@ -37,6 +37,7 @@
 	<tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
 	<tr mat-row *matRowDef="let row; columns: displayedColumns;" (click)="showDetails(row.offerUID)"></tr>
 </table>
+<br/>
+<mat-paginator [pageSizeOptions]="[5, 10, 25, 100]"></mat-paginator>
 
-<mat-paginator [pageSizeOptions]="[1, 5, 10, 25, 100]"></mat-paginator>
 </div>

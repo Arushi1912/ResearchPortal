@@ -1,4 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core'
+import { MatPaginator, MatTableDataSource, MatSort } from '@angular/material';;
+import { ActivatedRoute } from '@angular/router';
+import { AngularFireDatabase } from 'angularfire2/database';
+import { combineLatest, zip, from, Observable } from 'rxjs'
+import { map, switchMap, flatMap, take, toArray } from 'rxjs/operators';
 
 @Component({
   selector: 'app-offer-status',
@@ -6,10 +11,81 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./offer-status.component.css']
 })
 export class OfferStatusComponent implements OnInit {
+  
+  @ViewChild(MatPaginator) paginator!: MatPaginator;
+  @ViewChild(MatSort) sort!: MatSort;
+  dataSource: MatTableDataSource<{name: string, skills: string[], pdf: string, status: string}>;
+  displayedColumns = ['name', 'skills', 'pdf', 'status'];
+  update: Map<string, string> = new Map();
 
-  constructor() { }
+  get disableSave() {
+    return this.update.size == 0;
+  }
+
+  constructor(private activatedRoute: ActivatedRoute, private db: AngularFireDatabase) {
+    const uid$ = this.activatedRoute.queryParams.pipe(map(params => params['uid']));
+    const offerDetails$ = uid$.pipe(switchMap(uid => db.object(`offers/${uid}/status/students`).valueChanges()));
+    const studentUIDs$ = offerDetails$.pipe(flatMap(offerDetails => from(Object.keys(offerDetails || {}))));
+    const n$ = offerDetails$.pipe(map(offerDetails => Object.keys(offerDetails || {}).length));
+    const studentRegno$ = studentUIDs$.pipe(flatMap(uid => db.object(`users/${uid}/regno`).valueChanges() ));
+    const status$ = offerDetails$.pipe(flatMap(offerDetails => from(Object.values(offerDetails || {}).map(x => x['status']))));
+    const urls$ = offerDetails$.pipe(flatMap(offerDetails => from(Object.values(offerDetails || {}).map(x => x['pdf']))))
+    const skills$ = studentUIDs$.pipe(flatMap(uid => db.object(`users/${uid}/skills`).valueChanges().pipe(map(x => Object.keys(x || {}))) ));
+    const data$ = n$.pipe(flatMap(n => 
+      zip(studentUIDs$, studentRegno$, skills$, urls$, status$).pipe(map(([uid, regno, skills, url, status]) => {  return  {
+        name: `${uid.slice(0, 3)}${regno!.toString().slice(-3)}`,
+        skills: skills,
+        pdf: url,
+        status: status,
+        uid: uid
+      };
+    }), take(n), toArray())));
+
+    this.dataSource = new MatTableDataSource();
+    data$.subscribe(data => {
+      this.dataSource.data = data;
+      this.paginator.length = data.length;
+    });
+  }
+
+  applyFilter(filterValue: string): void {
+    this.dataSource.filter = filterValue.trim().toLowerCase();
+  }
+
+  shouldCheck(status: string): boolean {
+    return status === 'approved';
+  }
+
+  showPDF(url: string): void {
+    window.open(url);
+  }
+
+  selection(checked: boolean, uid: string, oldStatus: string): void {
+    const newStatus = checked ? 'approved' : 'pending';
+    if (newStatus === oldStatus) {
+      this.update.delete(uid);
+    } else {
+      this.update.set (uid, checked ? 'approved' : 'pending');
+    }
+  }
 
   ngOnInit() {
+    this.dataSource.paginator = this.paginator;
+    this.dataSource.sort = this.sort;
+  }
+
+  saveChanges(): void {
+    const uid$ = this.activatedRoute.queryParams.pipe(map(params => params['uid']));
+    const dbUpdate$ = uid$.pipe(map(ouid => {
+      const obj:{[key: string]: any} = {};
+      this.update.forEach((status, suid) => {
+        obj[`offers/${ouid}/status/students/${suid}/status`] = status;
+        obj[`students/${suid}/my_offers/${ouid}`] = status;
+      });
+      return obj;
+    }));
+   
+    dbUpdate$.subscribe(dbUpdate => this.db.object('/').update(dbUpdate).then(_ => this.update.clear()));
   }
 
 }

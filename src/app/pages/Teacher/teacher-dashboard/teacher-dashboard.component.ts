@@ -1,5 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatPaginator, MatTableDataSource, MatSort } from '@angular/material';
+import { Router } from '@angular/router';
 import { DataSource } from '@angular/cdk/table';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
@@ -17,7 +18,7 @@ export class TeacherDashboardComponent implements OnInit {
   dataSource: MatTableDataSource<TeacherDashboardOfferData>;
   displayedColumns = ['title', 'fields', 'responses', 'deadline'];
 
-  constructor(dataService: TeacherDashboardDataService) {
+  constructor(dataService: TeacherDashboardDataService, private readonly router: Router) {
     this.dataSource = new MatTableDataSource();
     dataService.dashboardData.subscribe(data => {
       this.dataSource.data = data;
@@ -39,7 +40,7 @@ export class TeacherDashboardComponent implements OnInit {
   }
 
   showDetails(uid: string): void {
-    alert(`Should now display details for ${uid}`);
+    this.router.navigate(['teacher/offers'], {queryParams: {uid: uid}});
   }
 
 }
