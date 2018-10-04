@@ -30,11 +30,11 @@ export class EnrollOfferComponent implements OnInit {
       switchMap(zval => from(afStorage.ref(`offers/${zval[0]}/${zval[1]}`).getDownloadURL()) )
       );
     this.pdfSrc.subscribe(url => console.log(url) );
-  };
+  }
 
   ngOnInit(): void {
 
-  };
+  }
 
   fileSelected(file: File) {
     this.pdf = file;
@@ -43,15 +43,15 @@ export class EnrollOfferComponent implements OnInit {
   afterLoadComplete(pdfData: any): void {
     this.totalPages = pdfData.numPages;
     this.isLoaded = true;
-  };
+  }
 
   nextPage(): void {
     this.page++;
-  };
+  }
 
   prevPage(): void {
     this.page--
-  };
+  }
 
   uploadDocuments(sUID: any,oUID: any) {
    let path = `offers/${oUID}/students/${sUID}/${this.pdf!.name}`;
@@ -63,36 +63,30 @@ export class EnrollOfferComponent implements OnInit {
                 finalize(() => { 
                   this.downloadURL = ref.getDownloadURL(); 
                   this.updateDB(sUID,oUID, this.downloadURL);
-                })
+                });
             ).subscribe();
-
-          // console.log(this.afStorage.ref(path).put(this.pdf).then((snapshot) => {
-          //   let image = snapshot.downloadURL;
-          //   console.log('image',image);
-          // })
-         //this.afStorage.ref(`offers/${oUID}/students/${sUID}/${this.pdf.name}`).put(this.pdf);
-      }
-  };
+      };
+  }
 
   updateDB(sUID: any,oUID: any,dURL: any) {
+      dURL.subscribe(x=> {
+          let updates = {
+            [`users/${sUID}/my_offers`]: { [oUID]: 'pending' },
+            [`offers/${oUID}/status/students/${sUID}`]: { pdf: 'something', status: x}
+          };
+          this.db.object(`/`).update(updates);
+      });
 
-      let url= dURL.pipe(map(params => console.log(params)));
-      let updates = {
-        [`users/${sUID}/my_offers`]: { [oUID]: 'pending' },
-        [`offers/${oUID}/status/students/${sUID}`]: { pdf: 'something', status: dURL}
-      }
-      this.db.object(`/`).update(updates);
-  };
+  }
 
   submit(): void {
     let confirm = window.confirm("Are you sure you want to enroll?")
     if (confirm) {
       zip(this.authService.uid, this.uid$).subscribe(([sUID, oUID]) => {
          this.uploadDocuments(sUID,oUID);
-        }
-      )
-    }
-  };
+        });
+    };
+  }
 
 }
 
