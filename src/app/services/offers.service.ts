@@ -11,7 +11,9 @@ export interface IOffer {
   active: boolean;
   duration: string;
   prerequisites: string;
-  uid: string;
+  _id: string | null;
+  positions: number;
+  branch: any;
 }
 
 export const DEFAULT_OFFER: IOffer = {
@@ -20,7 +22,9 @@ export const DEFAULT_OFFER: IOffer = {
   active: false,
   duration: '',
   prerequisites: '',
-  uid: ''
+  _id: '',
+  positions: 0,
+  branch: {}
 };
 
 @Injectable({
@@ -30,7 +34,8 @@ export class OffersService {
   public offers: Observable<IOffer[] | null> = of(null);
 
   constructor(private db: AngularFireDatabase) {
-   }
+  }
+
   fetchOffers() {
    // this.db.object('/offers').valueChanges().subscribe((offers: IOffer) => {
     //    //processing
