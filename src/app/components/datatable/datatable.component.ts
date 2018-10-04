@@ -1,8 +1,8 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { OffersService, IOffer, DEFAULT_OFFER } from '../../services/offers.service';
-
+import { Router, ActivatedRoute } from '@angular/router';
 import {DetailOfferComponent} from '../detail-offer/detail-offer.component';
-import { Observable, of } from 'rxjs';
+import { Observable, of, from, zip } from 'rxjs';
 import { map } from 'rxjs/operators';
 import {MatDialog, MatDialogConfig} from '@angular/material';
 import {MatPaginator, MatTableDataSource, MatSort} from '@angular/material';
@@ -15,9 +15,10 @@ import {MatPaginator, MatTableDataSource, MatSort} from '@angular/material';
 })
 export class DatatableComponent implements OnInit {
   public offers$: Observable<IOffer[] | null> = of(null);
-  displayedColumns = ['title', 'duration', 'prerequisites', 'positions'];
+  displayedColumns = ['title', 'branch', 'duration', 'prerequisites', 'positions'];
   offerKeyValues: Map<string, IOffer> = new Map();
-  dataSource!: MatTableDataSource<[string, IOffer]>;
+  dataSource!: MatTableDataSource<IOffer>;
+  branch: Observable<string>;
 
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
@@ -27,8 +28,9 @@ export class DatatableComponent implements OnInit {
     return this.offerKeyValues.size;
   }
 
-  constructor(private Offers: OffersService, public dialog: MatDialog) {
-    this.fetchOfferKeys();
+  constructor(private Offers: OffersService, public dialog: MatDialog, route: ActivatedRoute) {
+    this.branch = route.queryParams.pipe( map(params => params['branch']) );
+    this.fetchOfferKeys(this.branch);
   }
 
   applyFilter(filterValue: string): void {
@@ -39,18 +41,26 @@ export class DatatableComponent implements OnInit {
 
   }
 
-  private fetchOfferKeys() {
+  objectKeys(branch: string) {
+    return Object.keys(branch);
+  }
+
+  private fetchOfferKeys(branch: Observable<string>) {
     this.Offers.fetchOffers().subscribe(actions => {
       actions.forEach(action => {
-        const value = action.payload.val();
+        const value = action.payload.val() || DEFAULT_OFFER;
         const id = action.payload.key;
-        this.offerKeyValues.set(id || '', value || DEFAULT_OFFER);
+        value['_id']=id;
+        this.offerKeyValues.set(id || '', value);
       });
-      this.dataSource = new MatTableDataSource(Array.from(this.offerKeyValues.entries()));
+      branch.subscribe(branch=> {
+          this.dataSource = new MatTableDataSource(Array.from(this.offerKeyValues.values()).filter((offer: IOffer) => branch ? offer.branch.hasOwnProperty(branch) : true));
+      })
       this.dataSource.paginator = this.paginator;
       this.dataSource.sort = this.sort;
     });
   }
+
   openDialog(offer: string): void {
     const dialogConfig = new MatDialogConfig();
      dialogConfig.closeOnNavigation = true;
@@ -65,9 +75,10 @@ export class DatatableComponent implements OnInit {
   getOffers(offer: IOffer) {
     return offer;
   }
+
   getOfferDetail(offer: string): IOffer {
     const offer_detail = this.offerKeyValues.get(offer) || DEFAULT_OFFER;
-    offer_detail.uid = offer;
+    offer_detail._id = offer;
     return offer_detail;
 
   }

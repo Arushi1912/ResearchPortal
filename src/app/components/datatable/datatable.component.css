@@ -4,14 +4,49 @@ h4 {
 h6 {
 	color:blue;
 }
-table {
-  width: 100%;
+.mat-table {
+  margin-right: auto;
+  margin-left: auto;
+  width:100%;
 }
-.offers-container {
+.mat-column-title {
+	width: 35%;
+}
+.mat-column-fields {
+	width: 35%;
+}
+
+.mat-column-responses {
+	width:10%;
+}
+
+.mat-form-field {
+	width:100%;
+	display: flex;
+	justify-content: center;
+	
+}
+
+.dashboard {
+	width: 70%;
+	margin-right: auto;
+	margin-left: auto;
+}
+
+
+/*.offers-container {
   display: flex;
   flex-direction: column;
-  max-width: 800px;
+  max-width: 900px;
   justify-content: center;
   padding:'10%';
   margin: auto;
 }
+
+
+.filter {
+	width: 90%;
+	margin-right: auto;
+	margin-left: auto;
+}
+*/

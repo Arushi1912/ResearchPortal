@@ -5,6 +5,8 @@
 	    <mat-label> Upload Document </mat-label>
 	    <app-file-upload (fileSelected)="fileSelected($event)"></app-file-upload>
 	    <button mat-raised-button color="primary" style="float:right" (click)="submit()"> Enroll </button> 
+	    <h5 *ngIf="downloadURL | async"> Enrolled successfully! </h5>
+	        <div>{{ uploadPercent | async }}</div>
 	 </div>
 	 <br><br>
 		<div *ngIf="isLoaded" style="text-align: center;" class="project">
