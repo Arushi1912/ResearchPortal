@@ -65,7 +65,6 @@ export class EnrollOfferComponent implements OnInit {
                   this.updateDB(sUID,oUID, this.downloadURL);
                 })
             ).subscribe();
-
           // console.log(this.afStorage.ref(path).put(this.pdf).then((snapshot) => {
           //   let image = snapshot.downloadURL;
           //   console.log('image',image);
@@ -74,17 +73,14 @@ export class EnrollOfferComponent implements OnInit {
       }
   };
 
-  updateDB(sUID: any,oUID: any,dURL: any) {
-      dURL.subscribe(x=> {
+  updateDB(sUID: string,oUID: string,dURL: Observable<string>) {
+      dURL.subscribe(x => {
       let updates = {
         [`users/${sUID}/my_offers`]: { [oUID]: 'pending' },
         [`offers/${oUID}/status/students/${sUID}`]: { pdf: 'something', status: x}
-      }
+        }
       this.db.object(`/`).update(updates);
-
-
       })
-
   };
 
   submit(): void {
