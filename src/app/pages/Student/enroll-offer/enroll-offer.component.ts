@@ -76,8 +76,8 @@ export class EnrollOfferComponent implements OnInit {
   updateDB(sUID: string,oUID: string,dURL: Observable<string>) {
       dURL.subscribe(x => {
       let updates = {
-        [`users/${sUID}/my_offers`]: { [oUID]: 'pending' },
-        [`offers/${oUID}/status/students/${sUID}`]: { pdf: 'something', status: x}
+        [`users/${sUID}/my_offers/${oUID}`]: 'pending' ,
+        [`offers/${oUID}/status/students/${sUID}`]: { pdf: x, status: 'pending'}
         }
       this.db.object(`/`).update(updates);
       })

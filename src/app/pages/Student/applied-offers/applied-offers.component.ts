@@ -17,7 +17,7 @@ export class AppliedOffersComponent implements OnInit {
 	@ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
   dataSource: MatTableDataSource<AO>;
-  displayedColumns = ['status', 'title', '_id'];
+  displayedColumns = ['title', 'status','name'];
 
   constructor(private AO: AppliedOffersService, route: ActivatedRoute) {
     this.dataSource = new MatTableDataSource();
@@ -26,6 +26,10 @@ export class AppliedOffersComponent implements OnInit {
       this.dataSource.data = data;
       this.paginator.length = data.length;
     });
+  }
+  
+    applyFilter(filterValue: string): void {
+    this.dataSource.filter = filterValue.trim().toLowerCase();
   }
 
    ngOnInit() {
