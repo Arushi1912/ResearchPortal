@@ -11,6 +11,7 @@ export interface AO {
   status: string | null;
   name: string | null;
   _id: string | null;
+  preference: number | null;
 
 }
 
@@ -18,7 +19,8 @@ export const DEFAULT_AO: AO = {
   title: '',
   status: '',
   name: '',
-  _id: ''
+  _id: '',
+  preference: 0
 };
 
 
@@ -38,13 +40,12 @@ export class AppliedOffersService {
   	const offerUIDs$ = appliedOffers$.pipe(flatMap(y => from(Object.keys(y || {}))));
   	const n$ = appliedOffers$.pipe(map(y => Object.keys(y || {}).length));
     const profUID$ = offerUIDs$.pipe(flatMap(y => this.db.object(`/offers/${y}/teacherUID`).valueChanges()));
-    profUID$.subscribe(x=> console.log(x));
     const profName$ = profUID$.pipe(flatMap(y => this.db.object(`/users/${y}/displayName`).valueChanges()));
-    profName$.subscribe(x=> console.log(x));
+    const preferences$ = appliedOffers$.pipe(flatMap(y => from(Object.values(y || 0))));
   	const titleOffers$ = offerUIDs$.pipe(flatMap(y => this.db.object(`/offers/${y}/title`).valueChanges()));
     const statusOffers$ = this.auth.uid.pipe(flatMap(x => offerUIDs$.pipe(flatMap(y => this.db.object(`/offers/${y}/status/students/${x}/status`).valueChanges()))));
-    return n$.pipe(flatMap(n => zip(titleOffers$,statusOffers$, profName$, offerUIDs$).pipe(map(([title,status,name,offerUID]) => {
-    	return { status: status as string, title: title as string, name: name as string, _id: offerUID };
+    return n$.pipe(flatMap(n => zip(titleOffers$,statusOffers$, profName$, offerUIDs$, preferences$).pipe(map(([title,status,name,offerUID,preference]) => {
+    	return { status: status as string, title: title as string, name: name as string, _id: offerUID, preference: preference };
     }),take(n), toArray())));
 
   }

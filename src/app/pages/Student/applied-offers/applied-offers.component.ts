@@ -17,17 +17,16 @@ export class AppliedOffersComponent implements OnInit {
 	@ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
   dataSource: MatTableDataSource<AO>;
-  displayedColumns = ['title', 'status','name'];
+  displayedColumns = ['title', 'status','name','preference'];
 
   constructor(private AO: AppliedOffersService, route: ActivatedRoute) {
     this.dataSource = new MatTableDataSource();
     this.AO.fetchOffers().subscribe(data => {
-    	console.log('heeey',data);
       this.dataSource.data = data;
       this.paginator.length = data.length;
     });
   }
-  
+
     applyFilter(filterValue: string): void {
     this.dataSource.filter = filterValue.trim().toLowerCase();
   }

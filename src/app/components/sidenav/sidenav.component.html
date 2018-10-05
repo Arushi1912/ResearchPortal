@@ -1,4 +1,4 @@
-<div *ngIf="loggedIn|async">
+ <div *ngIf="loggedIn|async">
 <mat-sidenav-container>
     <mat-sidenav fxLayout="column" mode="side" opened="true">
       <mat-nav-list *ngFor = 'let ent of entry | async'>
@@ -9,8 +9,3 @@
     <router-outlet> </router-outlet>
 </mat-sidenav-container>
 </div>
-
-
-
-
- 

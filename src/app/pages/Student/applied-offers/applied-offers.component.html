@@ -19,12 +19,23 @@
 	    <td mat-cell *matCellDef="let element"> <div> {{ element.status }} </div> </td>
 	  </ng-container>
 
+	  	<!-- Professor Name -->
 	   <ng-container matColumnDef="name">
 	    <th mat-header-cell *matHeaderCellDef mat-sort-header> Professor Name </th>
 	    <td mat-cell *matCellDef="let element"> <div> {{ element.name }} </div> </td>
 	  </ng-container>
+	  
+	  <!-- Preferences -->
+	  <ng-container matColumnDef="preference">
+	    <th mat-header-cell *matHeaderCellDef mat-sort-header> Preferences </th>
+	    <td mat-cell *matCellDef="let element"> <div> {{ element.preference }} </div> </td>
+	  </ng-container>
+
+
 	  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
 	  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+	
+
 	</table>
 	<mat-paginator  [length]="dataTableLength"  [pageSize]="7" [pageSizeOptions]="[1, 5, 10, 25, 100]" > </mat-paginator>
 </div>
