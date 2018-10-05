@@ -17,13 +17,14 @@ export class OfferStatusComponent implements OnInit {
   dataSource: MatTableDataSource<{name: string, skills: string[], pdf: string, status: string}>;
   displayedColumns = ['name', 'skills', 'pdf', 'status'];
   update: Map<string, string> = new Map();
+  disable$: Observable<boolean>
 
   get disableSave() {
     return this.update.size == 0;
   }
 
-  constructor(private activatedRoute: ActivatedRoute, private db: AngularFireDatabase) {
-    const uid$ = this.activatedRoute.queryParams.pipe(map(params => params['uid']));
+  constructor(private readonly activatedRoute: ActivatedRoute, private readonly db: AngularFireDatabase) {
+    const uid$ = this.activatedRoute.params.pipe(map(params => params['uid']));
     const offerDetails$ = uid$.pipe(switchMap(uid => db.object(`offers/${uid}/status/students`).valueChanges()));
     const studentUIDs$ = offerDetails$.pipe(flatMap(offerDetails => from(Object.keys(offerDetails || {}))));
     const n$ = offerDetails$.pipe(map(offerDetails => Object.keys(offerDetails || {}).length));
@@ -46,6 +47,7 @@ export class OfferStatusComponent implements OnInit {
       this.dataSource.data = data;
       this.paginator.length = data.length;
     });
+    this.disable$ = uid$.pipe(flatMap(uid => db.object(`offers/${uid}/status/active`).valueChanges()), map(x => !x));
   }
 
   applyFilter(filterValue: string): void {
@@ -75,7 +77,7 @@ export class OfferStatusComponent implements OnInit {
   }
 
   saveChanges(): void {
-    const uid$ = this.activatedRoute.queryParams.pipe(map(params => params['uid']));
+    const uid$ = this.activatedRoute.params.pipe(map(params => params['uid']));
     const dbUpdate$ = uid$.pipe(map(ouid => {
       const obj:{[key: string]: any} = {};
       this.update.forEach((status, suid) => {
