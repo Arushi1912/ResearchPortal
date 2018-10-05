@@ -1,8 +1,8 @@
-import { Component, OnInit, ViewChild } from '@angular/core'
-import { MatPaginator, MatTableDataSource, MatSort } from '@angular/material';;
+import { Component, OnInit, ViewChild, EventEmitter } from '@angular/core'
+import { MatPaginator, MatTableDataSource, MatSort, MatCheckboxChange, MatSnackBar } from '@angular/material';;
 import { ActivatedRoute } from '@angular/router';
 import { AngularFireDatabase } from 'angularfire2/database';
-import { combineLatest, zip, from, Observable } from 'rxjs'
+import { combineLatest, zip, from, Observable, of } from 'rxjs'
 import { map, switchMap, flatMap, take, toArray } from 'rxjs/operators';
 
 @Component({
@@ -17,13 +17,16 @@ export class OfferStatusComponent implements OnInit {
   dataSource: MatTableDataSource<{name: string, skills: string[], pdf: string, status: string}>;
   displayedColumns = ['name', 'skills', 'pdf', 'status'];
   update: Map<string, string> = new Map();
-  disable$: Observable<boolean>
+  disable$: Observable<boolean>;
+  intake$: Observable<number | null>;
+  selected$: Observable<number>;
 
   get disableSave() {
     return this.update.size == 0;
   }
 
-  constructor(private readonly activatedRoute: ActivatedRoute, private readonly db: AngularFireDatabase) {
+  constructor(private readonly activatedRoute: ActivatedRoute, private readonly db: AngularFireDatabase,
+    private readonly snackBar: MatSnackBar) {
     const uid$ = this.activatedRoute.params.pipe(map(params => params['uid']));
     const offerDetails$ = uid$.pipe(switchMap(uid => db.object(`offers/${uid}/status/students`).valueChanges()));
     const studentUIDs$ = offerDetails$.pipe(flatMap(offerDetails => from(Object.keys(offerDetails || {}))));
@@ -41,6 +44,9 @@ export class OfferStatusComponent implements OnInit {
         uid: uid
       };
     }), take(n), toArray())));
+
+    this.intake$ = uid$.pipe(flatMap(uid => db.object<number>(`offers/${uid}/positions`).valueChanges()));
+    this.selected$ = data$.pipe(map(data => data.filter(x => x.status === 'pending').length));
 
     this.dataSource = new MatTableDataSource();
     data$.subscribe(data => {
@@ -62,13 +68,22 @@ export class OfferStatusComponent implements OnInit {
     window.open(url);
   }
 
-  selection(checked: boolean, uid: string, oldStatus: string): void {
-    const newStatus = checked ? 'approved' : 'pending';
-    if (newStatus === oldStatus) {
-      this.update.delete(uid);
-    } else {
-      this.update.set (uid, checked ? 'approved' : 'pending');
-    }
+  selection(source: MatCheckboxChange, uid: string, oldStatus: string): void {
+    const selected$ = this.selected$.pipe(map(x => x + (source.checked ? +1 : -1)));
+    zip(selected$, this.intake$).subscribe(([selected, intake]) => {
+      if (selected > (intake || 0)) {
+        source.checked = false;
+        this.snackBar.open(`You may only select ${intake} student${intake == 1 ? '' : 's'}.`, 'Dismiss', {duration: 3000});
+      } else {
+        const newStatus = source.checked ? 'approved' : 'pending';
+        if (newStatus === oldStatus) {
+          this.update.delete(uid);
+        } else {
+          this.update.set(uid, newStatus);
+        }
+        this.selected$ = of(selected);
+      }
+    });
   }
 
   ngOnInit() {
