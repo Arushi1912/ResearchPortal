@@ -18,6 +18,7 @@ import { LoginPageComponent } from './pages/Auth/login-page/login-page.component
 import { DetailOfferComponent } from './components/detail-offer/detail-offer.component';
 import { StudentGuard } from './guards/student.guard';
 import { TeacherGuard } from './guards/teacher.guard';
+import { OfferStatusGuard } from './guards/offer-status.guard';
 import { SidenavComponent } from './components/sidenav/sidenav.component';
 
 const routes: Routes = [
@@ -37,7 +38,7 @@ const routes: Routes = [
     { path: 'teacher', canActivate: [TeacherGuard], children: [
         { path: '', component: TeacherDashboardComponent},
         { path: 'profile', component: TeacherProfileComponent },
-        { path: 'offers', component: OfferStatusComponent },
+        { path: 'offers', canActivate: [OfferStatusGuard], component: OfferStatusComponent },
         { path: 'upload', component: UploadOffersComponent}
     ]},
     { path: 'login', component: LoginPageComponent },

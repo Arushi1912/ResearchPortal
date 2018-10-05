@@ -80,7 +80,6 @@ export class OfferStatusComponent implements OnInit {
       const obj:{[key: string]: any} = {};
       this.update.forEach((status, suid) => {
         obj[`offers/${ouid}/status/students/${suid}/status`] = status;
-        obj[`students/${suid}/my_offers/${ouid}`] = status;
       });
       return obj;
     }));
