@@ -5,7 +5,7 @@
 		<mat-icon matSuffix>search</mat-icon>
 	</mat-form-field>
 
-<table mat-table [dataSource]="dataSource" matSort>
+<mat-table  [dataSource]="dataSource" matSort matSortActive="preference" matSortDirection="asc" matSortDisableClear>
 
 	  <!-- Title Column -->
 	  <ng-container matColumnDef="title">
@@ -27,15 +27,16 @@
 	  
 	  <!-- Preferences -->
 	  <ng-container matColumnDef="preference">
-	    <th mat-header-cell *matHeaderCellDef mat-sort-header> Preferences </th>
+	    <th mat-header-cell *matHeaderCellDef> Preferences </th>
 	    <td mat-cell *matCellDef="let element"> <div> {{ element.preference }} </div> </td>
 	  </ng-container>
 
 
 	  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-	  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+	  <tr mat-row *matRowDef="let row; columns: displayedColumns;" [dragula]="something"></tr>
 	
 
-	</table>
+	</mat-table>
 	<mat-paginator  [length]="dataTableLength"  [pageSize]="7" [pageSizeOptions]="[1, 5, 10, 25, 100]" > </mat-paginator>
 </div>
+

@@ -7,7 +7,8 @@ import { AppComponent } from './app.component';
 
 import { AppRouter } from './app.routing';
 
-
+//dragula
+import { DragulaModule } from 'ng2-dragula';
 
 // firebase config and authentication
 import { environment } from '../environments/environment';
@@ -126,7 +127,8 @@ import { FileUploadComponent } from './components/file-upload/file-upload.compon
     AngularFireDatabaseModule,
     AngularFireAuthModule,
     AngularFireStorageModule,
-    PdfViewerModule
+    PdfViewerModule,
+    DragulaModule.forRoot()
   ],
   providers: [OffersService],
   exports: [MatMomentDateModule],
