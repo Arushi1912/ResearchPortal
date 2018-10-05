@@ -40,7 +40,7 @@ export class TeacherDashboardComponent implements OnInit {
   }
 
   showDetails(uid: string): void {
-    this.router.navigate(['teacher/offers'], {queryParams: {uid: uid}});
+    this.router.navigate(['teacher/offers', {uid: uid}]);
   }
 
 }

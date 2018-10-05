@@ -16,8 +16,7 @@ export class OfferStatusGuard implements CanActivate {
   canActivate(
     next: ActivatedRouteSnapshot,
     state: RouterStateSnapshot): Observable<boolean> | Promise<boolean> | boolean {
-    console.log('did guard');
-    const owningUID$ = this.db.object(`/offers/${next.queryParams['uid']}/teacherUID`).valueChanges();
+    const owningUID$ = this.db.object(`/offers/${next.params['uid']}/teacherUID`).valueChanges();
     return zip(this.authService.uid, owningUID$).pipe(map(([a, b]) => {
       if (a === b) {
         return true;
