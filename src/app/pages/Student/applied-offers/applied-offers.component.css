@@ -1,4 +1,4 @@
-/*dargula*/
+/*dragula*/
 
 /* in-flight clone */
 .gu-mirror {
@@ -9,6 +9,7 @@
   -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=80)";
   filter: alpha(opacity=80);
   pointer-events: none;
+  display: table-row;
 }
 /* high-performance display:none; helper */
 .gu-hide {
@@ -26,53 +27,42 @@
   opacity: 0.2;
   -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=20)";
   filter: alpha(opacity=20);
-}
-
-/*h4 {
-	text-align:center;
-}
-h6 {
-	color:blue;
+  display: table-row;
 }
 
 .mat-table {
+	display: table;
   margin-right: auto;
   margin-left: auto;
   width: 100%;
-  background-color: green;
 }
-
 
 .mat-column-title,  {
 	width: 25%;
-	background-color: red;
 }
 .mat-column-name {
 	width: 25%;
-	background-color: pink;
 }
 
 .mat-column-status {
 	width: 25%;
-	background-color: orange;
 }
 
 .mat-column-preference {
 	width: 25%;
-	background-color: blue;
-}*/
+}
 
-/*.mat-form-field {
+.mat-form-field {
 	width:100%;
 	display: flex;
 	justify-content: center;	
-}*/
+}
 
-/*.dashboard {
+.dashboard {
 	width: 70%;
 	margin-right: auto;
 	margin-left: auto;
-}*/
+}
 
 
 /*.offers-container {

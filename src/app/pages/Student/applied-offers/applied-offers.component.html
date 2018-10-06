@@ -5,7 +5,7 @@
 		<mat-icon matSuffix>search</mat-icon>
 	</mat-form-field>
 
-	<mat-table  [dataSource]="dataSource" matSort matSortActive="preference" matSortDirection="asc" matSortDisableClear>
+	<table mat-table  [dataSource]="dataSource" matSort  matSortDisableClear>
 
 		<!-- Title Column -->
 		<ng-container matColumnDef="title">
@@ -29,9 +29,9 @@
 
 		<tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
 
-	</mat-table>
+	</table>
 
-	<mat-table [dragula]="'something'" [dataSource]="dataSource" matSort matSortActive="preference" matSortDirection="asc" matSortDisableClear>
+	<mat-table [dragula]="DRAGULA_GROUP_NAME" [(dragulaModel)]="this.dataSource.data" [dataSource]="dataSource" >
 
 		<!-- Title Column -->
 		<ng-container matColumnDef="title">
@@ -58,4 +58,6 @@
 	</mat-table>
 
 	<mat-paginator  [length]="dataTableLength"  [pageSize]="7" [pageSizeOptions]="[1, 5, 10, 25, 100]" > </mat-paginator>
+	<button mat-flat-button class="save-changes" [disabled]="disableSave" (click)="saveChanges()">Save Changes</button>
+
 </div>
