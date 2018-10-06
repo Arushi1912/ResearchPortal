@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { AngularFireAuth  } from 'angularfire2/auth';
 import { AngularFireDatabase } from 'angularfire2/database';
 import { Router } from '@angular/router';
-import { Observable, of, from, zip } from 'rxjs';
+import { Observable, of, from, zip, combineLatest } from 'rxjs';
 import { map, flatMap, toArray, take } from 'rxjs/operators';
 import { AuthService } from 'src/app/services/auth.service';
 
@@ -43,7 +43,7 @@ export class AppliedOffersService {
     const profName$ = profUID$.pipe(flatMap(y => this.db.object(`/users/${y}/displayName`).valueChanges()));
     const preferences$ = appliedOffers$.pipe(flatMap(y => from(Object.values(y || 0))));
   	const titleOffers$ = offerUIDs$.pipe(flatMap(y => this.db.object(`/offers/${y}/title`).valueChanges()));
-    const statusOffers$ = this.auth.uid.pipe(flatMap(x => offerUIDs$.pipe(flatMap(y => this.db.object(`/offers/${y}/status/students/${x}/status`).valueChanges()))));
+    const statusOffers$ = combineLatest(offerUIDs$, this.auth.uid).pipe(flatMap(([y, x]) => this.db.object(`/offers/${y}/status/students/${x}/status`).valueChanges()));
     return n$.pipe(flatMap(n => zip(titleOffers$,statusOffers$, profName$, offerUIDs$, preferences$).pipe(map(([title,status,name,offerUID,preference]) => {
     	return { status: status as string, title: title as string, name: name as string, _id: offerUID, preference: preference };
     }),take(n), toArray())));
