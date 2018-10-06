@@ -289,6 +289,4 @@ interface OfferData {
   prerequisites: string;
 }
 
-interface ChildData {
-  [key: string]: any;
-}
+interface ChildData { [key: string]: any; }

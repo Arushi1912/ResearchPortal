@@ -1,16 +1,28 @@
 mat-card {
+/*<<<<<<< HEAD
 	margin:30px;
 	height:100%;
 	display:flex;
 	min-width: 250px;
 	max-width: 500px;
 	justify-content: center;
+=======*/
+	height: 100%;
+	display:flex;
+	flex: 1 1 auto;
+	justify-content: center;
+}
+form {
+  max-width:800px;
+	/*max-width: 500px;*/
+	/*flex-wrap: wrap;*/
 }
 
 mat-card-title {
 	text-align: center;
 }
 
+/*<<<<<<< HEAD
 mat-card-content {
 	padding-left: 30%;
 	padding-right: 30%;
@@ -22,6 +34,12 @@ mat-card-actions {
 	padding-right: 30%;
 	max-width: 1000px;
 }
+=======*/
+/*mat-card-content {
+	width: 300px;
+	margin-left: auto;
+	margin-right: auto;
+}*/
 
 mat-form-field {
 	width: 100%;
@@ -29,7 +47,7 @@ mat-form-field {
 
 table {
 	table-layout: fixed;
-	width: 100%;
+	/*width: 100%;*/
 }
 
 .table-type {

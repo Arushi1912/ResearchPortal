@@ -1,0 +1,13 @@
+img {
+    border-radius: 50%;
+}
+.button-row button,
+.button-row a {
+  margin-right: 20px;
+}
+
+/*mat-menu {
+	color: red;
+	background-color: yellow;
+	width: 200px;
+}*/

@@ -1,7 +1,10 @@
-<app-sidenav> </app-sidenav>
-
-<!-- <app-sidenav></app-sidenav>
+<mat-toolbar color="primary">
+  <span class ="title-center">The Research Portal </span>
+  <span class="example-fill-remaining-space"></span>
+  <span><app-user-navigation></app-user-navigation></span>
+</mat-toolbar>
+<app-sidenav></app-sidenav>
 <div *ngIf = "loggedIn|async; else logg"></div>
 <ng-template #logg>
 	<router-outlet></router-outlet>
-</ng-template> -->
+</ng-template>
