@@ -59,7 +59,7 @@ export class UploadOffersComponent implements OnInit {
   prereqAddOnBlur = false;
   allPrereqs: Observable<Set<string>> = of(new Set());
   filteredPrereqs: Observable<Set<string>>;
-  prereqControl = new FormControl('');
+  prereqControl = new FormControl('', [this.hasPrereqValidator.bind(this)]);
 
   pdf: File | null = null;
 
@@ -128,6 +128,10 @@ export class UploadOffersComponent implements OnInit {
     return this.fields.length > 0 ? null : {'emptyField': ''};
   }
 
+  hasPrereqValidator(control: AbstractControl): {[key: string]: any} | null {
+    return this.prereqs.length > 0 ? null : {'emptyPrereq': ''};
+  }
+
   get fieldInvalidReason(): string {
     if (this.fieldControl.hasError('invalidField')) {
       const invalidFields = this.fieldControl.getError('invalidField');
@@ -135,6 +139,10 @@ export class UploadOffersComponent implements OnInit {
       return `${invalidFields.join(', ')} ${message}.`;
     }
     return 'Enter a field to continue';
+  }
+
+  get prereqInvalidReason(): string {
+    return 'Enter a prerequisite to continue';
   }
 
   get nPositionsInvalidReason(): string {
@@ -160,6 +168,7 @@ export class UploadOffersComponent implements OnInit {
 
   removePrereq(prereq: string): void {
     this.removeHelper(prereq, this.prereqs);
+    this.prereqControl.updateValueAndValidity();
   }
 
   private resetHelper(elem: ElementRef, control: FormControl): void {
@@ -273,6 +282,25 @@ export class UploadOffersComponent implements OnInit {
               })
         )
       );
+      // const fieldUIDs$ = this.fieldToUID.pipe(map(uids => this.fields.map(x => uids.get(x))));
+      // const update$ = zip(fieldUIDs$, this.auth.uid).pipe(map(([fuids, tuid]) => {
+      //   return {
+      //     updates: {
+      //       branch: fuids.reduce((o, key) => {...o, [`${key}`]: true}, {}),
+      //       desc: description,
+      //       duration: this.durationControl.value,
+      //       positions: this.nPositionsControl.value,
+      //       prerequisites: this.prereqs.join(', '),
+      //       status: {active: true, date:  this.dateControl.value.format('LL')},
+      //       teacherUID: tuid,
+      //       title: title
+      //     },
+      //     updatePath: '/offers',
+      //     pdfFile: this.pdf,
+      //     pdfPath: 'path'
+      //   };
+      // }))
+
     }
   }
 
