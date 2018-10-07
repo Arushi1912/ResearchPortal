@@ -64,7 +64,22 @@
 	margin-left: auto;
 }
 
+.mat-row {
+  cursor: pointer;
+}
 
+.mat-row:hover {
+  transform: scale(1);
+  -webkit-transform: scale(1);
+  -moz-transform: scale(1);
+  box-shadow: 0px 0px 5px rgba(0,0,0,0.3);
+  -webkit-box-shadow: 0px 0px 5px rgba(0,0,0,0.3);
+  -moz-box-shadow: 0px 0px 5px rgba(0,0,0,0.3);
+}
+
+.save-changes {
+  float: right;
+}
 /*.offers-container {
   display: flex;
   flex-direction: column;
