@@ -120,6 +120,7 @@ import { FileUploadComponent } from './components/file-upload/file-upload.compon
     MatMomentDateModule,
     MatChipsModule,
     MatAutocompleteModule,
+    MatSnackBarModule,
     MatTableModule,
     MatPaginatorModule,
     MatSortModule,

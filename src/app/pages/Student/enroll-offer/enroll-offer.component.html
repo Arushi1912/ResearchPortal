@@ -4,9 +4,10 @@
 	 <div class="enroll">
 	    <mat-label> Upload Document </mat-label>
 	    <app-file-upload (fileSelected)="fileSelected($event)"></app-file-upload>
+	     <mat-progress-bar *ngIf="setProgressBar" [mode]="mode" [value]="progressBarValue"></mat-progress-bar>
+	     <br>
 	    <button mat-raised-button color="primary" style="float:right" (click)="submit()"> Enroll </button> 
-	    <mat-progress-bar  [mode]="mode" [value]="progressBarValue"></mat-progress-bar>
-	    <h5 *ngIf="downloadURL | async"> Enrolled successfully! </h5>
+	   
 	 </div>
 	 <br><br>
 		<div *ngIf="isLoaded" style="text-align: center;" class="project">

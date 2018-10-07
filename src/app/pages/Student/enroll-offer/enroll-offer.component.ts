@@ -25,6 +25,7 @@ export class EnrollOfferComponent implements OnInit {
   uploadPercent?: Observable<number | undefined>;
   downloadURL?: Observable<string>;
   progressBarValue: string = '';
+  setProgressBar: boolean = false;
 
   constructor(public afStorage: AngularFireStorage, route: ActivatedRoute, offersService: OffersService, private authService: AuthService, private db: AngularFireDatabase, public snackBar: MatSnackBar) {
     this.uid$ = route.queryParams.pipe( map(params => params['offer']) );
@@ -56,9 +57,9 @@ export class EnrollOfferComponent implements OnInit {
     this.page--
   };
 
-  openSnackBar(message: string) {
-    this.snackBar.open(message {
-      duration: 2000,
+  openSnackBar(message: string, action: string) {
+    this.snackBar.open(message, action {
+      duration: 2000
     });
   }
 
@@ -70,7 +71,7 @@ export class EnrollOfferComponent implements OnInit {
            this.uploadPercent = task.percentageChanges();
            task.snapshotChanges().pipe(
                 finalize(() => { 
-                  this.openSnackBar('Enrolled successfully!');
+                  this.openSnackBar('Enrolled successfully!', 'Close');
                   this.downloadURL = ref.getDownloadURL(); 
                   this.updateDB(sUID,oUID, this.downloadURL);
                 })
@@ -94,6 +95,7 @@ export class EnrollOfferComponent implements OnInit {
   submit(): void {
     let confirm = window.confirm("Are you sure you want to enroll?")
     if (confirm) {
+      this.setProgressBar = true;
       zip(this.authService.uid, this.uid$).subscribe(([sUID, oUID]) => {
          this.uploadDocuments(sUID,oUID);
         }
