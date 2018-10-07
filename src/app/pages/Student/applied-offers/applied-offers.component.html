@@ -1,3 +1,63 @@
-<p>
-  applied-offers works!
-</p>
+<div class="dashboard mat-elevation-z8">
+
+	<mat-form-field appearance="standard">
+		<input matInput placeholder="Filter..." (keyup)="applyFilter($event.target.value)">
+		<mat-icon matSuffix>search</mat-icon>
+	</mat-form-field>
+
+	<table mat-table  [dataSource]="dataSource" matSort  matSortDisableClear>
+
+		<!-- Title Column -->
+		<ng-container matColumnDef="title">
+			<th mat-header-cell *matHeaderCellDef mat-sort-header> Title </th>
+		</ng-container>
+
+		<!-- Status Column -->
+		<ng-container matColumnDef="status">
+			<th mat-header-cell *matHeaderCellDef mat-sort-header> Status </th>
+		</ng-container>
+
+		<!-- Professor Name -->
+		<ng-container matColumnDef="name">
+			<th mat-header-cell *matHeaderCellDef mat-sort-header> Professor Name </th>
+		</ng-container>
+
+		<!-- Preferences -->
+		<ng-container matColumnDef="preference">
+			<th mat-header-cell *matHeaderCellDef> Preferences </th>
+		</ng-container>
+
+		<tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+
+	</table>
+
+	<mat-table [dragula]="DRAGULA_GROUP_NAME" [(dragulaModel)]="this.dataSource.data" [dataSource]="dataSource" >
+
+		<!-- Title Column -->
+		<ng-container matColumnDef="title">
+			<td mat-cell *matCellDef="let element"> <div> <a style="color:purple"> {{ element.title }} </a> </div> </td>
+		</ng-container>
+
+		<!-- Status Column -->
+		<ng-container matColumnDef="status">
+			<td mat-cell *matCellDef="let element"> <div> {{ element.status }} </div> </td>
+		</ng-container>
+
+		<!-- Professor Name -->
+		<ng-container matColumnDef="name">
+			<td mat-cell *matCellDef="let element"> <div> {{ element.name }} </div> </td>
+		</ng-container>
+
+		<!-- Preferences -->
+		<ng-container matColumnDef="preference">
+			<td mat-cell *matCellDef="let element"> <div> {{ element.preference }} </div> </td>
+		</ng-container>
+
+		<tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+	</mat-table>
+
+	<mat-paginator  [length]="dataTableLength"  [pageSize]="7" [pageSizeOptions]="[1, 5, 10, 25, 100]" > </mat-paginator>
+	<button mat-flat-button class="save-changes" [disabled]="disableSave" (click)="saveChanges()">Save Changes</button>
+
+</div>
