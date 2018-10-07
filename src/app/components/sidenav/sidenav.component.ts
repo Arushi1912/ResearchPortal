@@ -14,6 +14,11 @@ const STUDENT_ENTRIES = [
     name: 'Dashboard',
     link: './student/dashboard',
     icon: 'view_list'
+  },
+  {
+    name: 'Applied Offers',
+    link: './student/applied-offers',
+    icon: 'view_list'
   }
 ];
 
