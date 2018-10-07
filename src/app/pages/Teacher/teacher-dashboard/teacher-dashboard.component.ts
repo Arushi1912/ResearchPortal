@@ -18,7 +18,7 @@ export class TeacherDashboardComponent implements OnInit {
   dataSource: MatTableDataSource<TeacherDashboardOfferData>;
   displayedColumns = ['title', 'fields', 'responses', 'deadline'];
 
-  constructor(dataService: TeacherDashboardDataService, private readonly router: Router) {
+  constructor(readonly dataService: TeacherDashboardDataService, private readonly router: Router) {
     this.dataSource = new MatTableDataSource();
     dataService.dashboardData.subscribe(data => {
       this.dataSource.data = data;
@@ -41,7 +41,7 @@ export class TeacherDashboardComponent implements OnInit {
   }
 
   showDetails(uid: string): void {
-    this.router.navigate(['teacher/offers'], {queryParams: {uid: uid}});
+    this.router.navigate(['teacher/offers', {uid: uid}]);
   }
 
 }
