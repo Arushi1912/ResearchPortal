@@ -290,3 +290,7 @@ interface OfferData {
 }
 
 interface ChildData { [key: string]: any; }
+
+interface ChildData {
+  [key: string]: any;
+}
