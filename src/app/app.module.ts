@@ -31,6 +31,7 @@ import {MatInputModule} from '@angular/material/input';
 import {MatCheckboxModule} from '@angular/material/checkbox';
 import {MatTableModule} from '@angular/material/table';
 import {MatPaginatorModule} from '@angular/material/paginator';
+import {MatSnackBarModule} from '@angular/material/snack-bar';
 import {MatSortModule} from '@angular/material/sort';
 import {MatSidenavModule} from '@angular/material/sidenav';
 import {MatListModule} from '@angular/material/list';
@@ -39,7 +40,6 @@ import {MatDatepickerModule} from '@angular/material/datepicker';
 import {MatMomentDateModule} from '@angular/material-moment-adapter';
 import {MatChipsModule} from '@angular/material/chips';
 import {MatAutocompleteModule} from '@angular/material';
-import {MatSnackBarModule} from '@angular/material/snack-bar';
 
 // npm
 import { PdfViewerModule } from 'ng2-pdf-viewer';
@@ -108,6 +108,7 @@ import { FileUploadComponent } from './components/file-upload/file-upload.compon
     MatInputModule,
     MatTableModule,
     MatPaginatorModule,
+    MatSnackBarModule,
     MatSortModule,
     MatFormFieldModule,
     MatCheckboxModule,
