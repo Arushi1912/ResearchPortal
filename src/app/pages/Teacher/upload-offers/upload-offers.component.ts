@@ -48,8 +48,8 @@ export class UploadOffersComponent implements OnInit {
   fieldRemovable = true;
   fieldAddOnBlur = false;
   _validField = new Map<string, boolean>();
-  allFields: Observable<string[]> = of([]);
-  filteredFields: Observable<string[]>;
+  allFields: Observable<Set<string>> = of(new Set());
+  filteredFields: Observable<Set<string>>;
   separatorKeysCodes: number[] = [COMMA, ENTER];
   fieldControl = new FormControl('', [this.hasFieldValidator.bind(this)]);
 
@@ -57,9 +57,9 @@ export class UploadOffersComponent implements OnInit {
   prereqSelectable = true;
   prereqRemovable = true;
   prereqAddOnBlur = false;
-  allPrereqs: Observable<string[]> = of([]);
-  filteredPrereqs: Observable<string[]>;
-  prereqControl = new FormControl('');
+  allPrereqs: Observable<Set<string>> = of(new Set());
+  filteredPrereqs: Observable<Set<string>>;
+  prereqControl = new FormControl('', [this.hasPrereqValidator.bind(this)]);
 
   pdf: File | null = null;
 
@@ -79,7 +79,7 @@ export class UploadOffersComponent implements OnInit {
         branch => [(branch.payload.val() as BranchData).name.toLowerCase(), branch.payload.key || ''] as [string, string]
         ))));
 
-    this.allFields = this.fieldToUID.pipe(map(branches => Array.from(branches.keys())));
+    this.allFields = this.fieldToUID.pipe(map(branches => new Set(branches.keys())));
 
     this.filteredFields = this.tagFilter(this.fieldControl, this.allFields, this.fields);
 
@@ -90,13 +90,13 @@ export class UploadOffersComponent implements OnInit {
     this.filteredPrereqs = this.tagFilter(this.prereqControl, this.allPrereqs, this.prereqs);
   }
 
-  private tagFilter(control: FormControl, collection: Observable<string[]>, ignore: string[]) {
+  private tagFilter(control: FormControl, collection: Observable<Set<string>>, ignore: string[]) {
     return control.valueChanges.pipe(
       startWith(null),
       switchMap(_partial => {
         const partial = (_partial || '').toLowerCase();
         return collection.pipe(map(
-          collectionRef => collectionRef.filter(item => item.includes(partial) && !ignore.includes(item))
+          ref => new Set<string>(Array.from(ref.values()).filter(item => item.includes(partial) && !ignore.includes(item)))
         ));
       }
       )
@@ -128,13 +128,21 @@ export class UploadOffersComponent implements OnInit {
     return this.fields.length > 0 ? null : {'emptyField': ''};
   }
 
+  hasPrereqValidator(control: AbstractControl): {[key: string]: any} | null {
+    return this.prereqs.length > 0 ? null : {'emptyPrereq': ''};
+  }
+
   get fieldInvalidReason(): string {
     if (this.fieldControl.hasError('invalidField')) {
       const invalidFields = this.fieldControl.getError('invalidField');
       const message = invalidFields.length === 1 ? 'is not a valid field' : 'are not valid fields';
-      return `${invalidFields.join()} ${message}.`;
+      return `${invalidFields.join(', ')} ${message}.`;
     }
     return 'Enter a field to continue';
+  }
+
+  get prereqInvalidReason(): string {
+    return 'Enter a prerequisite to continue';
   }
 
   get nPositionsInvalidReason(): string {
@@ -160,6 +168,7 @@ export class UploadOffersComponent implements OnInit {
 
   removePrereq(prereq: string): void {
     this.removeHelper(prereq, this.prereqs);
+    this.prereqControl.updateValueAndValidity();
   }
 
   private resetHelper(elem: ElementRef, control: FormControl): void {
@@ -215,7 +224,7 @@ export class UploadOffersComponent implements OnInit {
   }
 
   private validFieldObservable(field: string): Observable<boolean> {
-    return this.allFields.pipe(map((fields: string[]) => fields.includes(field) ));
+    return this.allFields.pipe(map(fields => fields.has(field) ));
   }
 
   private validField(field: string): boolean {
@@ -273,6 +282,25 @@ export class UploadOffersComponent implements OnInit {
               })
         )
       );
+      // const fieldUIDs$ = this.fieldToUID.pipe(map(uids => this.fields.map(x => uids.get(x))));
+      // const update$ = zip(fieldUIDs$, this.auth.uid).pipe(map(([fuids, tuid]) => {
+      //   return {
+      //     updates: {
+      //       branch: fuids.reduce((o, key) => {...o, [`${key}`]: true}, {}),
+      //       desc: description,
+      //       duration: this.durationControl.value,
+      //       positions: this.nPositionsControl.value,
+      //       prerequisites: this.prereqs.join(', '),
+      //       status: {active: true, date:  this.dateControl.value.format('LL')},
+      //       teacherUID: tuid,
+      //       title: title
+      //     },
+      //     updatePath: '/offers',
+      //     pdfFile: this.pdf,
+      //     pdfPath: 'path'
+      //   };
+      // }))
+
     }
   }
 
