@@ -39,6 +39,7 @@ import {MatDatepickerModule} from '@angular/material/datepicker';
 import {MatMomentDateModule} from '@angular/material-moment-adapter';
 import {MatChipsModule} from '@angular/material/chips';
 import {MatAutocompleteModule} from '@angular/material';
+import {MatSnackBarModule} from '@angular/material/snack-bar';
 
 // npm
 import { PdfViewerModule } from 'ng2-pdf-viewer';
@@ -122,6 +123,7 @@ import { FileUploadComponent } from './components/file-upload/file-upload.compon
     MatPaginatorModule,
     MatSortModule,
     MatListModule,
+    MatSnackBarModule,
     ReactiveFormsModule,
     AngularFireModule.initializeApp(environment.firebase, 'angular-auth-firebase'),
     AngularFireDatabaseModule,
