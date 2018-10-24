@@ -1,0 +1,64 @@
+h4 {
+	text-align:center;
+}
+h6 {
+	color:blue;
+}
+.mat-table {
+  margin-right: auto;
+  margin-left: auto;
+  width:100%;
+}
+.mat-column-title {
+	width: 35%;
+}
+.mat-column-fields {
+	width: 35%;
+}
+
+.mat-column-responses {
+	width:10%;
+}
+
+.mat-form-field {
+	width:100%;
+	display: flex;
+	justify-content: center;
+	
+}
+.mat-row {
+  cursor: pointer;
+}
+
+.mat-row:hover {
+  transform: scale(1);
+  -webkit-transform: scale(1);
+  -moz-transform: scale(1);
+  box-shadow: 0px 0px 5px rgba(0,0,0,0.3);
+  -webkit-box-shadow: 0px 0px 5px rgba(0,0,0,0.3);
+  -moz-box-shadow: 0px 0px 5px rgba(0,0,0,0.3);
+}
+
+.dashboard {
+	width: 70%;
+	margin-right: auto;
+	margin-left: auto;
+}
+
+
+/*.offers-container {
+  display: flex;
+  flex-direction: column;
+  max-width: 900px;
+  justify-content: center;
+  padding:'10%';
+  margin: auto;
+}
+
+
+.filter {
+	width: 90%;
+	margin-right: auto;
+	margin-left: auto;
+}
+*/

@@ -1,3 +1,99 @@
-<p>
-  upload-offers works!
-</p>
+<mat-card class="mat-elevation-z8"><form>
+    <mat-card-title>Create a New Offer</mat-card-title>
+    <mat-card-content>
+        <mat-form-field>
+            <mat-label>Name</mat-label>
+            <input #name matInput [formControl]="nameControl" required>
+            <mat-error *ngIf="nameControl.invalid">{{nameInvalidReason}}</mat-error>
+        </mat-form-field>
+        <mat-form-field>
+            <mat-label>Fields *</mat-label>
+            <mat-chip-list #fieldList [formControl]="fieldControl">
+                <mat-chip
+                    *ngFor="let field of fields"
+                    [ngStyle] = "fieldStyle(field)"
+                    [selectable]="fieldSelectable"
+                    [removable]="fieldRemovable"
+                    (removed)="removeField(field)">
+                    {{field}}
+                    <mat-icon matChipRemove *ngIf="fieldRemovable">cancel</mat-icon>
+                </mat-chip>
+                <input
+                    #fieldInput
+                    [formControl]="fieldControl"
+                    [matAutocomplete]="fieldAuto"
+                    [matChipInputFor]="fieldList"
+                    [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+                    [matChipInputAddOnBlur]="fieldAddOnBlur"
+                    (matChipInputTokenEnd)="addField($event)"
+                    (change)="revalidate($event)">
+            </mat-chip-list>
+            <mat-autocomplete #fieldAuto="matAutocomplete" (optionSelected)="selectedField($event)">
+                <mat-option *ngFor="let field of filteredFields | async" [value]="field">
+                    {{field}}
+                </mat-option>
+            </mat-autocomplete>
+            <mat-error *ngIf="fieldControl.invalid">{{fieldInvalidReason}}</mat-error>
+        </mat-form-field>
+        <mat-form-field class="table-type table-type-left">
+            <mat-label>Duration (in weeks)</mat-label>
+            <input #duration matInput [formControl]="durationControl" type="number" required>
+            <mat-error *ngIf="durationControl.invalid">{{durationInvalidReason}}</mat-error>
+        </mat-form-field>
+        <mat-form-field class="table-type table-type-right">
+            <mat-label>Number of positions</mat-label>
+            <input #nPositions matInput [formControl]="nPositionsControl" type="number" required>
+            <mat-error *ngIf="nPositionsControl.invalid">{{nPositionsInvalidReason}}</mat-error>
+        </mat-form-field>
+        <mat-form-field>
+            <mat-label>Description</mat-label>
+            <textarea #description matInput 
+                cdkTextareaAutosize
+                cdkAutosizeMinRows="3"
+                cdkAutosizeMaxRows="10"
+                placeholder="This project is about.."></textarea>
+        </mat-form-field>
+        <mat-form-field>
+            <mat-label>Prerequisites *</mat-label>
+            <mat-chip-list #prereqList [formControl]="prereqControl">
+                <mat-chip
+                    *ngFor="let prereq of prereqs"
+                    [selectable]="prereqSelectable"
+                    [removable]="prereqRemovable"
+                    (removed)="removePrereq(prereq)">
+                    {{prereq}}
+                    <mat-icon matChipRemove *ngIf="prereqRemovable">cancel</mat-icon>
+                </mat-chip>
+                <input
+                    #prereqInput
+                    [formControl]="prereqControl"
+                    [matAutocomplete]="prereqAuto"
+                    [matChipInputFor]="prereqList"
+                    [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+                    [matChipInputAddOnBlur]="prereqAddOnBlur"
+                    (matChipInputTokenEnd)="addPrereq($event)">
+            </mat-chip-list>
+            <mat-autocomplete #prereqAuto="matAutocomplete" (optionSelected)="selectedPrereq($event)">
+                <mat-option *ngFor="let prereq of filteredPrereqs | async" [value]="prereq">
+                    {{prereq}}
+                </mat-option>
+            </mat-autocomplete>
+            <mat-error *ngIf="prereqControl.invalid">{{prereqInvalidReason}}</mat-error>
+        </mat-form-field>
+        <mat-form-field>
+            <input matInput [matDatepickerFilter]="dateFilter" [matDatepicker]="picker" placeholder="Application due date" [formControl]="dateControl" required>
+            <mat-error *ngIf="dateControl.invalid">{{dateInvalidReason}}</mat-error>
+            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+        <app-file-upload (fileSelected)="fileSelected($event)"></app-file-upload>
+        <mat-form-field>
+            <mat-label>Questionnaire</mat-label>
+            <input #questionnaire matInput type=url>
+            <mat-hint>If you would like applicants to fill out a questionnaire (eg: Google Forms) you may paste the url here</mat-hint>
+        </mat-form-field>
+    </mat-card-content>
+    <mat-card-actions>
+        <button mat-flat-button style="float:right" [disabled]="disableSubmit" (click)="submit(description.value, questionnaire.value)">Submit</button>
+    </mat-card-actions>
+</form></mat-card>

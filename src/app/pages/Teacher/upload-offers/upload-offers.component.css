@@ -1,0 +1,43 @@
+mat-card {
+	height: 100%;
+	display:flex;
+	flex: 1 1 auto;
+	justify-content: center;
+}
+form {
+  max-width:800px;
+	/*max-width: 500px;*/
+	/*flex-wrap: wrap;*/
+}
+
+mat-card-title {
+	text-align: center;
+}
+
+
+mat-form-field {
+	width: 100%;
+}
+
+table {
+	table-layout: fixed;
+	/*width: 100%;*/
+}
+
+.table-type {
+	width: auto;
+}
+
+.table-type-left {
+	float: left;
+}
+
+.table-type-right {
+	float: right;
+}
+
+@media only screen and (max-width: 1006px) {
+	.table-type-right {
+		float: left;
+	}
+}

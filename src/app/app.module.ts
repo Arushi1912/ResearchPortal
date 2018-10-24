@@ -4,16 +4,18 @@ import { BrowserModule } from '@angular/platform-browser';
 import { NgModule } from '@angular/core';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { AppComponent } from './app.component';
-import { AppHomeComponent } from './pages/landingPage/HomeComponent/app.home.component';
-import { AppAboutComponent } from './pages/landingPage/AboutComponent/app.about.component';
-import { AppContactComponent } from './pages/landingPage/ContactComponent/app.contact.component';
+
 import { AppRouter } from './app.routing';
+
+//dragula
+import { DragulaModule } from 'ng2-dragula';
 
 // firebase config and authentication
 import { environment } from '../environments/environment';
 import { AngularFireModule } from 'angularfire2';
 import { AngularFireDatabaseModule } from 'angularfire2/database';
 import { AngularFireAuthModule } from 'angularfire2/auth';
+import { AngularFireStorageModule } from 'angularfire2/storage';
 import { FormsModule, FormControl, ReactiveFormsModule } from '@angular/forms';
 
 // material components
@@ -30,9 +32,21 @@ import {MatCheckboxModule} from '@angular/material/checkbox';
 import {MatTableModule} from '@angular/material/table';
 import {MatChipsModule} from '@angular/material/chips';
 
+import {MatPaginatorModule} from '@angular/material/paginator';
+import {MatSnackBarModule} from '@angular/material/snack-bar';
+import {MatSortModule} from '@angular/material/sort';
+import {MatSidenavModule} from '@angular/material/sidenav';
+import {MatListModule} from '@angular/material/list';
+import {MatSelectModule} from '@angular/material/select';
+import {MatDatepickerModule} from '@angular/material/datepicker';
+import {MatMomentDateModule} from '@angular/material-moment-adapter';
+import {MatAutocompleteModule} from '@angular/material';
 
-
+// npm
+import { PdfViewerModule } from 'ng2-pdf-viewer';
 import { NotFoundComponent } from './components/notFound/not-found.component';
+import { DetailOfferComponent } from './components/detail-offer/detail-offer.component';
+import { EnrollOfferComponent } from './pages/Student/enroll-offer/enroll-offer.component';
 import { StudentDashboardComponent } from './pages/Student/student-dashboard/student-dashboard.component';
 import { StudentProfileComponent } from './pages/Student/student-profile/student-profile.component';
 import { OffersComponent } from './pages/Student/offers/offers.component';
@@ -43,6 +57,17 @@ import { UploadOffersComponent } from './pages/Teacher/upload-offers/upload-offe
 import { OfferStatusComponent } from './pages/Teacher/offer-status/offer-status.component';
 import { LoginPageComponent } from './pages/Auth/login-page/login-page.component';
 import { UserNavigationComponent } from './components/user-navigation/user-navigation.component';
+import { DatatableComponent } from './components/datatable/datatable.component';
+import { AppHomeComponent } from './pages/landingPage/HomeComponent/app.home.component';
+import { AppAboutComponent } from './pages/landingPage/AboutComponent/app.about.component';
+import { AppContactComponent } from './pages/landingPage/ContactComponent/app.contact.component';
+// services
+import { OffersService } from './services/offers.service';
+
+import { SidenavComponent } from './components/sidenav/sidenav.component';
+
+import { FileUploadComponent } from './components/file-upload/file-upload.component';
+
 
 
 @NgModule({
@@ -61,8 +86,12 @@ import { UserNavigationComponent } from './components/user-navigation/user-navig
     UploadOffersComponent,
     OfferStatusComponent,
     LoginPageComponent,
-    UserNavigationComponent
-
+    UserNavigationComponent,
+    DatatableComponent,
+    DetailOfferComponent,
+    EnrollOfferComponent,
+    SidenavComponent,
+    FileUploadComponent,
   ],
   imports: [
     BrowserModule,
@@ -77,16 +106,37 @@ import { UserNavigationComponent } from './components/user-navigation/user-navig
     MatButtonModule,
     MatDialogModule,
     MatInputModule,
+    MatTableModule,
+    MatPaginatorModule,
+    MatSnackBarModule,
+    MatSortModule,
     MatFormFieldModule,
     MatCheckboxModule,
     MatTableModule,
     MatChipsModule,
+    MatCheckboxModule,
+    MatSidenavModule,
+    MatListModule,
+    MatSelectModule,
+    MatDatepickerModule,
+    MatMomentDateModule,
+    MatChipsModule,
+    MatAutocompleteModule,
+    MatTableModule,
+    MatPaginatorModule,
+    MatSortModule,
+    MatListModule,
+    MatSnackBarModule,
     ReactiveFormsModule,
     AngularFireModule.initializeApp(environment.firebase, 'angular-auth-firebase'),
     AngularFireDatabaseModule,
     AngularFireAuthModule,
+    AngularFireStorageModule,
+    PdfViewerModule,
+    DragulaModule.forRoot()
   ],
-  providers: [],
+  providers: [OffersService],
+  exports: [MatMomentDateModule],
   bootstrap: [AppComponent],
   entryComponents: [
     AppHomeComponent,
