@@ -4,7 +4,7 @@ import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DateAdapter, MAT_DATE_FORMATS } from '@angular/material/core';
 import { AngularFireDatabase } from 'angularfire2/database';
 import { AngularFireStorage } from 'angularfire2/storage';
-import { MatAutocompleteSelectedEvent, MatChipInputEvent, ThemePalette, MatSnackBar} from '@angular/material';
+import { MatAutocompleteSelectedEvent, MatChipInputEvent, ThemePalette } from '@angular/material';
 import { COMMA, ENTER } from '@angular/cdk/keycodes';
 import { Observable, of } from 'rxjs';
 import { map, startWith, switchMap, filter, first } from 'rxjs/operators';
@@ -41,7 +41,6 @@ export class UploadOffersComponent implements OnInit {
                                             UploadOffersComponent.dateValidator]);
   nPositionsControl = new FormControl('', [Validators.required]);
 
-  disableSubmit: boolean = false;
   fields: string[] = [];
   fieldToUID: Observable<Map<string, string>>;
   invalidFields: string[] = [];
@@ -49,8 +48,8 @@ export class UploadOffersComponent implements OnInit {
   fieldRemovable = true;
   fieldAddOnBlur = false;
   _validField = new Map<string, boolean>();
-  allFields: Observable<Set<string>> = of(new Set());
-  filteredFields: Observable<Set<string>>;
+  allFields: Observable<string[]> = of([]);
+  filteredFields: Observable<string[]>;
   separatorKeysCodes: number[] = [COMMA, ENTER];
   fieldControl = new FormControl('', [this.hasFieldValidator.bind(this)]);
 
@@ -58,9 +57,9 @@ export class UploadOffersComponent implements OnInit {
   prereqSelectable = true;
   prereqRemovable = true;
   prereqAddOnBlur = false;
-  allPrereqs: Observable<Set<string>> = of(new Set());
-  filteredPrereqs: Observable<Set<string>>;
-  prereqControl = new FormControl('', [this.hasPrereqValidator.bind(this)]);
+  allPrereqs: Observable<string[]> = of([]);
+  filteredPrereqs: Observable<string[]>;
+  prereqControl = new FormControl('');
 
   pdf: File | null = null;
 
@@ -72,7 +71,7 @@ export class UploadOffersComponent implements OnInit {
   }
 
   constructor(adapter: DateAdapter<MomentDateAdapter>, private db: AngularFireDatabase,
-    private authService: AuthService, private storage: AngularFireStorage, private snackbar: MatSnackBar) {
+    private authService: AuthService, private storage: AngularFireStorage) {
     adapter.setLocale('en-gb');
 
     this.fieldToUID = db.list('branches').snapshotChanges().pipe(
@@ -80,7 +79,7 @@ export class UploadOffersComponent implements OnInit {
         branch => [(branch.payload.val() as BranchData).name.toLowerCase(), branch.payload.key || ''] as [string, string]
         ))));
 
-    this.allFields = this.fieldToUID.pipe(map(branches => new Set(branches.keys())));
+    this.allFields = this.fieldToUID.pipe(map(branches => Array.from(branches.keys())));
 
     this.filteredFields = this.tagFilter(this.fieldControl, this.allFields, this.fields);
 
@@ -91,13 +90,13 @@ export class UploadOffersComponent implements OnInit {
     this.filteredPrereqs = this.tagFilter(this.prereqControl, this.allPrereqs, this.prereqs);
   }
 
-  private tagFilter(control: FormControl, collection: Observable<Set<string>>, ignore: string[]) {
+  private tagFilter(control: FormControl, collection: Observable<string[]>, ignore: string[]) {
     return control.valueChanges.pipe(
       startWith(null),
       switchMap(_partial => {
         const partial = (_partial || '').toLowerCase();
         return collection.pipe(map(
-          ref => new Set<string>(Array.from(ref.values()).filter(item => item.includes(partial) && !ignore.includes(item)))
+          collectionRef => collectionRef.filter(item => item.includes(partial) && !ignore.includes(item))
         ));
       }
       )
@@ -129,21 +128,13 @@ export class UploadOffersComponent implements OnInit {
     return this.fields.length > 0 ? null : {'emptyField': ''};
   }
 
-  hasPrereqValidator(control: AbstractControl): {[key: string]: any} | null {
-    return this.prereqs.length > 0 ? null : {'emptyPrereq': ''};
-  }
-
   get fieldInvalidReason(): string {
     if (this.fieldControl.hasError('invalidField')) {
       const invalidFields = this.fieldControl.getError('invalidField');
       const message = invalidFields.length === 1 ? 'is not a valid field' : 'are not valid fields';
-      return `${invalidFields.join(', ')} ${message}.`;
+      return `${invalidFields.join()} ${message}.`;
     }
     return 'Enter a field to continue';
-  }
-
-  get prereqInvalidReason(): string {
-    return 'Enter a prerequisite to continue';
   }
 
   get nPositionsInvalidReason(): string {
@@ -169,7 +160,6 @@ export class UploadOffersComponent implements OnInit {
 
   removePrereq(prereq: string): void {
     this.removeHelper(prereq, this.prereqs);
-    this.prereqControl.updateValueAndValidity();
   }
 
   private resetHelper(elem: ElementRef, control: FormControl): void {
@@ -225,7 +215,7 @@ export class UploadOffersComponent implements OnInit {
   }
 
   private validFieldObservable(field: string): Observable<boolean> {
-    return this.allFields.pipe(map(fields => fields.has(field) ));
+    return this.allFields.pipe(map((fields: string[]) => fields.includes(field) ));
   }
 
   private validField(field: string): boolean {
@@ -243,60 +233,46 @@ export class UploadOffersComponent implements OnInit {
   fileSelected(file: File) {
     this.pdf = file;
   }
-  
-  openSnackBar(message: string, action: string) {
-    this.snackbar.open(message, action, {
-      duration: 3000
-    });
-  }
 
   submit(description: string, questionnaire: string): void {
-    let confirm = window.confirm("Are you sure you want to upload this offer?");
-    if (confirm) {
-      this.disableSubmit = true;
-            if (this.nameControl.valid && this.durationControl.valid && this.dateControl.valid
-          && this.nPositionsControl.valid && this.fieldControl.valid) {
-      this.fieldToUID.pipe( first(),
-        map(fieldToUID => this.fields.map(x => fieldToUID.get(x))
-        .reduce((o, key) => ({...o, [key as string]: true}), {})))
-        .subscribe(fields =>
-          this.authService.uid.subscribe(tUID =>
-            this.db.list('offers').push(
-              {
-                branch: fields,
-                desc: description,
-                duration: this.durationControl.value,
-                positions: this.nPositionsControl.value,
-                pdf: (this.pdf || {name: null}).name,
-                prerequisites: this.prereqs.join(', '),
-                questionnaire: questionnaire,
-                status:
-                  {active: true, applied_students: {}, date:  this.dateControl.value.format('LL')},
-                teacherUID: tUID,
-                title: this.nameControl.value,
-              }).then(oUID => {
-                  if (this.pdf) {
-                    this.storage.ref(`offers/${oUID.key}/${this.pdf.name}`).put(this.pdf);
-                  }
-                  // TODO: implement as cloud function
-                  Object.keys(fields).forEach(field => {
-                    const offerRef = this.db.object(`branches/${field}/offers`);
-                    offerRef.valueChanges().pipe(first(null, {})).subscribe(data => offerRef.update({...data, [oUID.key as string]: true}));
-                    const teacherRef = this.db.object(`branches/${field}/teachers`);
-                    teacherRef.valueChanges().pipe(first(null, {})).subscribe(data => {
-                      if (!(data || {}).hasOwnProperty(tUID || 'FATAL_ERROR_IN_UPLOAD_OFFER')) {
-                        teacherRef.update({...data, [tUID as string]: true});
-                      }
-                    });
+    if (this.nameControl.valid && this.durationControl.valid && this.dateControl.valid
+        && this.nPositionsControl.valid && this.fieldControl.valid) {
+    this.fieldToUID.pipe( first(),
+      map(fieldToUID => this.fields.map(x => fieldToUID.get(x))
+      .reduce((o, key) => ({...o, [key as string]: true}), {})))
+      .subscribe(fields =>
+        this.authService.uid.subscribe(tUID =>
+          this.db.list('offers').push(
+            {
+              branch: fields,
+              desc: description,
+              duration: this.durationControl.value,
+              positions: this.nPositionsControl.value,
+              pdf: (this.pdf || {name: null}).name,
+              prerequisites: this.prereqs.join(', '),
+              questionnaire: questionnaire,
+              status:
+                {active: true, applied_students: {}, date:  this.dateControl.value.format('LL')},
+              teacherUID: tUID,
+              title: this.nameControl.value,
+            }).then(oUID => {
+                if (this.pdf) {
+                  this.storage.ref(`offers/${oUID.key}/${this.pdf.name}`).put(this.pdf);
+                }
+                // TODO: implement as cloud function
+                Object.keys(fields).forEach(field => {
+                  const offerRef = this.db.object(`branches/${field}/offers`);
+                  offerRef.valueChanges().pipe(first(null, {})).subscribe(data => offerRef.update({...data, [oUID.key as string]: true}));
+                  const teacherRef = this.db.object(`branches/${field}/teachers`);
+                  teacherRef.valueChanges().pipe(first(null, {})).subscribe(data => {
+                    if (!(data || {}).hasOwnProperty(tUID || 'FATAL_ERROR_IN_UPLOAD_OFFER')) {
+                      teacherRef.update({...data, [tUID as string]: true});
+                    }
                   });
-                
-                this.disableSubmit = false;
-                this.openSnackBar('Uploaded offer successfully!', 'Close');
-
                 });
-              )
-          )
-        }
+              })
+        )
+      );
     }
   }
 
@@ -314,23 +290,3 @@ interface OfferData {
 }
 
 interface ChildData { [key: string]: any; }
-
-
-      // const fieldUIDs$ = this.fieldToUID.pipe(map(uids => this.fields.map(x => uids.get(x))));
-      // const update$ = zip(fieldUIDs$, this.auth.uid).pipe(map(([fuids, tuid]) => {
-      //   return {
-      //     updates: {
-      //       branch: fuids.reduce((o, key) => {...o, [`${key}`]: true}, {}),
-      //       desc: description,
-      //       duration: this.durationControl.value,
-      //       positions: this.nPositionsControl.value,
-      //       prerequisites: this.prereqs.join(', '),
-      //       status: {active: true, date:  this.dateControl.value.format('LL')},
-      //       teacherUID: tuid,
-      //       title: title
-      //     },
-      //     updatePath: '/offers',
-      //     pdfFile: this.pdf,
-      //     pdfPath: 'path'
-      //   };
-      // }))
