@@ -19,7 +19,12 @@ const STUDENT_ENTRIES = [
     name: 'Applied Offers',
     link: './student/applied-offers',
     icon: 'view_list'
-  }
+  },
+  {
+    name: 'Profile',
+    link: './student/profile',
+    icon: 'view_list'
+  },
 ];
 
 const TEACHER_ENTRIES = [

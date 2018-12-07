@@ -29,7 +29,9 @@ import {MatDialogModule} from '@angular/material/dialog';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatInputModule} from '@angular/material/input';
 import {MatCheckboxModule} from '@angular/material/checkbox';
+import {MatDividerModule} from '@angular/material/divider';
 import {MatTableModule} from '@angular/material/table';
+import {MatExpansionModule} from '@angular/material/expansion';
 import {MatChipsModule} from '@angular/material/chips';
 
 import {MatPaginatorModule} from '@angular/material/paginator';
@@ -41,6 +43,9 @@ import {MatSelectModule} from '@angular/material/select';
 import {MatDatepickerModule} from '@angular/material/datepicker';
 import {MatMomentDateModule} from '@angular/material-moment-adapter';
 import {MatAutocompleteModule} from '@angular/material';
+import {MatGridListModule} from '@angular/material/grid-list';
+import {MatTooltipModule} from '@angular/material/tooltip';
+
 
 // npm
 import { PdfViewerModule } from 'ng2-pdf-viewer';
@@ -67,6 +72,7 @@ import { OffersService } from './services/offers.service';
 import { SidenavComponent } from './components/sidenav/sidenav.component';
 
 import { FileUploadComponent } from './components/file-upload/file-upload.component';
+import { PasswordContainerComponent } from './components/password-container/password-container.component';
 
 
 
@@ -92,6 +98,7 @@ import { FileUploadComponent } from './components/file-upload/file-upload.compon
     EnrollOfferComponent,
     SidenavComponent,
     FileUploadComponent,
+    PasswordContainerComponent,
   ],
   imports: [
     BrowserModule,
@@ -103,6 +110,7 @@ import { FileUploadComponent } from './components/file-upload/file-upload.compon
     MatTabsModule,
     MatMenuModule,
     MatIconModule,
+    MatDividerModule,
     MatButtonModule,
     MatDialogModule,
     MatInputModule,
@@ -110,15 +118,18 @@ import { FileUploadComponent } from './components/file-upload/file-upload.compon
     MatPaginatorModule,
     MatSnackBarModule,
     MatSortModule,
+    MatTooltipModule,
     MatFormFieldModule,
     MatCheckboxModule,
     MatTableModule,
+    MatExpansionModule,
     MatChipsModule,
     MatCheckboxModule,
     MatSidenavModule,
     MatListModule,
     MatSelectModule,
     MatDatepickerModule,
+    MatGridListModule,
     MatMomentDateModule,
     MatChipsModule,
     MatAutocompleteModule,

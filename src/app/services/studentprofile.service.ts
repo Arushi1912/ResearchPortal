@@ -26,6 +26,16 @@ export class StudentprofileService {
      const profilePic$ = uid$.pipe(switchMap(uid => this.db.object(`/users/${uid}/photoURL`).valueChanges()));
      return profilePic$
   }
+
+  fetchSkills(): Observable<any> {
+    const uid$ = this.afAuth.authState.pipe(map(user => user!.uid));
+    const skills$ = uid$.pipe(switchMap(uid=> this.db.object(`/users/${uid}/skills`).valueChanges()));
+    return skills$
+  }
+
+  updateProfilePic() {
+    console.log('updating')
+  }
 }
 
 export interface ProfileData {
