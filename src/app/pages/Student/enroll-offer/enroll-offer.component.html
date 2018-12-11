@@ -1,12 +1,13 @@
 <div class="dashboard mat-elevation-z8">
 	<form>
-		 <div class="enroll">
-		    <mat-label> Upload Document </mat-label>
-		    <app-file-upload (fileSelected)="fileSelected($event)"></app-file-upload>
-		    <button mat-raised-button color="primary" style="float:right" (click)="submit()"> Enroll </button> 
-		    <h5 *ngIf="downloadURL | async"> Enrolled successfully! </h5>
-		        <div>{{ uploadPercent | async }}</div>
-		 </div>
+	 <div class="enroll">
+	    <mat-label> Upload Document </mat-label>
+	    <app-file-upload (fileSelected)="fileSelected($event)"></app-file-upload>
+	     <mat-progress-bar *ngIf="setProgressBar" [mode]="mode" [value]="progressBarValue"></mat-progress-bar>
+	     <br>
+	    <button mat-raised-button color="primary" style="float:right" (click)="submit()"> Enroll </button> 
+	   
+	 </div>
 		 <br><br>
 			<div *ngIf="isLoaded" style="text-align: center;" class="project">
 			  <button mat-icon-button (click)="prevPage()" [disabled]="page === 1">
