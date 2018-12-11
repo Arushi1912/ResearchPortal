@@ -25,8 +25,10 @@ export class PasswordContainerComponent implements OnInit {
   }
 
   onSubmit() {
-  	this.auth.changePassword(this.form.value.password);
-    console.log(this.form.value.password)
-  }
-
+    let confirm = window.confirm("Are you sure you want to change your password?");
+    if (confirm) {
+	  	this.auth.changePassword(this.form.value.password);
+	    console.log(this.form.value.password)
+	  }	
+	}
 }
