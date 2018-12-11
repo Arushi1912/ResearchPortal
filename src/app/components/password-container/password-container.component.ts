@@ -1,4 +1,7 @@
 import { Component, OnInit } from '@angular/core';
+import { AuthService } from '../../services/auth.service';
+import { FormControl, Validators, AbstractControl, FormBuilder, FormGroup } from '@angular/forms';
+import { Validation } from '../../validations/validations';
 
 @Component({
   selector: 'app-password-container',
@@ -7,10 +10,23 @@ import { Component, OnInit } from '@angular/core';
 })
 export class PasswordContainerComponent implements OnInit {
 	panelOpenState = false;
+	form: FormGroup;
 
-  constructor() { }
+  constructor(private auth: AuthService, fb: FormBuilder) {
+    this.form = fb.group({
+      password: ['', Validators.minLength(9)],
+      confirmPassword: ['', Validators.required]
+    }, {
+      validator: Validation.MatchPassword 
+    })
+  }
 
   ngOnInit() {
+  }
+
+  onSubmit() {
+  	this.auth.changePassword(this.form.value.password);
+    console.log(this.form.value.password)
   }
 
 }

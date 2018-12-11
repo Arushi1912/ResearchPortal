@@ -36,6 +36,7 @@ import {MatChipsModule} from '@angular/material/chips';
 
 import {MatPaginatorModule} from '@angular/material/paginator';
 import {MatSnackBarModule} from '@angular/material/snack-bar';
+import {MatBadgeModule} from '@angular/material/badge';
 import {MatSortModule} from '@angular/material/sort';
 import {MatSidenavModule} from '@angular/material/sidenav';
 import {MatListModule} from '@angular/material/list';
@@ -126,6 +127,7 @@ import { PasswordContainerComponent } from './components/password-container/pass
     MatChipsModule,
     MatCheckboxModule,
     MatSidenavModule,
+    MatBadgeModule,
     MatListModule,
     MatSelectModule,
     MatDatepickerModule,

@@ -68,4 +68,16 @@ export class AuthService {
     this.router.navigate(['home']);
   }
 
+  changePassword(password) {
+    const auth = this.afAuth.auth;
+    const user = auth.currentUser;
+    user!.updatePassword(password).then(function() {
+      // Update successful.
+      console.log("successful change");
+    }).catch(function(error) {
+      // An error happened.
+      console.log("failure");
+    });
+    }
+
 }

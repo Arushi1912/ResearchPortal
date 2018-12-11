@@ -1,10 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { MatTableDataSource } from '@angular/material';
 import { StudentprofileService, ProfileData } from '../../../services/studentprofile.service';
+import { AngularFireStorage, AngularFireStorageReference, AngularFireUploadTask } from 'angularfire2/storage';
+import { AngularFireDatabase } from 'angularfire2/database';
 import { Observable } from 'rxjs';
-import { map, switchMap, flatMap } from 'rxjs/operators';
+import { map, switchMap,finalize } from 'rxjs/operators';
 import {COMMA, ENTER} from '@angular/cdk/keycodes';
 import {MatChipInputEvent} from '@angular/material';
+import { AuthService } from '../../../services/auth.service';
+
 
 @Component({
   selector: 'app-student-profile',
@@ -19,15 +23,18 @@ export class StudentProfileComponent implements OnInit {
   url: ""
   show: boolean;
   breakpoint!: number;
+  file: any
   hasFile = false;
   visible = true;
   selectable = true;
   removable = true;
   addOnBlur = true;
+  uploadPercent?: Observable<number | undefined>;
+  downloadURL?: Observable<string>;
   readonly separatorKeysCodes: number[] = [ENTER, COMMA];
   skills = [{'name': 'python'},{'name':'angular'}];
 
-  constructor(private studentProfile: StudentprofileService) { 
+  constructor(private studentProfile: StudentprofileService, private authService: AuthService, public afStorage: AngularFireStorage, private db: AngularFireDatabase) { 
     this.url="";
     this.show=false;
   }
@@ -41,7 +48,7 @@ export class StudentProfileComponent implements OnInit {
     this.studentProfile.fetchData().pipe(
       map(data => Object.keys(data).map(key => {return {name: key, symbol: data[key]} })))
       .subscribe(data => { this.dataSource.data = data }) ;
-    this.breakpoint = (window.innerWidth <= 400) ? 1 : 3;
+    this.breakpoint = (window.innerWidth <= 400) ? 1 : 3
 
   }
 
@@ -69,6 +76,7 @@ export class StudentProfileComponent implements OnInit {
       reader.onload = (event) => {
         this.url = event.target.result;
       }
+      this.file = event.target.files[0];
     }
   }
 
@@ -95,4 +103,34 @@ export class StudentProfileComponent implements OnInit {
     }
   }
 
+  uploadProfilePic() {
+   this.authService.uid.subscribe(sUID=> this.uploadPicture(sUID));
+  };
+
+  uploadPicture(sUID: any) {
+   let path = `users/students/${sUID}/photoURL`;
+   const ref = this.afStorage.ref(path);
+   console.log(this.file);
+     if(this.file) {
+           const task = ref.put(this.file);
+           this.uploadPercent = task.percentageChanges();
+           task.snapshotChanges().pipe(
+                finalize(() => { 
+                  this.downloadURL = ref.getDownloadURL(); 
+                  this.updateDB(sUID, this.downloadURL);
+                })
+            ).subscribe();
+      }
+
+  }
+
+  updateDB(sUID: any, dURL: Observable<string>) {
+    console.log(sUID,dURL);
+    dURL.subscribe(x => {
+      let updates = {
+        [`users/${sUID}/photoURL`]: x
+        }
+      this.db.object(`/`).update(updates);
+      })
+  };
 }
