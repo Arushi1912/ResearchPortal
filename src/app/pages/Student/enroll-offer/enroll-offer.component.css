@@ -1,7 +1,21 @@
-.enroll {
-	margin:auto;
-	width:100vh;
-}
 .project {
 	width: 100%;
+}
+.dashboard {
+	width: 70%;
+	margin-right: auto;
+	margin-left: auto;
+}
+.spinner-container{
+	min-height: 500px;
+	padding:100px;
+}
+.spinner {
+	margin-right:auto;
+	margin-left:auto;
+	width: 24px; 
+  height: 24px; 
+}
+.enroll {
+	padding:40px;
 }

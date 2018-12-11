@@ -30,6 +30,7 @@ import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatInputModule} from '@angular/material/input';
 import {MatCheckboxModule} from '@angular/material/checkbox';
 import {MatDividerModule} from '@angular/material/divider';
+import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
 import {MatTableModule} from '@angular/material/table';
 import {MatExpansionModule} from '@angular/material/expansion';
 import {MatChipsModule} from '@angular/material/chips';
@@ -119,6 +120,7 @@ import { PasswordContainerComponent } from './components/password-container/pass
     MatPaginatorModule,
     MatSnackBarModule,
     MatSortModule,
+    MatProgressSpinnerModule,
     MatTooltipModule,
     MatFormFieldModule,
     MatCheckboxModule,
