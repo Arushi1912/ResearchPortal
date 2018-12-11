@@ -1,20 +1,17 @@
 <div class="dialogStyle">
   <h2 mat-dialog-title> {{data.detailOffer.title}}</h2>
   <mat-dialog-content class="mat-typography">
-    <h3>Description</h3>
+    <h3> Description </h3>
     <p> {{data.detailOffer.desc}} </p>
-
-    <h3>Details</h3>
-   
+    <h3> Details </h3>
     	<ul>
   			<li> Skills: {{data.detailOffer.prerequisites}} </li>
   			<li> Duration: {{data.detailOffer.duration}} weeks </li>
   			<li> Professor in Charge: Random Teacher </li>
   		</ul> 
-
   </mat-dialog-content>
   <mat-dialog-actions align="end">
-    <button mat-button mat-dialog-close>Cancel</button>
-    <button mat-button [mat-dialog-close]="true" (click)="goEnroll()" cdkFocusInitial>Show Details</button>
+    <button mat-raised-button mat-dialog-close color="warn">Cancel</button>
+    <button mat-raised-button color="primary" [mat-dialog-close]="true" (click)="goEnroll()" cdkFocusInitial>Show Details</button>
   </mat-dialog-actions>
 </div>

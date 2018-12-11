@@ -1,3 +1,12 @@
 .dialogStyle {
 	min-width: 700px;
 }
+mat-dialog-content {
+	background-color:#f7f7f7;
+	border-style:solid;
+	border-color:white;
+	padding:30px;
+}
+h2 {
+	text-align:center;
+}
