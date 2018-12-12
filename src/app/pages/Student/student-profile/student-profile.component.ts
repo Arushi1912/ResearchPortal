@@ -29,10 +29,13 @@ export class StudentProfileComponent implements OnInit {
   selectable = true;
   removable = true;
   addOnBlur = true;
+  mode: string = 'determinate';
   uploadPercent?: Observable<number | undefined>;
   downloadURL?: Observable<string>;
+  progressBarValue: string = '';
+  setProgressBar: boolean = false;
   readonly separatorKeysCodes: number[] = [ENTER, COMMA];
-  skills = [{'name': 'python'},{'name':'angular'}];
+  skills = [];
 
   constructor(private studentProfile: StudentprofileService, private authService: AuthService, public afStorage: AngularFireStorage, private db: AngularFireDatabase) { 
     this.url="";
@@ -42,8 +45,6 @@ export class StudentProfileComponent implements OnInit {
   ngOnInit() {
     const skills$ = this.studentProfile.fetchSkills().pipe(map(x=> Object.keys(x).map(y => { return {'name': y}; })));
     skills$.subscribe(x => x.forEach(y => this.skills.push(y)));
-    console.log(this.skills);
-    //help pranav :()
     this.fetchProfilePicture();
     this.studentProfile.fetchData().pipe(
       map(data => Object.keys(data).map(key => {return {name: key, symbol: data[key]} })))
@@ -59,10 +60,6 @@ export class StudentProfileComponent implements OnInit {
   get profilePic() {
     return this.studentProfile.fetchProfilePic();
   }
-
-  // get skills() {
-  //   return this.studentProfile.fetchSkills();
-  // }
    
   onResize(event: UIEvent) {
     this.breakpoint = ((event.target as Window).innerWidth <= 400) ? 1 : 3;
@@ -105,6 +102,7 @@ export class StudentProfileComponent implements OnInit {
   }
 
   uploadProfilePic() {
+   this.setProgressBar = true;
    this.authService.uid.subscribe(sUID=> this.uploadPicture(sUID));
   };
 
@@ -121,12 +119,13 @@ export class StudentProfileComponent implements OnInit {
                   this.updateDB(sUID, this.downloadURL);
                 })
             ).subscribe();
-      }
-
+          this.uploadPercent.subscribe((value) => {
+          this.progressBarValue = value.toFixed(2);
+      })
+    }
   }
 
   updateDB(sUID: any, dURL: Observable<string>) {
-    console.log(sUID,dURL);
     dURL.subscribe(x => {
       let updates = {
         [`users/${sUID}/photoURL`]: x
@@ -134,4 +133,17 @@ export class StudentProfileComponent implements OnInit {
       this.db.object(`/`).update(updates);
       })
   };
+
+  submitSkills() {
+    let skills = this.skills.map(skill => ({ [skill.name]: true }))
+    let obj = {}
+    skills.forEach(x=> Object.assign(obj,x))
+    this.authService.uid.subscribe(sUID=> {
+      let updates = {
+        [`users/${sUID}/skills`]: obj
+      }
+      this.db.object(`/`).update(updates);
+      this.skills=[];
+    })
+  }
 }
