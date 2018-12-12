@@ -40,8 +40,8 @@ export class StudentProfileComponent implements OnInit {
   }
   
   ngOnInit() {
-    const skills$ = this.studentProfile.fetchSkills().pipe(map(x=> Object.keys(x).map(y => { return {'name': y}})));
-    skills$.subscribe(data=> this.skills.push(data));
+    const skills$ = this.studentProfile.fetchSkills().pipe(map(x=> Object.keys(x).map(y => { return {'name': y}; })));
+    skills$.subscribe(x => x.forEach(y => this.skills.push(y)));
     console.log(this.skills);
     //help pranav :()
     this.fetchProfilePicture();
@@ -64,19 +64,20 @@ export class StudentProfileComponent implements OnInit {
   //   return this.studentProfile.fetchSkills();
   // }
    
-  onResize(event) {
-    this.breakpoint = (event.target.innerWidth <= 400) ? 1 : 3;
+  onResize(event: UIEvent) {
+    this.breakpoint = ((event.target as Window).innerWidth <= 400) ? 1 : 3;
   }
 
-  onFileInput(event:any): void {
-    const file = event.target.files[0];
-    if(event.target.files && event.target.files[0]) {
-      var reader = new FileReader();
-      reader.readAsDataURL(event.target.files[0]);
+  onFileInput(event: Event): void {
+    const target = event.target as HTMLInputElement & EventTarget;
+    const file = (target.files || [{}] )[0];
+    if(target.files && target.files[0]) {
+      let reader = new FileReader();
+      reader.readAsDataURL(target.files[0]);
       reader.onload = (event) => {
-        this.url = event.target.result;
+        this.url = (event.target as FileReader).result;
       }
-      this.file = event.target.files[0];
+      this.file = target.files[0];
     }
   }
 
@@ -95,7 +96,7 @@ export class StudentProfileComponent implements OnInit {
     }
   }
 
-  remove(skill): void {
+  remove(skill : {name: string}): void {
     const index = this.skills.indexOf(skill);
 
     if (index >= 0) {
