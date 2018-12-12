@@ -1,0 +1,42 @@
+import { Injectable } from '@angular/core';
+import { AngularFireAuth  } from 'angularfire2/auth';
+import { AngularFireDatabase } from 'angularfire2/database';
+import { Observable, zip } from 'rxjs';
+import { map, switchMap } from 'rxjs/operators';
+
+
+@Injectable({
+  providedIn: 'root'
+})
+export class TeacherprofileService {
+  constructor(private afAuth: AngularFireAuth, private db: AngularFireDatabase) {}
+
+  fetchData(): Observable<ProfileData> {
+    const uid$ = this.afAuth.authState.pipe(map(user => user!.uid));
+    const displayName$ = uid$.pipe(switchMap(uid => this.db.object(`/users/${uid}/displayName`).valueChanges()));
+    const branch$ = uid$.pipe(switchMap(uid => this.db.object(`/users/${uid}/branch`).valueChanges()));
+
+    return zip(displayName$, branch$).pipe(map(
+      ([displayName, branch]) => {return {name: displayName, branch: branch} as ProfileData;}));
+  }
+
+  fetchProfilePic(): Observable<any> {
+     const uid$ = this.afAuth.authState.pipe(map(user => user!.uid));
+     const profilePic$ = uid$.pipe(switchMap(uid => this.db.object(`/users/${uid}/photoURL`).valueChanges()));
+     return profilePic$
+  }
+
+  fetchInterests(): Observable<any> {
+    const uid$ = this.afAuth.authState.pipe(map(user => user!.uid));
+    const interests$ = uid$.pipe(switchMap(uid=> this.db.object(`/users/${uid}/interests`).valueChanges()));
+    return interests$
+  }
+
+  updateProfilePic() {
+    console.log('updating')
+  }
+}
+
+export interface ProfileData {
+  [key: string]: any;
+}

@@ -35,7 +35,7 @@ export class StudentProfileComponent implements OnInit {
   progressBarValue: string = '';
   setProgressBar: boolean = false;
   readonly separatorKeysCodes: number[] = [ENTER, COMMA];
-  skills = [];
+  skills: any[] = [];
 
   constructor(private studentProfile: StudentprofileService, private authService: AuthService, public afStorage: AngularFireStorage, private db: AngularFireDatabase) { 
     this.url="";
@@ -120,7 +120,7 @@ export class StudentProfileComponent implements OnInit {
                 })
             ).subscribe();
           this.uploadPercent.subscribe((value) => {
-          this.progressBarValue = value.toFixed(2);
+          this.progressBarValue = value!.toFixed(2);
       })
     }
   }

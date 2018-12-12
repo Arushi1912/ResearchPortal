@@ -36,7 +36,8 @@ const routes: Routes = [
         { path: 'enroll', component: EnrollOfferComponent}
     ]},
     { path: 'teacher', canActivate: [TeacherGuard], children: [
-        { path: '', component: TeacherDashboardComponent},
+        { path: '', redirectTo: 'dashboard', pathMatch: 'full'},
+        { path: 'dashboard', component: TeacherDashboardComponent},
         { path: 'profile', component: TeacherProfileComponent },
         { path: 'offers', canActivate: [OfferStatusGuard], component: OfferStatusComponent },
         { path: 'upload', component: UploadOffersComponent}

@@ -62,7 +62,9 @@
 	width: 70%;
 	margin-right: auto;
 	margin-left: auto;
+  height:87vh; 
 }
+/*styling*/
 
 .mat-row {
   cursor: pointer;

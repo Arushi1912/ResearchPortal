@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService, UserType } from '../../services/auth.service';
+import { StudentprofileService } from '../../services/studentprofile.service';
 import { AngularFireAuth } from 'angularfire2/auth' ;
 import { AngularFireDatabase } from 'angularfire2/database' ;
 import { Router } from '@angular/router';
@@ -13,20 +14,20 @@ import { first, map } from 'rxjs/operators';
 })
 export class UserNavigationComponent implements OnInit {
   loggedIn: Observable<boolean>
-  img_url: any;
+  url: ""
   user_name: string;
   email: string;
   user: Observable<any>;
-  constructor(private auth: AuthService, private router: Router, private afAuth: AngularFireAuth, private db: AngularFireDatabase) {
+  constructor(private auth: AuthService, private router: Router, private afAuth: AngularFireAuth, private db: AngularFireDatabase, private Profile: StudentprofileService) {
     this.loggedIn = auth.loggedIn;
     this.user = afAuth.authState;
-    this.img_url = "";
+    this.url = "";
     this.user_name = "";
     this.email = "";
+    this.fetchProfilePicture();
     this.user.subscribe((user) => {
       if(user) {
         console.log(user);
-        this.img_url = user.photoURL;
         this.user_name = user.displayName;
         this.email = user.email;  
       }
@@ -47,6 +48,14 @@ export class UserNavigationComponent implements OnInit {
   
   profile() {
     this.auth.student.pipe(map(student => student ? 'student' : 'teacher')).subscribe(url => this.router.navigate([url]));
+  }
+
+  fetchProfilePicture() {
+    this.Profile.fetchProfilePic().subscribe(x=> { this.url=x });
+  }
+  
+  get profilePic() {
+    return this.Profile.fetchProfilePic();
   }
 
   ngOnInit() { }

@@ -30,12 +30,17 @@ const STUDENT_ENTRIES = [
 const TEACHER_ENTRIES = [
   {
     name: 'Applications due',
+    link: './teacher/dashboard',
+    icon: 'view_list'
+  },
+  {
+    name: 'Upload Offer',
     link: './teacher/upload',
     icon: 'view_list'
   },
   {
-    name: 'Components',
-    link: './component',
+    name: 'Profile',
+    link: './teacher/profile',
     icon: 'view_list'
   }
 ];

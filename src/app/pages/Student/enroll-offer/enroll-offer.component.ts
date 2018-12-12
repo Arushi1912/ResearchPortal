@@ -58,8 +58,8 @@ export class EnrollOfferComponent implements OnInit {
   };
 
   openSnackBar(message: string, action: string) {
-    this.snackBar.open(message, action {
-      duration: 2000
+    this.snackBar.open(message, action,{
+      duration: 2000,
     });
   }
 
@@ -77,21 +77,19 @@ export class EnrollOfferComponent implements OnInit {
                 })
             ).subscribe();
          this.uploadPercent.subscribe((value) => {
-          this.progressBarValue = value.toFixed(2);
+         this.progressBarValue = value!.toFixed(2);
          })
       }
   };
-
   updateDB(sUID: string,oUID: string,dURL: Observable<string>) {
       dURL.subscribe(x => {
       let updates = {
-        [`users/${sUID}/my_offers`]: { [oUID]: 'pending' },
-        [`offers/${oUID}/status/students/${sUID}`]: { pdf: 'something', status: x}
+        [`users/${sUID}/my_offers/${oUID}`]: 'pending' ,
+        [`offers/${oUID}/status/students/${sUID}`]: { pdf: x, status: 'pending'}
         }
       this.db.object(`/`).update(updates);
       })
   };
-
   submit(): void {
     let confirm = window.confirm("Are you sure you want to enroll?")
     if (confirm) {

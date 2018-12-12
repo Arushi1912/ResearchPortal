@@ -1,20 +1,154 @@
 import { Component, OnInit } from '@angular/core';
+import { MatTableDataSource } from '@angular/material';
+import { TeacherprofileService, ProfileData } from '../../../services/teacherprofile.service';
+import { AngularFireStorage, AngularFireStorageReference, AngularFireUploadTask } from 'angularfire2/storage';
+import { AngularFireDatabase } from 'angularfire2/database';
+import { Observable } from 'rxjs';
+import { map, switchMap,finalize } from 'rxjs/operators';
+import {COMMA, ENTER} from '@angular/cdk/keycodes';
+import {MatChipInputEvent} from '@angular/material';
+import { AuthService } from '../../../services/auth.service';
+
 
 @Component({
   selector: 'app-teacher-profile',
   templateUrl: './teacher-profile.component.html',
   styleUrls: ['./teacher-profile.component.css']
 })
-export class TeacherProfileComponent implements OnInit {
 
-  constructor() {
+export class TeacherProfileComponent implements OnInit {
+  displayedColumns: string[] = ['name', 'symbol'];
+  dataSource: MatTableDataSource<ProfileData> = new MatTableDataSource();
+  columns = ['Name','Branch', 'Year'];
+  url: ""
+  show: boolean;
+  breakpoint!: number;
+  file: any
+  hasFile = false;
+  visible = true;
+  selectable = true;
+  removable = true;
+  addOnBlur = true;
+  mode: string = 'determinate';
+  uploadPercent?: Observable<number | undefined>;
+  downloadURL?: Observable<string>;
+  progressBarValue: string = '';
+  setProgressBar: boolean = false;
+  readonly separatorKeysCodes: number[] = [ENTER, COMMA];
+  interests: any[] = [];
+
+  constructor(private teacherprofile: TeacherprofileService, private authService: AuthService, public afStorage: AngularFireStorage, private db: AngularFireDatabase) { 
+    this.url="";
+    this.show=false;
+  }
+  
+  ngOnInit() {
+    const interests$ = this.teacherprofile.fetchInterests().pipe(map(x=> Object.keys(x).map(y => { return {'name': y}; })));
+    interests$.subscribe(x => x.forEach(y => this.interests.push(y)));
+    this.fetchProfilePicture();
+    this.teacherprofile.fetchData().pipe(
+      map(data => Object.keys(data).map(key => {return {name: key, symbol: data[key]} })))
+      .subscribe(data => { this.dataSource.data = data }) ;
+    this.breakpoint = (window.innerWidth <= 400) ? 1 : 3
+
+  }
+
+  fetchProfilePicture() {
+    this.teacherprofile.fetchProfilePic().subscribe(x=> { this.url=x; this.show = true});
+  }
+  
+  get profilePic() {
+    return this.teacherprofile.fetchProfilePic();
+  }
+   
+  onResize(event: UIEvent) {
+    this.breakpoint = ((event.target as Window).innerWidth <= 400) ? 1 : 3;
+  }
+
+  onFileInput(event: Event): void {
+    const target = event.target as HTMLInputElement & EventTarget;
+    const file = (target.files || [{}] )[0];
+    if(target.files && target.files[0]) {
+      let reader = new FileReader();
+      reader.readAsDataURL(target.files[0]);
+      reader.onload = (event) => {
+        this.url = (event.target as FileReader).result;
+      }
+      this.file = target.files[0];
+    }
+  }
+
+  add(event: MatChipInputEvent): void {
+    const input = event.input;
+    const value = event.value;
+
+    // Add our interest
+    if ((value || '').trim()) {
+      this.interests.push({name: value.trim()});
+    }
+
+    // Reset the input value
+    if (input) {
+      input.value = '';
+    }
+  }
+
+  remove(interest : {name: string}): void {
+    const index = this.interests.indexOf(interest);
+
+    if (index >= 0) {
+      this.interests.splice(index, 1);
+    }
+  }
+
+  uploadProfilePic() {
+   this.setProgressBar = true;
+   this.authService.uid.subscribe(sUID=> this.uploadPicture(sUID));
+  };
+
+  uploadPicture(sUID: any) {
+   let path = `users/students/${sUID}/photoURL`;
+   const ref = this.afStorage.ref(path);
+   console.log(this.file);
+     if(this.file) {
+           const task = ref.put(this.file);
+           this.uploadPercent = task.percentageChanges();
+           task.snapshotChanges().pipe(
+                finalize(() => { 
+                  this.downloadURL = ref.getDownloadURL(); 
+                  this.updateDB(sUID, this.downloadURL);
+                })
+            ).subscribe();
+          this.uploadPercent.subscribe((value) => {
+          this.progressBarValue = value!.toFixed(2);
+      })
+    }
+  }
+
+  updateDB(sUID: any, dURL: Observable<string>) {
+    dURL.subscribe(x => {
+      let updates = {
+        [`users/${sUID}/photoURL`]: x
+        }
+      this.db.object(`/`).update(updates);
+      })
+  };
+
+  submitInterests() {
+    let interests = this.interests.map(interest => ({ [interest.name]: true }))
+    let obj = {}
+    interests.forEach(x=> Object.assign(obj,x))
+    this.authService.uid.subscribe(sUID=> {
+      let updates = {
+        [`users/${sUID}/interests`]: obj
+      }
+      this.db.object(`/`).update(updates);
+      this.interests=[];
+    })
+  }
+}
+
   // TODO rebase 
    // const id: Observable<string> = route.params.map(user => user.id);
    //   const url: Observable<string> = route.url.map(segments => segments.join(''));
    //   const user = route.data.map(d => d.user);
-   }
-
-  ngOnInit() {
-  }
-
-}

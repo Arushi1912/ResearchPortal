@@ -1,0 +1,72 @@
+.mat-elevation-z8{
+	width:100%;
+	margin-bottom: 30px;
+}
+.dashboard {
+	width:90%;
+	height:98vh;
+	margin-right: auto;
+	margin-left: auto;
+}
+mat-grid-tile {
+	padding:50px;
+	
+}
+.grid3 {
+	background-color:#dbdbdb;
+}
+.grid2 {
+		background-color:#f7f7f7;
+}
+mat-card {
+
+}
+.example-chip-list {
+  width: 100%;
+}
+table {
+	margin-bottom:30px;
+
+}
+td {
+}
+.profilePicture {
+    cursor:pointer;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+}
+
+.col2 {
+	padding:100px;
+	min-width:500px;
+	position:absolute;
+	top:20px;
+}
+.col3 {
+	padding:100px;
+	min-width:500px;
+	top:0px;
+}
+.skillschips{
+	margin: 20px;
+}
+img {
+	border-radius:50%;
+	height:160px;
+	width:160px;
+	margin-bottom:30px;
+}
+
+.dashboard {
+/*	width: 70%;
+	margin-right: auto;
+	margin-left: auto;*/
+
+}
+.save {
+	float:right;
+}
+.upload {
+	left:60px;
+}
