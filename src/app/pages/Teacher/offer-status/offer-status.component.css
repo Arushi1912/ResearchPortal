@@ -29,11 +29,13 @@
 }
 
 .mat-form-field {
-	width: 100%;
+	width:100%;
+	display: flex;
+	justify-content: center;
 }
 
 .offer-status {
-	width: 60%;
+	width: 70%;
 	margin-right: auto;
 	margin-left: auto;
 }
