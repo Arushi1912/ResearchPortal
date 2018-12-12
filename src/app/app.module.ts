@@ -72,11 +72,13 @@ import { AppAboutComponent } from './pages/landingPage/AboutComponent/app.about.
 import { AppContactComponent } from './pages/landingPage/ContactComponent/app.contact.component';
 // services
 import { OffersService } from './services/offers.service';
+import { NavService } from './services/nav.service';
 
 import { SidenavComponent } from './components/sidenav/sidenav.component';
 
 import { FileUploadComponent } from './components/file-upload/file-upload.component';
 import { PasswordContainerComponent } from './components/password-container/password-container.component';
+import { MenuListItemComponent } from './components/sidenav/menu-list-item/menu-list-item.component';
 
 
 
@@ -103,6 +105,7 @@ import { PasswordContainerComponent } from './components/password-container/pass
     SidenavComponent,
     FileUploadComponent,
     PasswordContainerComponent,
+    MenuListItemComponent,
   ],
   imports: [
     BrowserModule,
@@ -153,7 +156,7 @@ import { PasswordContainerComponent } from './components/password-container/pass
     PdfViewerModule,
     DragulaModule.forRoot()
   ],
-  providers: [OffersService],
+  providers: [OffersService,NavService],
   exports: [MatMomentDateModule],
   bootstrap: [AppComponent],
   entryComponents: [
