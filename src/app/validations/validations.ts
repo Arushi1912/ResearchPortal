@@ -7,7 +7,6 @@ export class Validation {
         if(password != confirmPassword) {
             AC.get('confirmPassword')!.setErrors( {MatchPassword: true} )
         } else {
-            console.log('true');
             return null
         }
     }
