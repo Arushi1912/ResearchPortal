@@ -42,10 +42,9 @@ export class MenuListItemComponent implements OnInit {
   }
 
   onItemSelected(item: NavItem) {
-  	console.log(this.navService);
     if (!item.children || !item.children.length) {
-      this.router.navigate([item.route]);
-      this.navService.closeNav();
+      this.router.navigate([item.route],{queryParams: item.queryParams});
+      this.navService.close();
     }
     if (item.children && item.children.length) {
       this.expanded = !this.expanded;
