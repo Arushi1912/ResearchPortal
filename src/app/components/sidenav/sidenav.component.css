@@ -16,7 +16,6 @@ mat-toolbar-row {
 .mat-tab-label-active {
 
     color: #D5FEFF;
-    border: 1px solid #6B7F7F;
     font-weight: bold;
 }
 
@@ -25,7 +24,6 @@ mat-toolbar-row {
     line-height: 30px !important;
     height: 40px !important;
     min-width: 100px !important;
-    border:0.5px solid #7e7e7e;
     color:black;
 
 }
