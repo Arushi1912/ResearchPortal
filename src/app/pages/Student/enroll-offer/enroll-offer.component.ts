@@ -7,6 +7,7 @@ import { AngularFireStorage, AngularFireStorageReference, AngularFireUploadTask 
 import { DetailedOfferService } from '../../../services/enroll-page.service';
 import { OffersService, IOffer, DEFAULT_OFFER } from '../../../services/offers.service';
 import { AuthService } from '../../../services/auth.service';
+import {MatSnackBar} from '@angular/material';
 
 @Component({
   selector: 'app-enroll-offer',
@@ -20,10 +21,13 @@ export class EnrollOfferComponent implements OnInit {
   isLoaded = false;
   pdf: File | null = null;
   uid$: Observable<string>;
+  mode: string = 'determinate';
   uploadPercent?: Observable<number | undefined>;
   downloadURL?: Observable<string>;
+  progressBarValue: string = '';
+  setProgressBar: boolean = false;
 
-  constructor(public afStorage: AngularFireStorage, route: ActivatedRoute, offersService: OffersService, private authService: AuthService, private db: AngularFireDatabase) {
+  constructor(public afStorage: AngularFireStorage, route: ActivatedRoute, offersService: OffersService, private authService: AuthService, private db: AngularFireDatabase, public snackBar: MatSnackBar) {
     this.uid$ = route.queryParams.pipe( map(params => params['offer']) );
     const name$ = this.uid$.pipe( switchMap(uid => offersService.fetchOfferPDF(uid)) );
     this.pdfSrc = zip(this.uid$, name$).pipe(
@@ -53,6 +57,12 @@ export class EnrollOfferComponent implements OnInit {
     this.page--
   };
 
+  openSnackBar(message: string, action: string) {
+    this.snackBar.open(message, action {
+      duration: 2000
+    });
+  }
+
   uploadDocuments(sUID: any,oUID: any) {
    let path = `offers/${oUID}/students/${sUID}/${this.pdf!.name}`;
    const ref = this.afStorage.ref(path);
@@ -61,15 +71,14 @@ export class EnrollOfferComponent implements OnInit {
            this.uploadPercent = task.percentageChanges();
            task.snapshotChanges().pipe(
                 finalize(() => { 
+                  this.openSnackBar('Enrolled successfully!', 'Close');
                   this.downloadURL = ref.getDownloadURL(); 
                   this.updateDB(sUID,oUID, this.downloadURL);
                 })
             ).subscribe();
-          // console.log(this.afStorage.ref(path).put(this.pdf).then((snapshot) => {
-          //   let image = snapshot.downloadURL;
-          //   console.log('image',image);
-          // })
-         //this.afStorage.ref(`offers/${oUID}/students/${sUID}/${this.pdf.name}`).put(this.pdf);
+         this.uploadPercent.subscribe((value) => {
+          this.progressBarValue = value.toFixed(2);
+         })
       }
   };
 
@@ -86,6 +95,7 @@ export class EnrollOfferComponent implements OnInit {
   submit(): void {
     let confirm = window.confirm("Are you sure you want to enroll?")
     if (confirm) {
+      this.setProgressBar = true;
       zip(this.authService.uid, this.uid$).subscribe(([sUID, oUID]) => {
          this.uploadDocuments(sUID,oUID);
         }
