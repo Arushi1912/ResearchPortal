@@ -93,6 +93,7 @@
             <mat-hint>If you would like applicants to fill out a questionnaire (eg: Google Forms) you may paste the url here</mat-hint>
         </mat-form-field>
     </mat-card-content>
+    <mat-progress-bar *ngIf="setProgressBar" [mode]="mode" [value]="progressBarValue"></mat-progress-bar>
     <mat-card-actions>
         <button mat-flat-button style="float:right" [disabled]="disableSubmit" (click)="submit(description.value, questionnaire.value)">Submit</button>
     </mat-card-actions>

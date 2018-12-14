@@ -13,6 +13,11 @@ const STUDENT_ENTRIES = [
       route: 'student/dashboard',
       children: [
         {
+          displayName: 'All',
+          iconName: 'group',
+          route: 'student/dashboard'
+        },
+        {
           displayName: 'CSE',
           iconName: 'group',
           route: 'student/dashboard',
