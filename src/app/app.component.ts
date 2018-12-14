@@ -1,7 +1,6 @@
-import { Component, OnInit, HostListener } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { AuthService } from './services/auth.service';
 import { Observable } from 'rxjs';
-import { map } from 'rxjs/operators';
 import { Router } from '@angular/router';
 import { NavService } from './services/nav.service';
 
@@ -15,7 +14,7 @@ export class AppComponent implements OnInit {
     activeLinkIndex = -1;
     loggedIn: Observable<boolean>;
 
-constructor(private auth: AuthService, private router: Router, private navService: NavService) {
+constructor(auth: AuthService, private router: Router, private navService: NavService) {
     this.loggedIn = auth.loggedIn;
         this.routeLinks = [
             {
@@ -35,7 +34,7 @@ constructor(private auth: AuthService, private router: Router, private navServic
     }
 
 ngOnInit(): void {
-    this.router.events.subscribe((res) => {
+    this.router.events.subscribe(() => {
             this.activeLinkIndex = this.routeLinks.indexOf(this.routeLinks.find(tab => tab.link === '.' + this.router.url));
         });
     }

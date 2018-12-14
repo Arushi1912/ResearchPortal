@@ -7,7 +7,7 @@ import { AngularFireStorage, AngularFireStorageReference, AngularFireUploadTask 
 import { DetailedOfferService } from '../../../services/enroll-page.service';
 import { OffersService, IOffer, DEFAULT_OFFER } from '../../../services/offers.service';
 import { AuthService } from '../../../services/auth.service';
-import {MatSnackBar} from '@angular/material';
+import { MatSnackBar } from '@angular/material';
 
 @Component({
   selector: 'app-enroll-offer',
@@ -30,9 +30,10 @@ export class EnrollOfferComponent implements OnInit {
   constructor(public afStorage: AngularFireStorage, route: ActivatedRoute, offersService: OffersService, private authService: AuthService, private db: AngularFireDatabase, public snackBar: MatSnackBar) {
     this.uid$ = route.queryParams.pipe( map(params => params['offer']) );
     const name$ = this.uid$.pipe( switchMap(uid => offersService.fetchOfferPDF(uid)) );
-    this.pdfSrc = zip(this.uid$, name$).pipe(
-      switchMap(zval => from(afStorage.ref(`offers/${zval[0]}/${zval[1]}`).getDownloadURL()) )
-      );
+    // this.pdfSrc = zip(this.uid$, name$).pipe(
+    //   switchMap(zval => from(afStorage.ref(`offers/${zval[0]}/${zval[1]}`).getDownloadURL()) )
+    //   );
+    this.pdfSrc = name$;
     this.pdfSrc.subscribe(url => console.log(url) );
   };
 

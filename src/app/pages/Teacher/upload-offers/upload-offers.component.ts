@@ -2,12 +2,13 @@ import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { FormControl, Validators, AbstractControl } from '@angular/forms';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DateAdapter, MAT_DATE_FORMATS } from '@angular/material/core';
+import { MatSnackBar } from '@angular/material';
 import { AngularFireDatabase } from 'angularfire2/database';
 import { AngularFireStorage } from 'angularfire2/storage';
 import { MatAutocompleteSelectedEvent, MatChipInputEvent, ThemePalette } from '@angular/material';
 import { COMMA, ENTER } from '@angular/cdk/keycodes';
 import { Observable, of } from 'rxjs';
-import { map, startWith, switchMap, filter, first } from 'rxjs/operators';
+import { map, startWith, switchMap, filter, first, finalize } from 'rxjs/operators';
 import { AuthService } from '../../../services/auth.service';
 import * as moment from 'moment';
 import 'moment/locale/en-gb';
@@ -60,6 +61,11 @@ export class UploadOffersComponent implements OnInit {
   allPrereqs: Observable<string[]> = of([]);
   filteredPrereqs: Observable<string[]>;
   prereqControl = new FormControl('');
+  mode: string = 'determinate';
+  uploadPercent?: Observable<number | undefined>;
+  downloadURL?: Observable<string>;
+  progressBarValue: string = '';
+  setProgressBar: boolean = false;
 
   pdf: File | null = null;
 
@@ -70,8 +76,7 @@ export class UploadOffersComponent implements OnInit {
     return moment(control.value).isValid() ? null : {'invalidDate': {value: control.value}};
   }
 
-  constructor(adapter: DateAdapter<MomentDateAdapter>, private db: AngularFireDatabase,
-    private authService: AuthService, private storage: AngularFireStorage) {
+  constructor(adapter: DateAdapter<MomentDateAdapter>, private db: AngularFireDatabase, private authService: AuthService, private storage: AngularFireStorage, public snackBar: MatSnackBar) {
     adapter.setLocale('en-gb');
 
     this.fieldToUID = db.list('branches').snapshotChanges().pipe(
@@ -235,6 +240,7 @@ export class UploadOffersComponent implements OnInit {
   }
 
   submit(description: string, questionnaire: string): void {
+    this.setProgressBar = true;
     if (this.nameControl.valid && this.durationControl.valid && this.dateControl.valid
         && this.nPositionsControl.valid && this.fieldControl.valid) {
     this.fieldToUID.pipe( first(),
@@ -248,7 +254,7 @@ export class UploadOffersComponent implements OnInit {
               desc: description,
               duration: this.durationControl.value,
               positions: this.nPositionsControl.value,
-              pdf: (this.pdf || {name: null}).name,
+              // pdf: (this.pdf || {name: null}).name,
               prerequisites: this.prereqs.join(', '),
               questionnaire: questionnaire,
               status:
@@ -256,24 +262,57 @@ export class UploadOffersComponent implements OnInit {
               teacherUID: tUID,
               title: this.nameControl.value,
             }).then(oUID => {
+              let path = `offers/${oUID.key}/${this.pdf.name}`;
+              const ref = this.storage.ref(path);
                 if (this.pdf) {
                   this.storage.ref(`offers/${oUID.key}/${this.pdf.name}`).put(this.pdf);
+                  const task = ref.put(this.pdf);
+                  this.uploadPercent = task.percentageChanges();
+                  task.snapshotChanges().pipe(
+                      finalize(() => { 
+                        this.openSnackBar('Uploaded successfully!', 'Close');
+                        this.downloadURL = ref.getDownloadURL(); 
+                        this.updateOfferDB(oUID, this.downloadURL,fields,tUID);
+                      })
+                  ).subscribe();
+                  this.uploadPercent.subscribe((value) => {
+                  this.progressBarValue = value!.toFixed(2);
+                })
                 }
                 // TODO: implement as cloud function
-                Object.keys(fields).forEach(field => {
-                  const offerRef = this.db.object(`branches/${field}/offers`);
-                  offerRef.valueChanges().pipe(first(null, {})).subscribe(data => offerRef.update({...data, [oUID.key as string]: true}));
-                  const teacherRef = this.db.object(`branches/${field}/teachers`);
-                  teacherRef.valueChanges().pipe(first(null, {})).subscribe(data => {
-                    if (!(data || {}).hasOwnProperty(tUID || 'FATAL_ERROR_IN_UPLOAD_OFFER')) {
-                      teacherRef.update({...data, [tUID as string]: true});
-                    }
-                  });
-                });
+
               })
         )
       );
     }
+  }
+
+  updateOfferDB(oUID: string, dURL: Observable<string>,fields,tUID) {
+    Object.keys(fields).forEach(field => {
+      const offerRef = this.db.object(`branches/${field}/offers`);
+      offerRef.valueChanges().pipe(first(null, {})).subscribe(data => offerRef.update({...data, [oUID.key as string]: true}));
+      const teacherRef = this.db.object(`branches/${field}/teachers`);
+      teacherRef.valueChanges().pipe(first(null, {})).subscribe(data => {
+        if (!(data || {}).hasOwnProperty(tUID || 'FATAL_ERROR_IN_UPLOAD_OFFER')) {
+          teacherRef.update({...data, [tUID as string]: true});
+      }
+    });
+  });
+    const offerID = oUID.getKey();
+
+    dURL.subscribe(x => {
+      let updates = {
+        [`offers/${offerID}/pdf`]: x
+        }
+      this.db.object(`/`).update(updates);
+      console.log(updates);
+      })
+  }
+
+  openSnackBar(message: string, action: string) {
+    this.snackBar.open(message, action,{
+      duration: 2000,
+    });
   }
 
   ngOnInit() {
