@@ -68,16 +68,19 @@ export class AuthService {
     this.router.navigate(['home']);
   }
 
-  changePassword(password: string) {
+  reAuthenticateAndChangePassword(password: string,new_password: string) {
     const auth = this.afAuth.auth;
     const user = auth.currentUser;
-    user!.updatePassword(password).then(function() {
-      // Update successful.
-      console.log("successful change");
-    }).catch(function(error) {
-      // An error happened.
-      console.log("failure");
-    });
-    }
+    auth.signInWithEmailAndPassword(user.email,password).then((user) => {
+      const use = this.afAuth.auth.currentUser;
+      use.updatePassword(new_password).then(() => {
+      console.log("Password updated!");
+      }).catch((error) => {
+      console.log(error); });
+      }).catch((error)=>{
+      console.log(error);
+      alert('Password is wrong'); //custom error component
+      });
+   }
 
 }

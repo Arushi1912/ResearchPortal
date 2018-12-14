@@ -9,15 +9,16 @@ import { Validation } from '../../validations/validations';
   styleUrls: ['./password-container.component.css']
 })
 export class PasswordContainerComponent implements OnInit {
-	panelOpenState = false;
+	panelOpenState: boolean = false;
 	form: FormGroup;
 
   constructor(private auth: AuthService, fb: FormBuilder) {
     this.form = fb.group({
       password: ['', Validators.minLength(9)],
       confirmPassword: ['', Validators.required]
+      currentPassword: ['', Validators.required]
     }, {
-      validator: Validation.MatchPassword 
+      validator: Validation.MatchPassword
     })
   }
 
@@ -27,8 +28,12 @@ export class PasswordContainerComponent implements OnInit {
   onSubmit() {
     let confirm = window.confirm("Are you sure you want to change your password?");
     if (confirm) {
-	  	this.auth.changePassword(this.form.value.password);
-	    console.log(this.form.value.password)
+      this.checkCurrentPassword();
 	  }	
 	}
+
+  checkCurrentPassword() {
+    this.auth.reAuthenticateAndChangePassword(this.form.value.currentPassword,this.form.value.password);
+  }
+
 }
