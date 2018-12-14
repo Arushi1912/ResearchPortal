@@ -1,11 +1,10 @@
-import { Component, OnInit, Output } from '@angular/core';
-import { FormGroup, FormControl, Validators } from '@angular/forms';
-import { EventEmitter } from 'events';
+import { Component, OnInit } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Store, select } from '@ngrx/store';
-import { VisibilityInvert, Persistence } from '../actions/login.actions';
-import { selectLoginVisibility, State, selectLoginEmailInvalidReason,
-  selectLoginPasswordInvalidReason } from '../reducers';
+import { FormGroupState } from 'ngrx-forms';
+import { LoginForm } from '../reducers/login.reducer';
+import { InvertVisibility } from '../actions/login.actions';
+import { State, selectLoginForm } from '../reducers';
 import { SignIn } from '../actions/auth.actions';
 
 @Component({
@@ -14,38 +13,18 @@ import { SignIn } from '../actions/auth.actions';
   styleUrls: ['./login.component.css']
 })
 export class LoginComponent implements OnInit {
-  form: FormGroup = new FormGroup({
-    email: new FormControl('', [Validators.required, Validators.email]),
-    password: new FormControl('', [Validators.required])
-  });
-
-  emailInvalidReason: Observable<string> = this.store.pipe(select(selectLoginEmailInvalidReason));
-
-  passwordInvalidReason: Observable<string> = 
-    this.store.pipe(select(selectLoginPasswordInvalidReason));
-
-  visibility$: Observable<boolean> = this.store.pipe(select(selectLoginVisibility));
-  @Output() forgot = new EventEmitter();
+  formState$: Observable<FormGroupState<LoginForm>> = this.store.pipe(select(selectLoginForm));
 
   invertVisibility() {
-    this.store.dispatch(new VisibilityInvert());
+    this.store.dispatch(new InvertVisibility());
   }
 
-  setPersistence(remember: boolean) {
-    this.store.dispatch(new Persistence({remember: remember}));
-  }
-
-  submit(value) {
-    this.store.dispatch(new SignIn(value));
+  submit() {
+    this.store.dispatch(new SignIn());
   }
 
   constructor(private store: Store<State>) { }
 
-  ngOnInit() {
-    this.emailInvalidReason.subscribe(
-      reason => reason === '' ? null : this.form.get('email').setErrors({error: true}));
-    this.passwordInvalidReason.subscribe(
-      reason => reason === '' ? null : this.form.get('password').setErrors({error: true}));
-  }
+  ngOnInit() { }
 
 }

@@ -15,8 +15,9 @@ export class LoadAuths implements Action {
 export class SignIn implements Action {
   readonly type = AuthActionTypes.SignIn;
 
-  constructor(public payload: {email: string, password: string}) {}
+  constructor() {}
 }
+
 
 export class SignInSuccess implements Action {
   readonly type = AuthActionTypes.SignInSuccess;

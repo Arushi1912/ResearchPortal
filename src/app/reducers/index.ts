@@ -1,7 +1,6 @@
 import {
   ActionReducer,
   ActionReducerMap,
-  createFeatureSelector,
   createSelector,
   MetaReducer
 } from '@ngrx/store';
@@ -12,7 +11,7 @@ import * as LoginReducer from './login.reducer';
 import { storeFreeze } from 'ngrx-store-freeze';
 
 export interface State {
-  login: LoginReducer.State
+  login: LoginReducer.State;
 }
 
 export const reducers: ActionReducerMap<State> = {
@@ -20,17 +19,9 @@ export const reducers: ActionReducerMap<State> = {
 };
 
 export const selectLogin = (state: State) => state.login;
-export const selectLoginVisibility = createSelector(
+export const selectLoginForm = createSelector(
   selectLogin,
-  (state: LoginReducer.State) => state.visibility
-);
-export const selectLoginEmailInvalidReason = createSelector(
-  selectLogin,
-  (state: LoginReducer.State) => state.emailInvalidReason
-);
-export const selectLoginPasswordInvalidReason = createSelector(
-  selectLogin,
-  (state: LoginReducer.State) => state.passwordInvalidReason
+  (state: LoginReducer.State) => state.loginForm
 );
 
 export function logger(reducer: ActionReducer<State>): ActionReducer<State> {
@@ -39,8 +30,8 @@ export function logger(reducer: ActionReducer<State>): ActionReducer<State> {
     console.log('action', action);
 
     return reducer(state, action);
-  }
+  };
 }
 
-export const metaReducers: MetaReducer<State>[] = 
+export const metaReducers: MetaReducer<State>[] =
   !environment.production ? [logger, storeFreeze] : [];

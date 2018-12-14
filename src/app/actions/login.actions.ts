@@ -2,24 +2,17 @@ import { Action } from '@ngrx/store';
 
 export enum LoginActionTypes {
   LoadLogins = '[Login] Load Logins',
-  VisibilityInvert = '[Login] Visibility Invert',
-  Persistence = '[Login] Persistence'
+  InvertVisibility = '[Login] Visibility Invert',
 }
 
 export class LoadLogins implements Action {
   readonly type = LoginActionTypes.LoadLogins;
 }
 
-export class VisibilityInvert implements Action {
-  readonly type = LoginActionTypes.VisibilityInvert;
+export class InvertVisibility implements Action {
+  readonly type = LoginActionTypes.InvertVisibility;
 
   constructor() {}
 }
 
-export class Persistence implements Action {
-  readonly type = LoginActionTypes.Persistence;
-
-  constructor(public payload: {remember: boolean}) {}
-}
-
-export type LoginActions = LoadLogins | VisibilityInvert | Persistence;
+export type LoginActions = LoadLogins | InvertVisibility;
