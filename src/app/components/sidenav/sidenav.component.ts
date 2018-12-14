@@ -1,63 +1,97 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, ViewChild, ElementRef, ViewEncapsulation, AfterViewInit,OnInit} from '@angular/core';
 import { AuthService } from '../../services/auth.service';
 import { Router } from '@angular/router';
 import { Observable, of } from 'rxjs';
 import { map } from 'rxjs/operators';
+import { NavItem } from './menu-list-item/nav-item';
+import { NavService } from '../../services/nav.service';
 
 const STUDENT_ENTRIES = [
-  {
-    name: 'Departments',
-    link: './student/profile',
-    icon: 'view_list'
-  },
-  {
-    name: 'Dashboard',
-    link: './student/dashboard',
-    icon: 'view_list'
-  },
-  {
-    name: 'Applied Offers',
-    link: './student/applied-offers',
-    icon: 'view_list'
-  },
-  {
-    name: 'Profile',
-    link: './student/profile',
-    icon: 'view_list'
-  },
-];
+    {
+      displayName: 'Departments',
+      iconName: 'recent_actors',
+      route: 'student/dashboard',
+      children: [
+        {
+          displayName: 'CSE',
+          iconName: 'group',
+          route: 'student/dashboard',
+          queryParams:{branch: 'cse'}
+        },
+        {
+          displayName: 'EEE',
+          iconName: 'speaker_notes',
+          route: 'student/dashboard',
+          queryParams:{branch: 'eee'}
+        },
+        {
+          displayName: 'MECH',
+          iconName: 'feedback',
+          route: 'student/dashboard',
+          queryParams:{branch: 'mech'}
+        }
+      ]
+    },
+    {
+      displayName: 'Profile',
+      iconName: 'person',
+      route: 'student/profile'
+    },
+    {
+      displayName: 'Applied Offers',
+      iconName: 'speaker_notes',
+      route: 'student/applied-offers'
+    },
+
+  ];
 
 const TEACHER_ENTRIES = [
   {
-    name: 'Applications due',
-    link: './teacher/dashboard',
-    icon: 'view_list'
+    displayName: 'Applications Due',
+    iconName: 'person',
+    route: 'teacher/dashboard'
   },
   {
-    name: 'Upload Offer',
-    link: './teacher/upload',
-    icon: 'view_list'
+    displayName: 'Upload Offer',
+    iconName: 'person',
+    route: 'teacher/upload'
   },
   {
-    name: 'Profile',
-    link: './teacher/profile',
-    icon: 'view_list'
-  }
+    displayName: 'Profile',
+    iconName: 'person',
+    route: 'teacher/profile'
+    },
 ];
 
 @Component({
   selector: 'app-sidenav',
   templateUrl: './sidenav.component.html',
-  styleUrls: ['./sidenav.component.css']
+  styleUrls: ['./sidenav.component.css'],
+  encapsulation: ViewEncapsulation.None
 })
-export class SidenavComponent implements OnInit {
+export class SidenavComponent  implements OnInit,AfterViewInit {
+  @ViewChild('appDrawer') appDrawer!: ElementRef
   loggedIn: Observable<boolean>;
-  entry: any = of([{name: 'djklslkfjds', icon: 'jslfjlsdkjl'}]);
-  constructor(private auth: AuthService, private router: Router) {
+  navItems!: Observable<NavItem[]>;
+
+  constructor(private auth: AuthService, private router: Router,public navService: NavService) {
     this.loggedIn = auth.loggedIn;
-}
+  }
+
   ngOnInit() {
-    this.entry = this.auth.student.pipe(map(isStudent => isStudent ? STUDENT_ENTRIES : TEACHER_ENTRIES));
+    this.navItems = this.auth.student.pipe(map(isStudent => isStudent ? STUDENT_ENTRIES : TEACHER_ENTRIES));
+  }
+
+  ngAfterViewInit() {
+
+  }
+
+  get open() {
+    return this.navService.statusNav();
+  }
+
+  get isMobile() {
+    return this.navService.isMobile();
   }
 
 }
