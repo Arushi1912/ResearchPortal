@@ -29,6 +29,7 @@ export class TeacherProfileComponent implements OnInit {
   selectable = true;
   removable = true;
   addOnBlur = true;
+  disableUpload: boolean = true;
   mode: string = 'determinate';
   uploadPercent?: Observable<number | undefined>;
   downloadURL?: Observable<string>;
@@ -53,6 +54,7 @@ export class TeacherProfileComponent implements OnInit {
 
   }
 
+
   fetchProfilePicture() {
     this.teacherprofile.fetchProfilePic().subscribe(x=> { this.url=x; this.show = true});
   }
@@ -60,7 +62,7 @@ export class TeacherProfileComponent implements OnInit {
   get profilePic() {
     return this.teacherprofile.fetchProfilePic();
   }
-   
+
   onResize(event: UIEvent) {
     this.breakpoint = ((event.target as Window).innerWidth <= 400) ? 1 : 3;
   }
@@ -75,6 +77,7 @@ export class TeacherProfileComponent implements OnInit {
         this.url = (event.target as FileReader).result;
       }
       this.file = target.files[0];
+      this.disableUpload = false;
     }
   }
 

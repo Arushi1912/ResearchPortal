@@ -28,6 +28,7 @@ export class StudentProfileComponent implements OnInit {
   visible = true;
   selectable = true;
   removable = true;
+  disableUpload = true;
   addOnBlur = true;
   mode: string = 'determinate';
   uploadPercent?: Observable<number | undefined>;
@@ -75,6 +76,7 @@ export class StudentProfileComponent implements OnInit {
         this.url = (event.target as FileReader).result;
       }
       this.file = target.files[0];
+      this.disableUpload = false;
     }
   }
 
