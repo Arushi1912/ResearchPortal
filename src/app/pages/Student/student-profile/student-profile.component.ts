@@ -44,7 +44,7 @@ export class StudentProfileComponent implements OnInit {
   
   ngOnInit() {
     const skills$ = this.studentProfile.fetchSkills().pipe(map(x=> Object.keys(x).map(y => { return {'name': y}; })));
-    skills$.subscribe(x => x.forEach(y => this.skills.push(y)));
+    skills$.subscribe(x => {this.skills = []; x.forEach(y => this.skills.push(y)) });
     this.fetchProfilePicture();
     this.studentProfile.fetchData().pipe(
       map(data => Object.keys(data).map(key => {return {name: key, symbol: data[key]} })))
@@ -143,7 +143,6 @@ export class StudentProfileComponent implements OnInit {
         [`users/${sUID}/skills`]: obj
       }
       this.db.object(`/`).update(updates);
-      this.skills=[];
     })
   }
 }
