@@ -95,44 +95,33 @@ export class OfferStatusComponent implements OnInit {
     });
   }
 
-  selection(source: MatCheckboxChange, uid: string, oldStatus: string, row: object): void {
+  selection(source: MatCheckboxChange, uid: string, oldStatus: string): void {
     const selected$ = this.selected$.pipe(map(x => x + (source.checked ? +1 : -1)));
     zip(selected$, this.intake$).subscribe(([selected, intake]) => {
       if (selected > (intake || 0)) {
         source.checked = false;
         this.snackBar.open(`You may only select ${intake} student${intake == 1 ? '' : 's'}.`, 'Dismiss', {duration: 3000});
       } else {
-      const newStatus = source.checked ? 'approved' : 'pending';
-        if (!source.checked) {
+        const newStatus = source.checked ? 'approved' : 'pending';
+        if (newStatus === oldStatus) {
           this.update.delete(uid);
-          this.checkedStudents.delete(uid);
-          console.log('this.checkedStudents.delete',this.checkedStudents)
         } else {
-          let row_ = row;
-          row_.preference = '-';
-          console.log(row_,'row_')
-          this.checkedStudents.set(uid,row_);
-          console.log('this.checkedStudents',this.checkedStudents);
           this.update.set(uid, newStatus);
         }
         this.selected$ = of(selected);
-        console.log(this.update);
-      })
+      }
+    });
   }
 
    selection_(source: MatCheckboxChange, uid: string, oldStatus: string, row: object): void {
     const selected$ = this.selected$.pipe(map(x => x + (source.checked ? +1 : -1)));
     zip(selected$, this.intake$).subscribe(([selected, intake]) => {
         if (!source.checked) {
-          this.update.delete(uid);
           this.checkedStudents.delete(uid);
-          console.log('this.checkedStudents.delete',this.checkedStudents)
         } else {
           let row_ = row;
           row_.preference = '-';
           this.checkedStudents.set(uid,row_);
-          console.log('this.checkedStudents',this.checkedStudents);
-          //this.update.set(uid, newStatus);
         }
         this.selected$ = of(selected);
       })
@@ -156,7 +145,7 @@ export class OfferStatusComponent implements OnInit {
     dbUpdate$.subscribe(dbUpdate => this.db.object('/').update(dbUpdate).then(_ => this.update.clear()));
   }
 
-  preferences() {
+  sortRank() {
     console.log(this.checkedStudents.size)
     let check = this.checkedStudents.size != 0? true : false;
     console.log('check',check);
@@ -167,4 +156,7 @@ export class OfferStatusComponent implements OnInit {
     console.log('this.dataSource_.data',this.dataSource_.data);
   }
 
+  empty() {
+    return this.checkedStudents.size === 0;
+  }
 }

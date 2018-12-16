@@ -1,5 +1,5 @@
 <div class="offer-status mat-elevation-z8">
-	<mat-horizontal-stepper [linear]="true" #stepper>
+	<mat-horizontal-stepper [linear]="false" #stepper>
 
 	  <mat-step [stepControl]="firstFormGroup">
 			<mat-form-field appearance="standard">
@@ -31,7 +31,7 @@
 			</table>
 			<mat-paginator [pageSizeOptions]="[5, 10, 25, 100]"></mat-paginator>
 				<div>
-		       <button mat-button matStepperNext (click)="preferences()">Next</button>
+		       <button mat-raised-button color="primary" [disabled]="empty()" matStepperNext (click)="sortRank()">Next</button>
 		    </div>
 	  </mat-step>
 
@@ -78,7 +78,7 @@
 				</ng-container>
 				<tr mat-row *matRowDef="let row; columns: displayedColumns_;"></tr>
 			</mat-table>
-			<button mat-flat-button class="save-changes" [disabled]="disableSave" (click)="saveChanges()">Save Changes</button>
+			<button mat-flat-button class="save-changes"  (click)="saveChanges()">Save Changes</button>
 	  </mat-step>
 
 	  <mat-step>
