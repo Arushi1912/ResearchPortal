@@ -15,7 +15,7 @@ export class PasswordContainerComponent implements OnInit {
   constructor(private auth: AuthService, fb: FormBuilder) {
     this.form = fb.group({
       password: ['', Validators.minLength(9)],
-      confirmPassword: ['', Validators.required]
+      confirmPassword: ['', Validators.required],
       currentPassword: ['', Validators.required]
     }, {
       validator: Validation.MatchPassword

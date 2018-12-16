@@ -15,7 +15,7 @@ import { MatSnackBar } from '@angular/material';
   styleUrls: ['./enroll-offer.component.css']
 })
 export class EnrollOfferComponent implements OnInit {
-  pdfSrc: Observable<string>;
+  pdfSrc: Observable<string | null>;
   page = 1;
   totalPages = 100;
   isLoaded = false;

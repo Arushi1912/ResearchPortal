@@ -64,9 +64,9 @@ export class OfferStatusComponent implements OnInit {
 
   }
 
-  initializeChecked(data) {
+  initializeChecked(data: any) {
     let temp = new Map();
-    data.forEach(d => temp.set(d['uid'],d));
+    data.forEach((d:any)=> temp.set(d['uid'],d));
     return temp;
   }
 
@@ -90,8 +90,8 @@ export class OfferStatusComponent implements OnInit {
         console.log(element);
         element['preference']=index+1;
       });
-    let isEqual = _.isEqual(new Set(targetModel),new Set(this.list));
-    this.disableSave = isEqual;
+    // let isEqual = _.isEqual(new Set(targetModel),new Set(this.list));
+    // this.disableSave = isEqual;
     });
   }
 
@@ -113,7 +113,7 @@ export class OfferStatusComponent implements OnInit {
     });
   }
 
-   selection_(source: MatCheckboxChange, uid: string, oldStatus: string, row: object): void {
+   selection_(source: MatCheckboxChange, uid: string, oldStatus: string, row: any): void {
     const selected$ = this.selected$.pipe(map(x => x + (source.checked ? +1 : -1)));
     zip(selected$, this.intake$).subscribe(([selected, intake]) => {
         if (!source.checked) {
