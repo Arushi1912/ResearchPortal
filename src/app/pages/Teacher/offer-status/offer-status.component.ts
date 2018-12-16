@@ -23,7 +23,7 @@ export class OfferStatusComponent implements OnInit {
   intake$: Observable<number | null>;
   selected$: Observable<number>;
   checkedStudents: Map<string, object> = new Map();
-  dataSource_: MatTableDataSource<{name: string, skills: string[], pdf: string, status: string, preference: number}>;
+  dataSource_: MatTableDataSource<object>;
 
 
   get disableSave() {
