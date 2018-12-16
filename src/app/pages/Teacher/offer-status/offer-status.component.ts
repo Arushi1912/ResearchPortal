@@ -55,20 +55,19 @@ export class OfferStatusComponent implements OnInit {
     this.dataSource = new MatTableDataSource();
     this.dataSource_ = new MatTableDataSource();
     data$.subscribe(data => {
+      this.checkedStudents = this.initializeChecked(data);
       this.dataSource.data = data;
       this.paginator.length = data.length;
     });
     this.disable$ = uid$.pipe(flatMap(uid => db.object(`offers/${uid}/status/active`).valueChanges()), map(x => !x));
-    this.dragula.dropModel(this.DRAGULA_GROUP_NAME).subscribe(ret => {
-      let targetModel = ret.targetModel;
-      console.table(targetModel);
-      targetModel.map((element,index) => {
-        console.log(element);
-        element['preference']=index+1;
-      });
-    let isEqual = _.isEqual(new Set(targetModel),new Set(this.list));
-    this.disableSave = isEqual;
-    });
+    this.dragulaSelect();
+
+  }
+
+  initializeChecked(data) {
+    let temp = new Map();
+    data.forEach(d => temp.set(d['uid'],d));
+    return temp;
   }
 
   applyFilter(filterValue: string): void {
@@ -83,16 +82,28 @@ export class OfferStatusComponent implements OnInit {
     window.open(url);
   }
 
+  dragulaSelect() {
+    this.dragula.dropModel(this.DRAGULA_GROUP_NAME).subscribe(ret => {
+      let targetModel = ret.targetModel;
+      console.table(targetModel);
+      targetModel.map((element,index) => {
+        console.log(element);
+        element['preference']=index+1;
+      });
+    let isEqual = _.isEqual(new Set(targetModel),new Set(this.list));
+    this.disableSave = isEqual;
+    });
+  }
+
   selection(source: MatCheckboxChange, uid: string, oldStatus: string, row: object): void {
     const selected$ = this.selected$.pipe(map(x => x + (source.checked ? +1 : -1)));
     zip(selected$, this.intake$).subscribe(([selected, intake]) => {
-      // if (selected > (intake || 0)) {
-      //   source.checked = false;
-      //   this.snackBar.open(`You may only select ${intake} student${intake == 1 ? '' : 's'}.`, 'Dismiss', {duration: 3000});
-      // } else {
-        const newStatus = source.checked ? 'approved' : 'pending';
-        if (newStatus === oldStatus) {
-
+      if (selected > (intake || 0)) {
+        source.checked = false;
+        this.snackBar.open(`You may only select ${intake} student${intake == 1 ? '' : 's'}.`, 'Dismiss', {duration: 3000});
+      } else {
+      const newStatus = source.checked ? 'approved' : 'pending';
+        if (!source.checked) {
           this.update.delete(uid);
           this.checkedStudents.delete(uid);
           console.log('this.checkedStudents.delete',this.checkedStudents)
@@ -106,6 +117,24 @@ export class OfferStatusComponent implements OnInit {
         }
         this.selected$ = of(selected);
         console.log(this.update);
+      })
+  }
+
+   selection_(source: MatCheckboxChange, uid: string, oldStatus: string, row: object): void {
+    const selected$ = this.selected$.pipe(map(x => x + (source.checked ? +1 : -1)));
+    zip(selected$, this.intake$).subscribe(([selected, intake]) => {
+        if (!source.checked) {
+          this.update.delete(uid);
+          this.checkedStudents.delete(uid);
+          console.log('this.checkedStudents.delete',this.checkedStudents)
+        } else {
+          let row_ = row;
+          row_.preference = '-';
+          this.checkedStudents.set(uid,row_);
+          console.log('this.checkedStudents',this.checkedStudents);
+          //this.update.set(uid, newStatus);
+        }
+        this.selected$ = of(selected);
       })
   }
 
@@ -128,8 +157,13 @@ export class OfferStatusComponent implements OnInit {
   }
 
   preferences() {
-    this.dataSource_.data = this.checkedStudents.values();
+    console.log(this.checkedStudents.size)
+    let check = this.checkedStudents.size != 0? true : false;
+    console.log('check',check);
+    this.dataSource_.data = check? this.checkedStudents.values() : this.dataSource.data;
+    console.log(this.dataSource.data, this.dataSource_.data);
     this.dataSource_ = new MatTableDataSource(Array.from(this.checkedStudents.values()));
+    this.dragulaSelect();
     console.log('this.dataSource_.data',this.dataSource_.data);
   }
 
