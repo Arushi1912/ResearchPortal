@@ -26,6 +26,7 @@ import {MatTabsModule} from '@angular/material/tabs';
 import {MatIconModule} from '@angular/material/icon';
 
 import {MatButtonModule} from '@angular/material/button';
+import {MatStepperModule} from '@angular/material/stepper';
 import {MatDialogModule} from '@angular/material/dialog';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatInputModule} from '@angular/material/input';
@@ -123,6 +124,7 @@ import { MenuListItemComponent } from './components/sidenav/menu-list-item/menu-
     MatInputModule,
     MatTableModule,
     MatPaginatorModule,
+    MatStepperModule,
     MatSnackBarModule,
     MatSortModule,
     MatProgressSpinnerModule,
