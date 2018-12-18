@@ -1,5 +1,7 @@
 mat-sidenav-container {
 	height: 100%;
 }
-
+.sidenav {
+	background-color: #6a57b7;
+}
 
