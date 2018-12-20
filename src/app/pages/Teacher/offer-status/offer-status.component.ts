@@ -15,15 +15,15 @@ export class OfferStatusComponent implements OnInit {
   public readonly DRAGULA_GROUP_NAME = 'select-students';
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
-  dataSource: MatTableDataSource<{name: string, skills: string[], pdf: string, status: string}>;
+  dataSource: MatTableDataSource<Data>;
   displayedColumns = ['name', 'skills', 'pdf', 'status'];
   displayedColumns_ = ['name', 'skills', 'pdf', 'status','preference'];
   update: Map<string, string> = new Map();
   disable$: Observable<boolean>;
   intake$: Observable<number | null>;
   selected$: Observable<number>;
-  checkedStudents: Map<string, object> = new Map();
-  dataSource_: MatTableDataSource<object>;
+  checkedStudents: Map<string, Data> = new Map();
+  dataSource_: MatTableDataSource<Data>;
 
 
   get disableSave() {
@@ -149,7 +149,7 @@ export class OfferStatusComponent implements OnInit {
     console.log(this.checkedStudents.size)
     let check = this.checkedStudents.size != 0? true : false;
     console.log('check',check);
-    this.dataSource_.data = check? this.checkedStudents.values() : this.dataSource.data;
+    this.dataSource_.data = check ? Array.from(this.checkedStudents.values()) : this.dataSource.data;
     console.log(this.dataSource.data, this.dataSource_.data);
     this.dataSource_ = new MatTableDataSource(Array.from(this.checkedStudents.values()));
     this.dragulaSelect();
@@ -159,4 +159,11 @@ export class OfferStatusComponent implements OnInit {
   empty() {
     return this.checkedStudents.size === 0;
   }
+}
+
+interface Data {
+  name: string,
+  skills: string[],
+  pdf: string,
+  status: string
 }
