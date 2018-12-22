@@ -1,5 +1,5 @@
  <div *ngIf="loggedIn|async">
-<mat-sidenav-container>
+<mat-sidenav-container autosize>
     <mat-sidenav class="sidenav" [mode]="(isMobile) ? 'over' : 'side'" [opened]="(isMobile) ? open : 'true'">
 			<mat-nav-list>
       	<app-menu-list-item *ngFor="let item of navItems | async" [item]="item"></app-menu-list-item>
