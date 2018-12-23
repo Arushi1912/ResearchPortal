@@ -1,23 +1,8 @@
-h4 {
-	text-align:center;
-}
-h6 {
-	color:blue;
-}
+
 .mat-table {
   margin-right: auto;
   margin-left: auto;
   width:100%;
-}
-.mat-column-title {
-	width: 35%;
-}
-.mat-column-fields {
-	width: 35%;
-}
-
-.mat-column-responses {
-	width:10%;
 }
 
 .mat-form-field {
@@ -43,6 +28,39 @@ h6 {
 	width: 70%;
 	margin-right: auto;
 	margin-left: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-label {
+  display: none;
+}
+
+@media(max-width: 600px) {
+  .mobile-label {
+    width: 100px;
+    display: inline-block;
+    font-weight: bold;
+  }
+
+  .mat-header-row {
+    display: none;
+  }
+
+  .mat-row { 
+    flex-direction: column;
+    align-items: start;
+    cursor: pointer;
+    padding: 8px 24px;
+  }
+  
+  .mat-cell:first-child, mat-footer-cell:first-child, mat-header-cell:first-child {
+    padding-left: 0;
+  }
+
+  .mat-cell:last-child, mat-footer-cell:last-child, mat-header-cell:last-child {
+    padding-right: 0;
+  }
 }
 
 
@@ -60,5 +78,17 @@ h6 {
 	width: 90%;
 	margin-right: auto;
 	margin-left: auto;
+}
+*/
+
+/*.mat-column-title {
+  width: 35%;
+}
+.mat-column-fields {
+  width: 35%;
+}
+
+.mat-column-responses {
+  width:10%;
 }
 */

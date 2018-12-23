@@ -1,7 +1,7 @@
 <div class="offer-status mat-elevation-z8">
 	<mat-horizontal-stepper [linear]="false" #stepper>
 
-	  <mat-step [stepControl]="firstFormGroup">
+	  <mat-step>
 			<mat-form-field appearance="standard">
 				<input matInput placeholder="Filter..." (keyup)="applyFilter($event.target.value)">
 				<mat-icon matSuffix>search</mat-icon>
@@ -35,7 +35,7 @@
 		    </div>
 	  </mat-step>
 
-	  <mat-step [stepControl]="secondFormGroup">
+	  <mat-step>
 			<table mat-table [dataSource]="dataSource_" matSort  matSortDisableClear>
 				<!-- Title Column -->
 				<ng-container matColumnDef="name">

@@ -26,7 +26,7 @@
                     [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
                     [matChipInputAddOnBlur]="fieldAddOnBlur"
                     (matChipInputTokenEnd)="addField($event)"
-                    (change)="revalidate($event)">
+                    >
             </mat-chip-list>
             <mat-autocomplete #fieldAuto="matAutocomplete" (optionSelected)="selectedField($event)">
                 <mat-option *ngFor="let field of filteredFields | async" [value]="field">
@@ -95,6 +95,6 @@
     </mat-card-content>
     <mat-progress-bar *ngIf="setProgressBar" [mode]="mode" [value]="progressBarValue"></mat-progress-bar>
     <mat-card-actions>
-        <button mat-flat-button style="float:right" [disabled]="disableSubmit" (click)="submit(description.value, questionnaire.value)">Submit</button>
+        <button mat-flat-button style="float:right" (click)="submit(description.value, questionnaire.value)">Submit</button>
     </mat-card-actions>
 </form></mat-card>
