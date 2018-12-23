@@ -77,7 +77,7 @@ export class EnrollOfferComponent implements OnInit {
                 })
             ).subscribe();
          this.uploadPercent.subscribe((value) => {
-          this.progressBarValue = value.toFixed(2);
+          this.progressBarValue = value!.toFixed(2);
          })
       }
   };

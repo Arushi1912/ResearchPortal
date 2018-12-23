@@ -17,7 +17,7 @@ export class UserNavigationComponent implements OnInit {
   user_name: string;
   email: string;
   user: Observable<any>;
-  constructor(private auth: AuthService, private router: Router, private afAuth: AngularFireAuth, private db: AngularFireDatabase) {
+  constructor(public auth: AuthService, private router: Router, private afAuth: AngularFireAuth, private db: AngularFireDatabase) {
     this.loggedIn = auth.loggedIn;
     this.user = afAuth.authState;
     this.img_url = "";
