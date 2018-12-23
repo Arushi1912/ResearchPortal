@@ -3,6 +3,7 @@ import { MatPaginator, MatTableDataSource, MatSort, MatCheckboxChange, MatSnackB
 import { ActivatedRoute } from '@angular/router';
 import { AngularFireDatabase } from 'angularfire2/database';
 import { combineLatest, zip, from, Observable, of } from 'rxjs'
+import { DragulaService } from 'ng2-dragula';
 import { map, switchMap, flatMap, take, toArray } from 'rxjs/operators';
 
 @Component({
@@ -11,22 +12,25 @@ import { map, switchMap, flatMap, take, toArray } from 'rxjs/operators';
   styleUrls: ['./offer-status.component.css']
 })
 export class OfferStatusComponent implements OnInit {
-  
+  public readonly DRAGULA_GROUP_NAME = 'select-students';
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
-  dataSource: MatTableDataSource<{name: string, skills: string[], pdf: string, status: string}>;
+  dataSource: MatTableDataSource<Data>;
   displayedColumns = ['name', 'skills', 'pdf', 'status'];
+  displayedColumns_ = ['name', 'skills', 'pdf', 'status','preference'];
   update: Map<string, string> = new Map();
   disable$: Observable<boolean>;
   intake$: Observable<number | null>;
   selected$: Observable<number>;
+  checkedStudents: Map<string, Data> = new Map();
+  dataSource_: MatTableDataSource<Data>;
+
 
   get disableSave() {
     return this.update.size == 0;
   }
 
-  constructor(private readonly activatedRoute: ActivatedRoute, private readonly db: AngularFireDatabase,
-    private readonly snackBar: MatSnackBar) {
+  constructor(private readonly activatedRoute: ActivatedRoute, private readonly db: AngularFireDatabase, private readonly snackBar: MatSnackBar, private dragula: DragulaService) {
     const uid$ = this.activatedRoute.params.pipe(map(params => params['uid']));
     const offerDetails$ = uid$.pipe(switchMap(uid => db.object(`offers/${uid}/status/students`).valueChanges()));
     const studentUIDs$ = offerDetails$.pipe(flatMap(offerDetails => from(Object.keys(offerDetails || {}))));
@@ -49,11 +53,21 @@ export class OfferStatusComponent implements OnInit {
     this.selected$ = data$.pipe(map(data => data.filter(x => x.status === 'pending').length));
 
     this.dataSource = new MatTableDataSource();
+    this.dataSource_ = new MatTableDataSource();
     data$.subscribe(data => {
+      this.checkedStudents = this.initializeChecked(data);
       this.dataSource.data = data;
       this.paginator.length = data.length;
     });
     this.disable$ = uid$.pipe(flatMap(uid => db.object(`offers/${uid}/status/active`).valueChanges()), map(x => !x));
+    this.dragulaSelect();
+
+  }
+
+  initializeChecked(data: any) {
+    let temp = new Map();
+    data.forEach((d:any)=> temp.set(d['uid'],d));
+    return temp;
   }
 
   applyFilter(filterValue: string): void {
@@ -66,6 +80,19 @@ export class OfferStatusComponent implements OnInit {
 
   showPDF(url: string): void {
     window.open(url);
+  }
+
+  dragulaSelect() {
+    this.dragula.dropModel(this.DRAGULA_GROUP_NAME).subscribe(ret => {
+      let targetModel = ret.targetModel;
+      console.table(targetModel);
+      targetModel.map((element,index) => {
+        console.log(element);
+        element['preference']=index+1;
+      });
+    // let isEqual = _.isEqual(new Set(targetModel),new Set(this.list));
+    // this.disableSave = isEqual;
+    });
   }
 
   selection(source: MatCheckboxChange, uid: string, oldStatus: string): void {
@@ -86,6 +113,20 @@ export class OfferStatusComponent implements OnInit {
     });
   }
 
+   selection_(source: MatCheckboxChange, uid: string, oldStatus: string, row: any): void {
+    const selected$ = this.selected$.pipe(map(x => x + (source.checked ? +1 : -1)));
+    zip(selected$, this.intake$).subscribe(([selected, intake]) => {
+        if (!source.checked) {
+          this.checkedStudents.delete(uid);
+        } else {
+          let row_ = row;
+          row_.preference = '-';
+          this.checkedStudents.set(uid,row_);
+        }
+        this.selected$ = of(selected);
+      })
+  }
+
   ngOnInit() {
     this.dataSource.paginator = this.paginator;
     this.dataSource.sort = this.sort;
@@ -104,4 +145,25 @@ export class OfferStatusComponent implements OnInit {
     dbUpdate$.subscribe(dbUpdate => this.db.object('/').update(dbUpdate).then(_ => this.update.clear()));
   }
 
+  sortRank() {
+    console.log(this.checkedStudents.size)
+    let check = this.checkedStudents.size != 0? true : false;
+    console.log('check',check);
+    this.dataSource_.data = check ? Array.from(this.checkedStudents.values()) : this.dataSource.data;
+    console.log(this.dataSource.data, this.dataSource_.data);
+    this.dataSource_ = new MatTableDataSource(Array.from(this.checkedStudents.values()));
+    this.dragulaSelect();
+    console.log('this.dataSource_.data',this.dataSource_.data);
+  }
+
+  empty() {
+    return this.checkedStudents.size === 0;
+  }
+}
+
+interface Data {
+  name: string,
+  skills: string[],
+  pdf: string,
+  status: string
 }

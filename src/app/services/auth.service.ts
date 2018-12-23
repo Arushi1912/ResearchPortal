@@ -70,14 +70,14 @@ export class AuthService {
 
   reAuthenticateAndChangePassword(password: string,new_password: string) {
     const auth = this.afAuth.auth;
-    const user = auth.currentUser;
-    auth.signInWithEmailAndPassword(user.email,password).then((user) => {
+    const user:any = auth.currentUser;
+    auth.signInWithEmailAndPassword(user!.email,password).then((user) => {
       const use = this.afAuth.auth.currentUser;
-      use.updatePassword(new_password).then(() => {
+      use!.updatePassword(new_password).then(() => {
       console.log("Password updated!");
       }).catch((error) => {
       console.log(error); });
-      }).catch((error)=>{
+      }).catch((error: any)=>{
       console.log(error);
       alert('Password is wrong'); //custom error component
       });

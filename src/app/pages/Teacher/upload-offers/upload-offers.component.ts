@@ -262,7 +262,7 @@ export class UploadOffersComponent implements OnInit {
               teacherUID: tUID,
               title: this.nameControl.value,
             }).then(oUID => {
-              let path = `offers/${oUID.key}/${this.pdf.name}`;
+              let path = `offers/${oUID.key}/${this.pdf!.name}`;
               const ref = this.storage.ref(path);
                 if (this.pdf) {
                   this.storage.ref(`offers/${oUID.key}/${this.pdf.name}`).put(this.pdf);
@@ -287,7 +287,7 @@ export class UploadOffersComponent implements OnInit {
     }
   }
 
-  updateOfferDB(oUID: string, dURL: Observable<string>,fields,tUID) {
+  updateOfferDB(oUID: any, dURL: Observable<string>,fields: {},tUID:string | null) {
     Object.keys(fields).forEach(field => {
       const offerRef = this.db.object(`branches/${field}/offers`);
       offerRef.valueChanges().pipe(first(null, {})).subscribe(data => offerRef.update({...data, [oUID.key as string]: true}));

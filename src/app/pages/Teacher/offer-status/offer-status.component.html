@@ -1,30 +1,94 @@
 <div class="offer-status mat-elevation-z8">
-	<mat-form-field appearance="standard">
-		<input matInput placeholder="Filter..." (keyup)="applyFilter($event.target.value)">
-		<mat-icon matSuffix>search</mat-icon>
-	</mat-form-field>
-	<button mat-flat-button class="save-changes" [disabled]="disableSave" (click)="saveChanges()">Save Changes</button>
-	<table mat-table [dataSource]="dataSource" matSort>
-		<ng-container matColumnDef="name">
-			<th mat-header-cell *matHeaderCellDef mat-sort-header> Name </th>
-			<td mat-cell *matCellDef="let row">{{row.name}}</td>
-		</ng-container>
-		<ng-container matColumnDef="skills">
-			<th mat-header-cell *matHeaderCellDef mat-sort-header> Skills </th>
-			<td mat-cell *matCellDef="let row">
-				<mat-label *ngFor="let skill of row.skills">{{skill}}<br></mat-label>
-			</td>
-		</ng-container>
-		<ng-container matColumnDef="pdf">
-			<th mat-header-cell *matHeaderCellDef mat-sort-header> PDF </th>
-			<td mat-cell *matCellDef="let row"><button mat-button (click)="showPDF(row.pdf)">View</button></td>
-		</ng-container>
-		<ng-container matColumnDef="status">
-			<th mat-header-cell *matHeaderCellDef mat-sort-header> Status </th>
-			<td mat-cell *matCellDef="let row"><mat-checkbox aria-label="select applicant" [checked]="shouldCheck(row.status)" (change)="selection($event.source, row.uid, row.status)" [disabled]="disable$|async"></mat-checkbox></td>
-		</ng-container>
-		<tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-		<tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
-	</table>
-	<mat-paginator [pageSizeOptions]="[5, 10, 25, 100]"></mat-paginator>
+	<mat-horizontal-stepper [linear]="false" #stepper>
+
+	  <mat-step [stepControl]="firstFormGroup">
+			<mat-form-field appearance="standard">
+				<input matInput placeholder="Filter..." (keyup)="applyFilter($event.target.value)">
+				<mat-icon matSuffix>search</mat-icon>
+			</mat-form-field>
+	
+			<table mat-table [dataSource]="dataSource" matSort>
+				<ng-container matColumnDef="name">
+					<th mat-header-cell *matHeaderCellDef mat-sort-header> Name </th>
+					<td mat-cell *matCellDef="let row">{{row.name}}</td>
+				</ng-container>
+				<ng-container matColumnDef="skills">
+					<th mat-header-cell *matHeaderCellDef mat-sort-header> Skills </th>
+					<td mat-cell *matCellDef="let row">
+						<mat-label *ngFor="let skill of row.skills">{{skill+" "}}</mat-label>
+					</td>
+				</ng-container>
+				<ng-container matColumnDef="pdf">
+					<th mat-header-cell *matHeaderCellDef mat-sort-header> PDF </th>
+					<td mat-cell *matCellDef="let row"><button mat-button (click)="showPDF(row.pdf)">View</button></td>
+				</ng-container>
+				<ng-container matColumnDef="status">
+					<th mat-header-cell *matHeaderCellDef mat-sort-header> Status </th>
+					<td mat-cell *matCellDef="let row"><mat-checkbox aria-label="select applicant" [checked]="shouldCheck(row.status)" (change)="selection_($event.source, row.uid, row.status,row)" [disabled]="disable$|async"></mat-checkbox></td>
+				</ng-container>
+				<tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+				<tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+			</table>
+			<mat-paginator [pageSizeOptions]="[5, 10, 25, 100]"></mat-paginator>
+				<div>
+		       <button mat-raised-button color="primary" [disabled]="empty()" matStepperNext (click)="sortRank()">Next</button>
+		    </div>
+	  </mat-step>
+
+	  <mat-step [stepControl]="secondFormGroup">
+			<table mat-table [dataSource]="dataSource_" matSort  matSortDisableClear>
+				<!-- Title Column -->
+				<ng-container matColumnDef="name">
+					<th mat-header-cell *matHeaderCellDef> Title </th>
+				</ng-container>
+				<!-- Status Column -->
+				<ng-container matColumnDef="skills">
+					<th mat-header-cell *matHeaderCellDef> Skills </th>
+				</ng-container>
+				<!-- Professor Name -->
+				<ng-container matColumnDef="pdf">
+					<th mat-header-cell *matHeaderCellDef> PDF </th>
+				</ng-container>
+				<ng-container matColumnDef="status">
+					<th mat-header-cell *matHeaderCellDef> Status </th>
+				</ng-container>
+				<!-- Preferences -->
+				<ng-container matColumnDef="preference">
+					<th mat-header-cell *matHeaderCellDef> Preferences </th>
+				</ng-container>
+				<tr mat-header-row *matHeaderRowDef="displayedColumns_"></tr>
+			</table>
+			<mat-table [dragula]="DRAGULA_GROUP_NAME" [(dragulaModel)]="this.dataSource_.data" [dataSource]="dataSource_">
+				<ng-container matColumnDef="name">
+					<td mat-cell *matCellDef="let row">{{row.name}}</td>
+				</ng-container>
+				<ng-container matColumnDef="skills">
+					<td mat-cell *matCellDef="let row">
+						<mat-label *ngFor="let skill of row.skills">{{skill+" "}}</mat-label>
+					</td>
+				</ng-container>
+				<ng-container matColumnDef="pdf">
+					<td mat-cell *matCellDef="let row"><button mat-button (click)="showPDF(row.pdf)">View</button></td>
+				</ng-container>
+				<ng-container matColumnDef="status">
+					<td mat-cell *matCellDef="let row"> {{row.status}} </td>
+				</ng-container>
+				<ng-container matColumnDef="preference">
+					<td mat-cell *matCellDef="let row">{{row.preference}}</td>
+				</ng-container>
+				<tr mat-row *matRowDef="let row; columns: displayedColumns_;"></tr>
+			</mat-table>
+			<button mat-flat-button class="save-changes"  (click)="saveChanges()">Save Changes</button>
+	  </mat-step>
+
+	  <mat-step>
+	    <ng-template matStepLabel>Done</ng-template>
+	    You are now done.
+	    <div>
+	      <button mat-button matStepperPrevious>Back</button>
+	      <button mat-button (click)="stepper.reset()">Reset</button>
+	    </div>
+	  </mat-step>
+
+	</mat-horizontal-stepper>
 </div>
