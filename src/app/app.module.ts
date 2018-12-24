@@ -7,7 +7,7 @@ import { AppComponent } from './app.component';
 
 import { AppRouter } from './app.routing';
 
-//dragula
+// dragula
 import { DragulaModule } from 'ng2-dragula';
 
 // firebase config and authentication
@@ -158,7 +158,7 @@ import { MenuListItemComponent } from './components/sidenav/menu-list-item/menu-
     PdfViewerModule,
     DragulaModule.forRoot()
   ],
-  providers: [OffersService,NavService],
+  providers: [OffersService, NavService],
   exports: [MatMomentDateModule],
   bootstrap: [AppComponent],
   entryComponents: [

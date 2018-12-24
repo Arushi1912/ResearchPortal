@@ -39,7 +39,7 @@ ngOnInit(): void {
         });
     }
 
-toggle(){
+toggle() {
     this.navService.toggle();
     }
 

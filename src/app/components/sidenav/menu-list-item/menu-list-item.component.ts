@@ -19,7 +19,7 @@ import {animate, state, style, transition, trigger} from '@angular/animations';
   ]
 })
 export class MenuListItemComponent implements OnInit {
-  expanded: boolean = true;
+  expanded = true;
   @HostBinding('attr.aria-expanded') ariaExpanded = this.expanded;
   @Input() item!: NavItem;
   @Input() depth!: number;
@@ -41,7 +41,7 @@ export class MenuListItemComponent implements OnInit {
 
   onItemSelected(item: NavItem) {
     if (!item.children || !item.children.length) {
-      this.router.navigate([item.route],{queryParams: item.queryParams});
+      this.router.navigate([item.route], {queryParams: item.queryParams});
       this.navService.close();
     }
     if (item.children && item.children.length) {

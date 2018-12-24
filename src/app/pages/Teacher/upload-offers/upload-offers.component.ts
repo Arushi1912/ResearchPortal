@@ -61,11 +61,11 @@ export class UploadOffersComponent implements OnInit {
   allPrereqs: Observable<string[]> = of([]);
   filteredPrereqs: Observable<string[]>;
   prereqControl = new FormControl('');
-  mode: string = 'determinate';
+  mode = 'determinate';
   uploadPercent?: Observable<number | undefined>;
   downloadURL?: Observable<string>;
-  progressBarValue: string = '';
-  setProgressBar: boolean = false;
+  progressBarValue = '';
+  setProgressBar = false;
 
   pdf: File | null = null;
 
@@ -262,22 +262,22 @@ export class UploadOffersComponent implements OnInit {
               teacherUID: tUID,
               title: this.nameControl.value,
             }).then(oUID => {
-              let path = `offers/${oUID.key}/${this.pdf!.name}`;
+              const path = `offers/${oUID.key}/${this.pdf!.name}`;
               const ref = this.storage.ref(path);
                 if (this.pdf) {
                   this.storage.ref(`offers/${oUID.key}/${this.pdf.name}`).put(this.pdf);
                   const task = ref.put(this.pdf);
                   this.uploadPercent = task.percentageChanges();
                   task.snapshotChanges().pipe(
-                      finalize(() => { 
+                      finalize(() => {
                         this.openSnackBar('Uploaded successfully!', 'Close');
-                        this.downloadURL = ref.getDownloadURL(); 
-                        this.updateOfferDB(oUID, this.downloadURL,fields,tUID);
+                        this.downloadURL = ref.getDownloadURL();
+                        this.updateOfferDB(oUID, this.downloadURL, fields, tUID);
                       })
                   ).subscribe();
                   this.uploadPercent.subscribe((value) => {
                   this.progressBarValue = value!.toFixed(2);
-                })
+                });
                 }
                 // TODO: implement as cloud function
 
@@ -287,7 +287,7 @@ export class UploadOffersComponent implements OnInit {
     }
   }
 
-  updateOfferDB(oUID: any, dURL: Observable<string>,fields: {},tUID:string | null) {
+  updateOfferDB(oUID: any, dURL: Observable<string>, fields: {}, tUID: string | null) {
     Object.keys(fields).forEach(field => {
       const offerRef = this.db.object(`branches/${field}/offers`);
       offerRef.valueChanges().pipe(first(null, {})).subscribe(data => offerRef.update({...data, [oUID.key as string]: true}));
@@ -301,16 +301,16 @@ export class UploadOffersComponent implements OnInit {
     const offerID = oUID.getKey();
 
     dURL.subscribe(x => {
-      let updates = {
+      const updates = {
         [`offers/${offerID}/pdf`]: x
-        }
+        };
       this.db.object(`/`).update(updates);
       console.log(updates);
-      })
+      });
   }
 
   openSnackBar(message: string, action: string) {
-    this.snackBar.open(message, action,{
+    this.snackBar.open(message, action, {
       duration: 2000,
     });
   }

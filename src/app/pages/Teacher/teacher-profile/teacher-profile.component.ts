@@ -4,7 +4,7 @@ import { TeacherprofileService, ProfileData } from '../../../services/teacherpro
 import { AngularFireStorage, AngularFireStorageReference, AngularFireUploadTask } from 'angularfire2/storage';
 import { AngularFireDatabase } from 'angularfire2/database';
 import { Observable } from 'rxjs';
-import { map, switchMap,finalize } from 'rxjs/operators';
+import { map, switchMap, finalize } from 'rxjs/operators';
 import {COMMA, ENTER} from '@angular/cdk/keycodes';
 import {MatChipInputEvent} from '@angular/material';
 import { AuthService } from '../../../services/auth.service';
@@ -19,46 +19,46 @@ import { AuthService } from '../../../services/auth.service';
 export class TeacherProfileComponent implements OnInit {
   displayedColumns: string[] = ['name', 'symbol'];
   dataSource: MatTableDataSource<ProfileData> = new MatTableDataSource();
-  columns = ['Name','Branch', 'Year'];
-  url: ""
+  columns = ['Name', 'Branch', 'Year'];
+  url: '';
   show: boolean;
   breakpoint!: number;
-  file: any
+  file: any;
   hasFile = false;
   visible = true;
   selectable = true;
   removable = true;
   addOnBlur = true;
-  disableUpload: boolean = true;
-  mode: string = 'determinate';
+  disableUpload = true;
+  mode = 'determinate';
   uploadPercent?: Observable<number | undefined>;
   downloadURL?: Observable<string>;
-  progressBarValue: string = '';
-  setProgressBar: boolean = false;
+  progressBarValue = '';
+  setProgressBar = false;
   readonly separatorKeysCodes: number[] = [ENTER, COMMA];
   interests: any[] = [];
 
-  constructor(private teacherprofile: TeacherprofileService, private authService: AuthService, public afStorage: AngularFireStorage, private db: AngularFireDatabase) { 
-    this.url="";
-    this.show=false;
+  constructor(private teacherprofile: TeacherprofileService, private authService: AuthService, public afStorage: AngularFireStorage, private db: AngularFireDatabase) {
+    this.url = '';
+    this.show = false;
   }
-  
+
   ngOnInit() {
-    const interests$ = this.teacherprofile.fetchInterests().pipe(map(x=> Object.keys(x).map(y => { return {'name': y}; })));
+    const interests$ = this.teacherprofile.fetchInterests().pipe(map(x => Object.keys(x).map(y => ({'name': y}))));
     interests$.subscribe(x => x.forEach(y => this.interests.push(y)));
     this.fetchProfilePicture();
     this.teacherprofile.fetchData().pipe(
-      map(data => Object.keys(data).map(key => {return {name: key, symbol: data[key]} })))
-      .subscribe(data => { this.dataSource.data = data }) ;
-    this.breakpoint = (window.innerWidth <= 400) ? 1 : 3
+      map(data => Object.keys(data).map(key => ({name: key, symbol: data[key]}))))
+      .subscribe(data => { this.dataSource.data = data; }) ;
+    this.breakpoint = (window.innerWidth <= 400) ? 1 : 3;
 
   }
 
 
   fetchProfilePicture() {
-    this.teacherprofile.fetchProfilePic().subscribe(x=> { this.url=x; this.show = true});
+    this.teacherprofile.fetchProfilePic().subscribe(x => { this.url = x; this.show = true; });
   }
-  
+
   get profilePic() {
     return this.teacherprofile.fetchProfilePic();
   }
@@ -70,12 +70,12 @@ export class TeacherProfileComponent implements OnInit {
   onFileInput(event: Event): void {
     const target = event.target as HTMLInputElement & EventTarget;
     const file = (target.files || [{}] )[0];
-    if(target.files && target.files[0]) {
-      let reader = new FileReader();
+    if (target.files && target.files[0]) {
+      const reader = new FileReader();
       reader.readAsDataURL(target.files[0]);
       reader.onload = (event) => {
         this.url = (event.target as FileReader).result;
-      }
+      };
       this.file = target.files[0];
       this.disableUpload = false;
     }
@@ -96,7 +96,7 @@ export class TeacherProfileComponent implements OnInit {
     }
   }
 
-  remove(interest : {name: string}): void {
+  remove(interest: {name: string}): void {
     const index = this.interests.indexOf(interest);
 
     if (index >= 0) {
@@ -106,52 +106,52 @@ export class TeacherProfileComponent implements OnInit {
 
   uploadProfilePic() {
    this.setProgressBar = true;
-   this.authService.uid.subscribe(sUID=> this.uploadPicture(sUID));
-  };
+   this.authService.uid.subscribe(sUID => this.uploadPicture(sUID));
+  }
 
   uploadPicture(sUID: any) {
-   let path = `users/students/${sUID}/photoURL`;
+   const path = `users/students/${sUID}/photoURL`;
    const ref = this.afStorage.ref(path);
    console.log(this.file);
-     if(this.file) {
+     if (this.file) {
            const task = ref.put(this.file);
            this.uploadPercent = task.percentageChanges();
            task.snapshotChanges().pipe(
-                finalize(() => { 
-                  this.downloadURL = ref.getDownloadURL(); 
+                finalize(() => {
+                  this.downloadURL = ref.getDownloadURL();
                   this.updateDB(sUID, this.downloadURL);
                 })
             ).subscribe();
           this.uploadPercent.subscribe((value) => {
           this.progressBarValue = value!.toFixed(2);
-      })
+      });
     }
   }
 
   updateDB(sUID: any, dURL: Observable<string>) {
     dURL.subscribe(x => {
-      let updates = {
+      const updates = {
         [`users/${sUID}/photoURL`]: x
-        }
+        };
       this.db.object(`/`).update(updates);
-      })
-  };
+      });
+  }
 
   submitInterests() {
-    let interests = this.interests.map(interest => ({ [interest.name]: true }))
-    let obj = {}
-    interests.forEach(x=> Object.assign(obj,x))
-    this.authService.uid.subscribe(sUID=> {
-      let updates = {
+    const interests = this.interests.map(interest => ({ [interest.name]: true }));
+    const obj = {};
+    interests.forEach(x => Object.assign(obj, x));
+    this.authService.uid.subscribe(sUID => {
+      const updates = {
         [`users/${sUID}/interests`]: obj
-      }
+      };
       this.db.object(`/`).update(updates);
-      this.interests=[];
-    })
+      this.interests = [];
+    });
   }
 }
 
-  // TODO rebase 
+  // TODO rebase
    // const id: Observable<string> = route.params.map(user => user.id);
    //   const url: Observable<string> = route.url.map(segments => segments.join(''));
    //   const user = route.data.map(d => d.user);

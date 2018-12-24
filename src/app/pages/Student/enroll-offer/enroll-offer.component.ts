@@ -21,11 +21,11 @@ export class EnrollOfferComponent implements OnInit {
   isLoaded = false;
   pdf: File | null = null;
   uid$: Observable<string>;
-  mode: string = 'determinate';
+  mode = 'determinate';
   uploadPercent?: Observable<number | undefined>;
   downloadURL?: Observable<string>;
-  progressBarValue: string = '';
-  setProgressBar: boolean = false;
+  progressBarValue = '';
+  setProgressBar = false;
 
   constructor(public afStorage: AngularFireStorage, route: ActivatedRoute, offersService: OffersService, private authService: AuthService, private db: AngularFireDatabase, public snackBar: MatSnackBar) {
     this.uid$ = route.queryParams.pipe( map(params => params['offer']) );
@@ -35,74 +35,74 @@ export class EnrollOfferComponent implements OnInit {
     //   );
     this.pdfSrc = name$;
     this.pdfSrc.subscribe(url => console.log(url) );
-  };
+  }
 
   ngOnInit(): void {
 
-  };
+  }
 
   fileSelected(file: File) {
     this.pdf = file;
-  };
+  }
 
   afterLoadComplete(pdfData: any): void {
     this.totalPages = pdfData.numPages;
     this.isLoaded = true;
-  };
+  }
 
   nextPage(): void {
     this.page++;
-  };
+  }
 
   prevPage(): void {
-    this.page--
-  };
+    this.page--;
+  }
 
   openSnackBar(message: string, action: string) {
-    this.snackBar.open(message, action,{
+    this.snackBar.open(message, action, {
       duration: 2000,
     });
   }
 
-  uploadDocuments(sUID: any,oUID: any) {
-   let path = `offers/${oUID}/students/${sUID}/${this.pdf!.name}`;
+  uploadDocuments(sUID: any, oUID: any) {
+   const path = `offers/${oUID}/students/${sUID}/${this.pdf!.name}`;
    const ref = this.afStorage.ref(path);
-     if(this.pdf) {
+     if (this.pdf) {
            const task = ref.put(this.pdf);
            this.uploadPercent = task.percentageChanges();
            task.snapshotChanges().pipe(
-                finalize(() => { 
+                finalize(() => {
                   this.openSnackBar('Enrolled successfully!', 'Close');
-                  this.downloadURL = ref.getDownloadURL(); 
-                  this.updateDB(sUID,oUID, this.downloadURL);
+                  this.downloadURL = ref.getDownloadURL();
+                  this.updateDB(sUID, oUID, this.downloadURL);
                 })
             ).subscribe();
          this.uploadPercent.subscribe((value) => {
          this.progressBarValue = value!.toFixed(2);
-         })
+         });
       }
-  };
-  updateDB(sUID: string,oUID: string,dURL: Observable<string>) {
+  }
+  updateDB(sUID: string, oUID: string, dURL: Observable<string>) {
       dURL.subscribe(x => {
-      let updates = {
+      const updates = {
         [`users/${sUID}/my_offers/${oUID}`]: 'pending' ,
         [`offers/${oUID}/status/students/${sUID}`]: { pdf: x, status: 'pending'}
-        }
+        };
       this.db.object(`/`).update(updates);
-      })
-  };
+      });
+  }
   submit(): void {
-    let confirm = window.confirm("Are you sure you want to enroll?")
+    const confirm = window.confirm('Are you sure you want to enroll?');
     if (confirm) {
       this.setProgressBar = true;
       zip(this.authService.uid, this.uid$).subscribe(([sUID, oUID]) => {
-         this.uploadDocuments(sUID,oUID);
+         this.uploadDocuments(sUID, oUID);
         }
-      )
+      );
     }
-  };
+  }
 
 }
 
-//TODO: A student can't enroll to the same offer twice.
+// TODO: A student can't enroll to the same offer twice.
 

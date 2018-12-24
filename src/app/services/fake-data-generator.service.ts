@@ -78,8 +78,8 @@
 //           positions: randInt(MIN_POSITIONS, MAX_POSITIONS),
 //           prerequisites: prereqs.reduce((o, key) => ({...o, [key as string]: true}), {}),
 //           status: {
-//             active: true, 
-//             date: faker.date.future(), 
+//             active: true,
+//             date: faker.date.future(),
 //             student: students.reduce((o, key) => ({...o, [key as string]: true}), {})
 //           },
 //           teacherUID: tUID,
@@ -106,7 +106,7 @@
 //   }
 
 //   populate2() {
-//     this.afAuth.auth.signInWithEmailAndPassword('mitstudent@gmail.com', '123456').then(studentCredential! => 
+//     this.afAuth.auth.signInWithEmailAndPassword('mitstudent@gmail.com', '123456').then(studentCredential! =>
 //       studentCredential.user.updateProfile({
 //           displayName: faker.name.findName(),
 //           photoURL: faker.image.imageUrl()

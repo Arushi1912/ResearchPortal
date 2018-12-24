@@ -17,23 +17,23 @@ export class TeacherprofileService {
     const branch$ = uid$.pipe(switchMap(uid => this.db.object(`/users/${uid}/branch`).valueChanges()));
 
     return zip(displayName$, branch$).pipe(map(
-      ([displayName, branch]) => {return {name: displayName, branch: branch} as ProfileData;}));
+      ([displayName, branch]) => ({name: displayName, branch : branch } as ProfileData)));
   }
 
   fetchProfilePic(): Observable<any> {
      const uid$ = this.afAuth.authState.pipe(map(user => user!.uid));
      const profilePic$ = uid$.pipe(switchMap(uid => this.db.object(`/users/${uid}/photoURL`).valueChanges()));
-     return profilePic$
+     return profilePic$;
   }
 
   fetchInterests(): Observable<any> {
     const uid$ = this.afAuth.authState.pipe(map(user => user!.uid));
-    const interests$ = uid$.pipe(switchMap(uid=> this.db.object(`/users/${uid}/interests`).valueChanges()));
-    return interests$
+    const interests$ = uid$.pipe(switchMap(uid => this.db.object(`/users/${uid}/interests`).valueChanges()));
+    return interests$;
   }
 
   updateProfilePic() {
-    console.log('updating')
+    console.log('updating');
   }
 }
 

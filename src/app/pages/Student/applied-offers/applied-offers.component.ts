@@ -5,7 +5,7 @@ import { Observable, of, from, zip } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { DragulaService } from 'ng2-dragula';
 import { MatPaginator, MatTableDataSource, MatSort } from '@angular/material';
-import * as _ from "lodash";
+import * as _ from 'lodash';
 
 @Component({
   selector: 'app-applied-offers',
@@ -18,24 +18,24 @@ export class AppliedOffersComponent implements OnInit {
 	@ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
   dataSource: MatTableDataSource<AO>;
-  displayedColumns = ['title', 'status','name','preference'];
+  displayedColumns = ['title', 'status', 'name', 'preference'];
   list: AO[] = [];
   update: AO[] = [];
-  disableSave: boolean = false;
+  disableSave = false;
 
   constructor(private dragula: DragulaService, private AO: AppliedOffersService, route: ActivatedRoute) {
   	this.dragula.dropModel(this.DRAGULA_GROUP_NAME).subscribe(ret => {
-  	  let targetModel = ret.targetModel;
-  	  targetModel.map((element,index) => {
-  	  	element['preference']=index+1;
+  	  const targetModel = ret.targetModel;
+  	  targetModel.map((element, index) => {
+  	  	element['preference'] = index + 1;
   	  });
-  	  let isEqual = _.isEqual(new Set(targetModel),new Set(this.list));
+  	  const isEqual = _.isEqual(new Set(targetModel), new Set(this.list));
   	  this.disableSave = isEqual;
     });
 
     this.dataSource = new MatTableDataSource();
     this.AO.fetchOffers().subscribe(data => {
-    	data = data.sort((a,b) => (a.preference < b.preference) ? -1 : 1);
+    	data = data.sort((a, b) => (a.preference < b.preference) ? -1 : 1);
       this.dataSource.data = data;
       this.paginator.length = data.length;
       this.list = JSON.parse(JSON.stringify(data));
@@ -57,7 +57,7 @@ export class AppliedOffersComponent implements OnInit {
     //   });
     //   return obj;
     // }));
-   
+
     // dbUpdate$.subscribe(dbUpdate => this.db.object('/').update(dbUpdate).then(_ => this.update.clear()));
   }
 
