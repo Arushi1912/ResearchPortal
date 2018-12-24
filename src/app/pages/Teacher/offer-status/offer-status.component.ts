@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { MatSnackBar } from '@angular/material';
 import { ActivatedRoute } from '@angular/router';
 import { AngularFireDatabase } from 'angularfire2/database';
-import { zip, Observable, BehaviorSubject } from 'rxjs';
+import { zip, Observable, BehaviorSubject, of } from 'rxjs';
 import { DragulaService } from 'ng2-dragula';
 import { map, flatMap, pluck, filter, tap, startWith, first } from 'rxjs/operators';
 import * as _ from 'lodash';
@@ -20,14 +20,16 @@ export class OfferStatusComponent implements OnInit {
   rankingColumns = ['name', 'skills', 'pdf', 'rank'];
   uid$: Observable<string>;
   disable$: Observable<boolean>;
-  rawApplicants$: Observable<Applicant[]>;
-  applicants$: Observable<Applicant[]>;
-  selectedApplicants$: Observable<Applicant[]>;
+  rawApplicants$ = of([] as Applicant[]);
+  applicants$ = of([] as Applicant[]);
+  selectedApplicants$ = of([] as Applicant[]);
   sort$ = new BehaviorSubject({active: '', direction: ''});
   paginator$ = new BehaviorSubject({pageIndex: 0, pageSize: 5});
   length$ = new BehaviorSubject(0);
   filter$ = new BehaviorSubject('');
   statusUpdates$ = new BehaviorSubject(new Map<string, string>());
+  loading$ = new BehaviorSubject(true);
+  saving$ = new BehaviorSubject(false);
 
   constructor(readonly activatedRoute: ActivatedRoute,
     private readonly db: AngularFireDatabase,
@@ -37,6 +39,7 @@ export class OfferStatusComponent implements OnInit {
     this.uid$ = activatedRoute.params.pipe(pluck('uid'));
 
     this.rawApplicants$ = this.uid$.pipe(
+      tap(() => this.loading$.next(true)),
       flatMap(offerUID => db.object<Students>(`offers/${offerUID}/status/students`).valueChanges().pipe(
         filter(Boolean),
         flatMap(students => zip(...Object.keys(students || {})
@@ -55,14 +58,14 @@ export class OfferStatusComponent implements OnInit {
                                   rank: students[studentUID].rank,
                                   uid: studentUID
                                 } as Applicant)),
-                                //TODO: Upgrade to TS 3?
+                                // TODO: Upgrade to TS 3?
                               )))
         )
       )),
       flatMap(data => this.statusUpdates$.pipe(
         map(updates => data.map(x => ({...x, status: ( x.status !== 'rejected' && updates.get(x.uid) ) || x.status})))
       ))
-    ) 
+    );
 
     this.applicants$ = this.rawApplicants$.pipe(
       flatMap(data => this.filter$.pipe(
@@ -75,11 +78,11 @@ export class OfferStatusComponent implements OnInit {
       )),
       flatMap(data => this.sort$.pipe(
         map(({active, direction}) => {
-          if(!active || !direction) {
+          if (!active || !direction) {
             return data;
           }
           return data.sort((a, b) => {
-            switch(active) {
+            switch (active) {
               case 'name': return compareFn(a.name, b.name, direction === 'asc');
               case 'skills': return compareFn(a.skills.toString(), b.skills.toString(), direction === 'asc');
               case 'status': return compareFn(a.status, b.status, direction === 'asc');
@@ -91,7 +94,8 @@ export class OfferStatusComponent implements OnInit {
       tap(data => this.length$.next(data.length)),
       flatMap(data => this.paginator$.pipe(
         map(({pageIndex, pageSize}) => data.slice(pageIndex * pageSize, (pageIndex + 1) * pageSize))
-      ))
+      )),
+      tap(() => this.loading$.next(false))
     );
 
     this.selectedApplicants$ = this.rawApplicants$.pipe(
@@ -99,7 +103,8 @@ export class OfferStatusComponent implements OnInit {
       flatMap(data => dragulaService.dropModel(this.DRAGULA_GROUP_NAME).pipe(
         map(({targetModel}) => targetModel.map((x, i) => ({...x, rank: i + 1}))),
         startWith(data),
-      ))
+      )),
+      tap(() => this.loading$.next(false))
     );
 
     this.disable$ = this.uid$.pipe(flatMap(uid => db.object(`offers/${uid}/status/active`).valueChanges()), map(x => !x));
@@ -118,15 +123,16 @@ export class OfferStatusComponent implements OnInit {
   statusUpdate(uid: string, newStatus: boolean): void {
     const updateMap = <K, V>(map: Map<K, V>, uid: K, status: V) => {
       if (map.delete(uid)) {
-        return map
+        return map;
       }
-      return map.set(uid, status)
+      return map.set(uid, status);
     };
     this.statusUpdates$.next(updateMap(this.statusUpdates$.getValue(), uid, newStatus ? 'approved' : 'pending'));
   }
 
   saveChanges(): void {
     zip(this.uid$, this.rawApplicants$, this.selectedApplicants$).pipe(
+      tap(() => this.saving$.next(true)),
       first(),
       map(([ouid, rawData, rankedData]) => _.difference(
                                                       rankedData.map(x => ({suid: x.uid, rank: x.rank})),
@@ -147,7 +153,7 @@ export class OfferStatusComponent implements OnInit {
     ).subscribe(updates => this.db.object('/').update(updates)
                             .then(() => this.snackBar.open('Sucessfully submitted.', 'Dismiss', {duration: 2000}))
                             .catch(() => this.snackBar.open('An error occured, please try again later.', 'Dismiss', {duration: 2000}))
-    );
+    ).add(() => this.saving$.next(false));
   }
 }
 

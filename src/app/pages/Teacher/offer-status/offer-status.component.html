@@ -1,5 +1,8 @@
 <div class="offer-status mat-elevation-z8">
-	<mat-horizontal-stepper [linear]="false">
+	<div class="loading" *ngIf="(loading$ | async) || (saving$ | async)">
+		<mat-spinner></mat-spinner>
+	</div>
+	<mat-horizontal-stepper [linear]="false" (selectionChange)="$event.selectedIndex === 2 ? saveChanges() : null">
 	  <mat-step [stepControl]="selection">
 			<mat-form-field appearance="standard">
 				<input matInput placeholder="Filter..." (keyup)="filter$.next($event.target.value)">
@@ -33,7 +36,7 @@
 			<mat-paginator [pageSizeOptions]="[5, 10, 25, 100]" (page)="paginator$.next($event)" [length]="length$ | async"></mat-paginator>
 			<div>
 		       <button mat-raised-button color="primary" [disabled]="(selectedApplicants$ | async)?.length === 0" matStepperNext>Next</button>
-		    </div>
+			</div>
 	  </mat-step>
 
 	  <mat-step [stepControl]="ranking">
@@ -72,15 +75,15 @@
 			<div>
 				<button mat-raised-button color="primary" matStepperNext>Next</button>
 			 </div>
-			<button mat-flat-button class="save-changes"  (click)="saveChanges()">Save Changes</button>
 	  </mat-step>
 
 	  <mat-step>
-	    <ng-template matStepLabel>Done</ng-template>
-	    You are now done.
+		<ng-template matStepLabel>Done</ng-template>
+		Put a nice image here.
+		<mat-icon>done</mat-icon>
 	    <div>
-	      <button mat-button matStepperPrevious>Back</button>
-	      <button mat-button (click)="stepper.reset()">Reset</button>
+		  <button mat-raised-button routerLink="/teacher" color="primary">View your offers</button>
+		  <button mat-raised-button routerLink="/teacher/upload" color="primary">Upload a new offer</button>
 	    </div>
 	  </mat-step>
 
