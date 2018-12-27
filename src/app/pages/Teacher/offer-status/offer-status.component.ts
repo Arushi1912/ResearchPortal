@@ -131,15 +131,17 @@ export class OfferStatusComponent implements OnInit {
   }
 
   saveChanges(): void {
-    zip(this.uid$, this.rawApplicants$, this.selectedApplicants$).pipe(
+    zip(this.uid$, this.rawApplicants$).pipe(
       tap(() => this.saving$.next(true)),
       first(),
-      map(([ouid, rawData, rankedData]) => _.difference(
-                                                      rankedData.map(x => ({suid: x.uid, rank: x.rank})),
-                                                      rawData.map(x => ({suid: x.uid, rank: x.rank}))
-                                                    ).map(({suid, rank}) => ({
-                                                      [`offers/${ouid}/status/students/${suid}/rank`]: rank
-                                                    }))
+      map(([ouid, rawData]) => _.difference(
+                                              ( ( this.dragulaService
+                                                .find(this.DRAGULA_GROUP_NAME).drake.models as Applicant[][] ) [0])
+                                                .map(x => ({suid: x.uid, rank: x.rank})),
+                                              rawData.map(x => ({suid: x.uid, rank: x.rank}))
+                                            ).map(({suid, rank}) => ({
+                                              [`offers/${ouid}/status/students/${suid}/rank`]: rank
+                                            }))
       ),
       flatMap(rankUpdates => zip(this.uid$, this.statusUpdates$).pipe(
         first(),
