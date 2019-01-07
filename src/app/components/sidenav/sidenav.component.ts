@@ -1,4 +1,4 @@
-import {Component, ViewChild, ElementRef, ViewEncapsulation, AfterViewInit,OnInit} from '@angular/core';
+import {Component, ViewChild, ElementRef, ViewEncapsulation, AfterViewInit, OnInit} from '@angular/core';
 import { AuthService } from '../../services/auth.service';
 import { Router } from '@angular/router';
 import { Observable, of } from 'rxjs';
@@ -21,19 +21,19 @@ const STUDENT_ENTRIES = [
           displayName: 'CSE',
           iconName: 'group',
           route: 'student/dashboard',
-          queryParams:{branch: 'cse'}
+          queryParams: {branch: 'cse'}
         },
         {
           displayName: 'EEE',
           iconName: 'speaker_notes',
           route: 'student/dashboard',
-          queryParams:{branch: 'eee'}
+          queryParams: {branch: 'eee'}
         },
         {
           displayName: 'MECH',
           iconName: 'feedback',
           route: 'student/dashboard',
-          queryParams:{branch: 'mech'}
+          queryParams: {branch: 'mech'}
         }
       ]
     },
@@ -74,12 +74,12 @@ const TEACHER_ENTRIES = [
   styleUrls: ['./sidenav.component.css'],
   encapsulation: ViewEncapsulation.None
 })
-export class SidenavComponent  implements OnInit,AfterViewInit {
-  @ViewChild('appDrawer') appDrawer!: ElementRef
+export class SidenavComponent  implements OnInit, AfterViewInit {
+  @ViewChild('appDrawer') appDrawer!: ElementRef;
   loggedIn: Observable<boolean>;
   navItems!: Observable<NavItem[]>;
 
-  constructor(private auth: AuthService, private router: Router,public navService: NavService) {
+  constructor(private auth: AuthService, private router: Router, public navService: NavService) {
     this.loggedIn = auth.loggedIn;
   }
 

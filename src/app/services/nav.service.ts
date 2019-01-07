@@ -5,7 +5,7 @@ import {BehaviorSubject} from 'rxjs';
 @Injectable()
 export class NavService {
   public appDrawer: any;
-  status: boolean = true;
+  status = true;
   public currentUrl = new BehaviorSubject<string>('undefined');
   screenWidth: number;
 
@@ -48,6 +48,6 @@ export class NavService {
  }
 
  	public isMobile() {
- 		return this.screenWidth<840;
+ 		return this.screenWidth < 840;
  	}
 }

@@ -28,8 +28,8 @@ export const DEFAULT_AO: AO = {
   providedIn: 'root'
 })
 export class AppliedOffersService {
-  //public offers: Observable<AO[] | null> = of(null);
-  appliedOffers: Observable<AO[]> = of([]); //{status:string, title:string}[]
+  // public offers: Observable<AO[] | null> = of(null);
+  appliedOffers: Observable<AO[]> = of([]); // {status:string, title:string}[]
 
   constructor(private db: AngularFireDatabase,  private auth: AuthService) {
   	console.log('hey!');
@@ -44,9 +44,9 @@ export class AppliedOffersService {
     const preferences$ = appliedOffers$.pipe(flatMap(y => from(Object.values(y || 0))));
   	const titleOffers$ = offerUIDs$.pipe(flatMap(y => this.db.object(`/offers/${y}/title`).valueChanges()));
     const statusOffers$ = combineLatest(offerUIDs$, this.auth.uid).pipe(flatMap(([y, x]) => this.db.object(`/offers/${y}/status/students/${x}/status`).valueChanges()));
-    return n$.pipe(flatMap(n => zip(titleOffers$,statusOffers$, profName$, offerUIDs$, preferences$).pipe(map(([title,status,name,offerUID,preference]) => {
+    return n$.pipe(flatMap(n => zip(titleOffers$, statusOffers$, profName$, offerUIDs$, preferences$).pipe(map(([title, status, name, offerUID, preference]) => {
     	return { status: status as string, title: title as string, name: name as string, _id: offerUID, preference: preference };
-    }),take(n), toArray())));
+    }), take(n), toArray())));
 
   }
 }
@@ -56,7 +56,7 @@ export class AppliedOffersService {
   		// Object.keys(this.db.object(`/users/${x}/my_offers`).valueChanges().subscribe).forEach(offerID => {
   		// 	console.log(offerID);
   		// })
-  		//uid of student
-  		//uid/my_offers -- offer keys -- status of student
+  		// uid of student
+  		// uid/my_offers -- offer keys -- status of student
 
-  	//});
+  	// });

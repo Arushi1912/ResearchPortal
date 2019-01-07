@@ -9,7 +9,7 @@ import { Validation } from '../../validations/validations';
   styleUrls: ['./password-container.component.css']
 })
 export class PasswordContainerComponent implements OnInit {
-	panelOpenState: boolean = false;
+	panelOpenState = false;
 	form: FormGroup;
   hide: boolean = false;
   hide_: boolean = false;
@@ -20,21 +20,21 @@ export class PasswordContainerComponent implements OnInit {
       currentPassword: ['', Validators.required]
     }, {
       validator: Validation.MatchPassword
-    })
+    });
   }
 
   ngOnInit() {
   }
 
   onSubmit() {
-    let confirm = window.confirm("Are you sure you want to change your password?");
+    const confirm = window.confirm('Are you sure you want to change your password?');
     if (confirm) {
       this.checkCurrentPassword();
-	  }	
+	  }
 	}
 
   checkCurrentPassword() {
-    this.auth.reAuthenticateAndChangePassword(this.form.value.currentPassword,this.form.value.password);
+    this.auth.reAuthenticateAndChangePassword(this.form.value.currentPassword, this.form.value.password);
   }
 
 }

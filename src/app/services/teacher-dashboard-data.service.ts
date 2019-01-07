@@ -22,7 +22,7 @@ export class TeacherDashboardDataService {
     const fieldUIDs$ = offers$.pipe(map(offer => Object.keys(offer['branch'])));
     const fieldNames$ = fieldUIDs$.pipe(flatMap(
       uids => combineLatest(uids.map(uid => db.object(`branches/${uid}/name`).valueChanges())) ));
-    
+
     this.dashboardData =     n$.pipe(switchMap(
                                 n => zip(keys$, offers$, fieldNames$).pipe(map(
                                 ([key, offer, fields]) =>  {
@@ -32,7 +32,7 @@ export class TeacherDashboardDataService {
                                     positions: offer['positions'],
                                     applicants: Object.keys(offer['status']['students'] || {}).length,
                                     deadline: moment(offer['status']['date'], 'LL'),
-                                    offerUID: key        
+                                    offerUID: key
                                   } as TeacherDashboardOfferData;
                                 }),
                                 take(n), toArray())));

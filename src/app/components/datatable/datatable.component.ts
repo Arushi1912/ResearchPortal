@@ -50,12 +50,12 @@ export class DatatableComponent implements OnInit {
       actions.forEach(action => {
         const value = action.payload.val() || DEFAULT_OFFER;
         const id = action.payload.key;
-        value['_id']=id;
+        value['_id'] = id;
         this.offerKeyValues.set(id || '', value);
       });
-      branch.subscribe(branch=> {
+      branch.subscribe(branch => {
           this.dataSource = new MatTableDataSource(Array.from(this.offerKeyValues.values()).filter((offer: IOffer) => branch ? offer.branch.hasOwnProperty(branch) : true));
-      })
+      });
       this.dataSource.paginator = this.paginator;
       this.dataSource.sort = this.sort;
     });

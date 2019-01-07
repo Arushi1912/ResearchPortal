@@ -17,24 +17,24 @@ export class StudentprofileService {
     const branch$ = uid$.pipe(switchMap(uid => this.db.object(`/users/${uid}/branch`).valueChanges()));
     const year$ = uid$.pipe(switchMap(uid => this.db.object(`/users/${uid}/year_of_study`).valueChanges()));
 
-    return zip(displayName$, branch$,year$).pipe(map(
-      ([displayName, branch, year]) => {return {name: displayName, branch: branch, year: year} as ProfileData;}));
+    return zip(displayName$, branch$, year$).pipe(map(
+      ([displayName, branch, year]) => ({name: displayName, branch: branch, year: year} as ProfileData)));
   }
 
   fetchProfilePic(): Observable<any> {
      const uid$ = this.afAuth.authState.pipe(map(user => user!.uid));
      const profilePic$ = uid$.pipe(switchMap(uid => this.db.object(`/users/${uid}/photoURL`).valueChanges()));
-     return profilePic$
+     return profilePic$;
   }
 
   fetchSkills(): Observable<any> {
     const uid$ = this.afAuth.authState.pipe(map(user => user!.uid));
-    const skills$ = uid$.pipe(switchMap(uid=> this.db.object(`/users/${uid}/skills`).valueChanges()));
-    return skills$
+    const skills$ = uid$.pipe(switchMap(uid => this.db.object(`/users/${uid}/skills`).valueChanges()));
+    return skills$;
   }
 
   updateProfilePic() {
-    console.log('updating')
+    console.log('updating');
   }
 }
 

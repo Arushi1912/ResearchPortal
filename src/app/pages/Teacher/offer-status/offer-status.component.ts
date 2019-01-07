@@ -1,10 +1,13 @@
-import { Component, OnInit, ViewChild, EventEmitter } from '@angular/core'
-import { MatPaginator, MatTableDataSource, MatSort, MatCheckboxChange, MatSnackBar } from '@angular/material';;
+import { Component, OnInit } from '@angular/core';
+import { MatSnackBar } from '@angular/material';
 import { ActivatedRoute } from '@angular/router';
 import { AngularFireDatabase } from 'angularfire2/database';
-import { combineLatest, zip, from, Observable, of } from 'rxjs'
+import { zip, Observable, BehaviorSubject, of } from 'rxjs';
 import { DragulaService } from 'ng2-dragula';
-import { map, switchMap, flatMap, take, toArray } from 'rxjs/operators';
+import { map, flatMap, pluck, filter, tap, startWith, first } from 'rxjs/operators';
+import * as _ from 'lodash';
+
+const compareFn = (a: number | string, b: number | string, isAsc: boolean) => (a < b ? -1 : 1) * (isAsc ? 1 : -1);
 
 @Component({
   selector: 'app-offer-status',
@@ -13,65 +16,98 @@ import { map, switchMap, flatMap, take, toArray } from 'rxjs/operators';
 })
 export class OfferStatusComponent implements OnInit {
   public readonly DRAGULA_GROUP_NAME = 'select-students';
-  @ViewChild(MatPaginator) paginator!: MatPaginator;
-  @ViewChild(MatSort) sort!: MatSort;
-  dataSource: MatTableDataSource<Data>;
-  displayedColumns = ['name', 'skills', 'pdf', 'status'];
-  displayedColumns_ = ['name', 'skills', 'pdf', 'status','preference'];
-  update: Map<string, string> = new Map();
+  selectionColumns = ['name', 'skills', 'pdf', 'status'];
+  rankingColumns = ['name', 'skills', 'pdf', 'rank'];
+  uid$: Observable<string>;
   disable$: Observable<boolean>;
-  intake$: Observable<number | null>;
-  selected$: Observable<number>;
-  checkedStudents: Map<string, Data> = new Map();
-  dataSource_: MatTableDataSource<Data>;
+  rawApplicants$ = of([] as Applicant[]);
+  applicants$ = of([] as Applicant[]);
+  selectedApplicants$ = of([] as Applicant[]);
+  sort$ = new BehaviorSubject({active: '', direction: ''});
+  paginator$ = new BehaviorSubject({pageIndex: 0, pageSize: 5});
+  length$ = new BehaviorSubject(0);
+  filter$ = new BehaviorSubject('');
+  statusUpdates$ = new BehaviorSubject(new Map<string, string>());
+  loading$ = new BehaviorSubject(true);
+  saving$ = new BehaviorSubject(false);
 
+  constructor(readonly activatedRoute: ActivatedRoute,
+    private readonly db: AngularFireDatabase,
+    private readonly snackBar: MatSnackBar,
+    readonly dragulaService: DragulaService) {
 
-  get disableSave() {
-    return this.update.size == 0;
-  }
+    this.uid$ = activatedRoute.params.pipe(pluck('uid'));
 
-  constructor(private readonly activatedRoute: ActivatedRoute, private readonly db: AngularFireDatabase, private readonly snackBar: MatSnackBar, private dragula: DragulaService) {
-    const uid$ = this.activatedRoute.params.pipe(map(params => params['uid']));
-    const offerDetails$ = uid$.pipe(switchMap(uid => db.object(`offers/${uid}/status/students`).valueChanges()));
-    const studentUIDs$ = offerDetails$.pipe(flatMap(offerDetails => from(Object.keys(offerDetails || {}))));
-    const n$ = offerDetails$.pipe(map(offerDetails => Object.keys(offerDetails || {}).length));
-    const studentRegno$ = studentUIDs$.pipe(flatMap(uid => db.object(`users/${uid}/regno`).valueChanges() ));
-    const status$ = offerDetails$.pipe(flatMap(offerDetails => from(Object.values(offerDetails || {}).map(x => x['status']))));
-    const urls$ = offerDetails$.pipe(flatMap(offerDetails => from(Object.values(offerDetails || {}).map(x => x['pdf']))))
-    const skills$ = studentUIDs$.pipe(flatMap(uid => db.object(`users/${uid}/skills`).valueChanges().pipe(map(x => Object.keys(x || {}))) ));
-    const data$ = n$.pipe(flatMap(n => 
-      zip(studentUIDs$, studentRegno$, skills$, urls$, status$).pipe(map(([uid, regno, skills, url, status]) => {  return  {
-        name: `${uid.slice(0, 3)}${regno!.toString().slice(-3)}`,
-        skills: skills,
-        pdf: url,
-        status: status,
-        uid: uid
-      };
-    }), take(n), toArray())));
+    this.rawApplicants$ = this.uid$.pipe(
+      tap(() => this.loading$.next(true)),
+      flatMap(offerUID => db.object<Students>(`offers/${offerUID}/status/students`).valueChanges().pipe(
+        filter(Boolean),
+        flatMap(students => zip(...Object.keys(students || {})
+                              .map(studentUID => zip(
+                                db.object<number>(`users/${studentUID}/regno`).valueChanges(),
+                                db.object<Skills>(`users/${studentUID}/skills`).valueChanges().pipe(
+                                  map(x => Object.keys(x || {}))
+                                )
+                              ).pipe(
+                                filter(Boolean),
+                                map(([regno, skills]) => ({
+                                  name: `${studentUID.slice(0, 3)}${regno.toString().slice(-3)}`,
+                                  skills: skills,
+                                  pdf:  students[studentUID].pdf,
+                                  status: students[studentUID].status,
+                                  rank: students[studentUID].rank,
+                                  uid: studentUID
+                                } as Applicant)),
+                                // TODO: Upgrade to TS 3?
+                              )))
+        )
+      )),
+      flatMap(data => this.statusUpdates$.pipe(
+        map(updates => data.map(x => ({...x, status: ( x.status !== 'rejected' && updates.get(x.uid) ) || x.status})))
+      ))
+    );
 
-    this.intake$ = uid$.pipe(flatMap(uid => db.object<number>(`offers/${uid}/positions`).valueChanges()));
-    this.selected$ = data$.pipe(map(data => data.filter(x => x.status === 'pending').length));
+    this.applicants$ = this.rawApplicants$.pipe(
+      flatMap(data => this.filter$.pipe(
+        map(filter => filter.toLocaleLowerCase()),
+        map(filter => data.filter(x => x.name.toLocaleLowerCase().includes(filter) ||
+                                      x.skills.some(y => y.toLocaleLowerCase().includes(filter)) ||
+                                      x.status.toLocaleLowerCase().includes(filter) ||
+                                      x.rank.toString() === filter
+                                  ))
+      )),
+      flatMap(data => this.sort$.pipe(
+        map(({active, direction}) => {
+          if (!active || !direction) {
+            return data;
+          }
+          return data.sort((a, b) => {
+            switch (active) {
+              case 'name': return compareFn(a.name, b.name, direction === 'asc');
+              case 'skills': return compareFn(a.skills.toString(), b.skills.toString(), direction === 'asc');
+              case 'status': return compareFn(a.status, b.status, direction === 'asc');
+              default: return 0;
+            }
+          });
+        })
+      )),
+      tap(data => this.length$.next(data.length)),
+      flatMap(data => this.paginator$.pipe(
+        map(({pageIndex, pageSize}) => data.slice(pageIndex * pageSize, (pageIndex + 1) * pageSize))
+      )),
+      tap(() => this.loading$.next(false))
+    );
 
-    this.dataSource = new MatTableDataSource();
-    this.dataSource_ = new MatTableDataSource();
-    data$.subscribe(data => {
-      this.checkedStudents = this.initializeChecked(data);
-      this.dataSource.data = data;
-      this.paginator.length = data.length;
-    });
-    this.disable$ = uid$.pipe(flatMap(uid => db.object(`offers/${uid}/status/active`).valueChanges()), map(x => !x));
-    this.dragulaSelect();
+    this.selectedApplicants$ = this.rawApplicants$.pipe(
+      map(data => data.filter(x => x.status === 'approved').sort((a, b) => a.rank < b.rank ? -1 : 1).map((x, i) => ({...x, rank: i + 1}))),
+      flatMap(data => dragulaService.dropModel(this.DRAGULA_GROUP_NAME).pipe(
+        map(({targetModel}) => targetModel.map((x, i) => ({...x, rank: i + 1}))),
+        startWith(data),
+      )),
+      tap(() => this.loading$.next(false))
+    );
 
-  }
-
-  initializeChecked(data: any) {
-    let temp = new Map();
-    data.forEach((d:any)=> temp.set(d['uid'],d));
-    return temp;
-  }
-
-  applyFilter(filterValue: string): void {
-    this.dataSource.filter = filterValue.trim().toLowerCase();
+    this.disable$ = this.uid$.pipe(flatMap(uid => db.object(`offers/${uid}/status/active`).valueChanges()), map(x => !x));
   }
 
   shouldCheck(status: string): boolean {
@@ -82,88 +118,64 @@ export class OfferStatusComponent implements OnInit {
     window.open(url);
   }
 
-  dragulaSelect() {
-    this.dragula.dropModel(this.DRAGULA_GROUP_NAME).subscribe(ret => {
-      let targetModel = ret.targetModel;
-      console.table(targetModel);
-      targetModel.map((element,index) => {
-        console.log(element);
-        element['preference']=index+1;
-      });
-    // let isEqual = _.isEqual(new Set(targetModel),new Set(this.list));
-    // this.disableSave = isEqual;
-    });
-  }
+  ngOnInit() {}
 
-  selection(source: MatCheckboxChange, uid: string, oldStatus: string): void {
-    const selected$ = this.selected$.pipe(map(x => x + (source.checked ? +1 : -1)));
-    zip(selected$, this.intake$).subscribe(([selected, intake]) => {
-      if (selected > (intake || 0)) {
-        source.checked = false;
-        this.snackBar.open(`You may only select ${intake} student${intake == 1 ? '' : 's'}.`, 'Dismiss', {duration: 3000});
-      } else {
-        const newStatus = source.checked ? 'approved' : 'pending';
-        if (newStatus === oldStatus) {
-          this.update.delete(uid);
-        } else {
-          this.update.set(uid, newStatus);
-        }
-        this.selected$ = of(selected);
+  statusUpdate(uid: string, newStatus: boolean): void {
+    const updateMap = <K, V>(map: Map<K, V>, uid: K, status: V) => {
+      if (map.delete(uid)) {
+        return map;
       }
-    });
-  }
-
-   selection_(source: MatCheckboxChange, uid: string, oldStatus: string, row: any): void {
-    const selected$ = this.selected$.pipe(map(x => x + (source.checked ? +1 : -1)));
-    zip(selected$, this.intake$).subscribe(([selected, intake]) => {
-        if (!source.checked) {
-          this.checkedStudents.delete(uid);
-        } else {
-          let row_ = row;
-          row_.preference = '-';
-          this.checkedStudents.set(uid,row_);
-        }
-        this.selected$ = of(selected);
-      })
-  }
-
-  ngOnInit() {
-    this.dataSource.paginator = this.paginator;
-    this.dataSource.sort = this.sort;
+      return map.set(uid, status);
+    };
+    this.statusUpdates$.next(updateMap(this.statusUpdates$.getValue(), uid, newStatus ? 'approved' : 'pending'));
   }
 
   saveChanges(): void {
-    const uid$ = this.activatedRoute.params.pipe(map(params => params['uid']));
-    const dbUpdate$ = uid$.pipe(map(ouid => {
-      const obj:{[key: string]: any} = {};
-      this.update.forEach((status, suid) => {
-        obj[`offers/${ouid}/status/students/${suid}/status`] = status;
-      });
-      return obj;
-    }));
-   
-    dbUpdate$.subscribe(dbUpdate => this.db.object('/').update(dbUpdate).then(_ => this.update.clear()));
-  }
-
-  sortRank() {
-    console.log(this.checkedStudents.size)
-    let check = this.checkedStudents.size != 0? true : false;
-    console.log('check',check);
-    this.dataSource_.data = check ? Array.from(this.checkedStudents.values()) : this.dataSource.data;
-    console.log(this.dataSource.data, this.dataSource_.data);
-    this.dataSource_ = new MatTableDataSource(Array.from(this.checkedStudents.values()));
-    this.dragulaSelect();
-    console.log('this.dataSource_.data',this.dataSource_.data);
-  }
-
-  empty() {
-    return this.checkedStudents.size === 0;
+    zip(this.uid$, this.rawApplicants$).pipe(
+      tap(() => this.saving$.next(true)),
+      first(),
+      map(([ouid, rawData]) => _.difference(
+                                              ( ( this.dragulaService
+                                                .find(this.DRAGULA_GROUP_NAME).drake.models as Applicant[][] ) [0])
+                                                .map(x => ({suid: x.uid, rank: x.rank})),
+                                              rawData.map(x => ({suid: x.uid, rank: x.rank}))
+                                            ).map(({suid, rank}) => ({
+                                              [`offers/${ouid}/status/students/${suid}/rank`]: rank
+                                            }))
+      ),
+      flatMap(rankUpdates => zip(this.uid$, this.statusUpdates$).pipe(
+        first(),
+        map(([ouid, statusUpdates]) => (Array.from(statusUpdates.entries()).map(([suid, status]) => ({
+                                                                  [`offers/${ouid}/status/students/${suid}/status`]: status,
+                                                                  [`users/${suid}/my_offers/${ouid}/status`]: status
+                                                                })) as {[key: string]: string | number}[]).concat(rankUpdates)
+        )
+      )),
+      map(updates => updates.reduce((x, update) => ({...x, ...update}), {}))
+    ).subscribe(updates => this.db.object('/').update(updates)
+                            .then(() => this.snackBar.open('Sucessfully submitted.', 'Dismiss', {duration: 2000}))
+                            .catch(() => this.snackBar.open('An error occured, please try again later.', 'Dismiss', {duration: 2000}))
+    ).add(() => this.saving$.next(false));
   }
 }
 
-interface Data {
-  name: string,
-  skills: string[],
-  pdf: string,
-  status: string
+interface Applicant {
+  name: string;
+  skills: string[];
+  pdf: string;
+  status: string;
+  rank: number;
+  uid: string;
+}
+
+interface Students {
+  [key: string]: {
+    pdf: string,
+    status: string,
+    rank: number
+  };
+}
+
+interface Skills {
+  [key: string]: string;
 }

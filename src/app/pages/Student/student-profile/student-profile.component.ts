@@ -4,7 +4,7 @@ import { StudentprofileService, ProfileData } from '../../../services/studentpro
 import { AngularFireStorage, AngularFireStorageReference, AngularFireUploadTask } from 'angularfire2/storage';
 import { AngularFireDatabase } from 'angularfire2/database';
 import { Observable } from 'rxjs';
-import { map, switchMap,finalize } from 'rxjs/operators';
+import { map, switchMap, finalize } from 'rxjs/operators';
 import {COMMA, ENTER} from '@angular/cdk/keycodes';
 import {MatChipInputEvent} from '@angular/material';
 import { AuthService } from '../../../services/auth.service';
@@ -19,49 +19,49 @@ import { AuthService } from '../../../services/auth.service';
 export class StudentProfileComponent implements OnInit {
   displayedColumns: string[] = ['name', 'symbol'];
   dataSource: MatTableDataSource<ProfileData> = new MatTableDataSource();
-  columns = ['Name','Branch', 'Year'];
-  url: ""
+  columns = ['Name', 'Branch', 'Year'];
+  url: '';
   show: boolean;
   breakpoint!: number;
-  file: any
+  file: any;
   hasFile = false;
   visible = true;
   selectable = true;
   removable = true;
   disableUpload = true;
   addOnBlur = true;
-  mode: string = 'determinate';
+  mode = 'determinate';
   uploadPercent?: Observable<number | undefined>;
   downloadURL?: Observable<string>;
-  progressBarValue: string = '';
-  setProgressBar: boolean = false;
+  progressBarValue = '';
+  setProgressBar = false;
   readonly separatorKeysCodes: number[] = [ENTER, COMMA];
   skills: any[] = [];
 
-  constructor(private studentProfile: StudentprofileService, private authService: AuthService, public afStorage: AngularFireStorage, private db: AngularFireDatabase) { 
-    this.url="";
-    this.show=false;
+  constructor(private studentProfile: StudentprofileService, private authService: AuthService, public afStorage: AngularFireStorage, private db: AngularFireDatabase) {
+    this.url = '';
+    this.show = false;
   }
-  
+
   ngOnInit() {
-    const skills$ = this.studentProfile.fetchSkills().pipe(map(x=> Object.keys(x).map(y => { return {'name': y}; })));
-    skills$.subscribe(x => {this.skills = []; x.forEach(y => this.skills.push(y)) });
+    const skills$ = this.studentProfile.fetchSkills().pipe(map(x => Object.keys(x).map(y => ({'name': y}))));
+    skills$.subscribe(x => {this.skills = []; x.forEach(y => this.skills.push(y)); });
     this.fetchProfilePicture();
     this.studentProfile.fetchData().pipe(
-      map(data => Object.keys(data).map(key => {return {name: key, symbol: data[key]} })))
-      .subscribe(data => { this.dataSource.data = data }) ;
-    this.breakpoint = (window.innerWidth <= 400) ? 1 : 3
+      map(data => Object.keys(data).map(key => ({name: key, symbol: data[key]}))))
+      .subscribe(data => { this.dataSource.data = data; }) ;
+    this.breakpoint = (window.innerWidth <= 400) ? 1 : 3;
 
   }
 
   fetchProfilePicture() {
-    this.studentProfile.fetchProfilePic().subscribe(x=> { this.url=x; this.show = true});
+    this.studentProfile.fetchProfilePic().subscribe(x => { this.url = x; this.show = true; });
   }
-  
+
   get profilePic() {
     return this.studentProfile.fetchProfilePic();
   }
-   
+
   onResize(event: UIEvent) {
     this.breakpoint = ((event.target as Window).innerWidth <= 400) ? 1 : 3;
   }
@@ -69,12 +69,12 @@ export class StudentProfileComponent implements OnInit {
   onFileInput(event: Event): void {
     const target = event.target as HTMLInputElement & EventTarget;
     const file = (target.files || [{}] )[0];
-    if(target.files && target.files[0]) {
-      let reader = new FileReader();
+    if (target.files && target.files[0]) {
+      const reader = new FileReader();
       reader.readAsDataURL(target.files[0]);
       reader.onload = (event) => {
         this.url = (event.target as FileReader).result;
-      }
+      };
       this.file = target.files[0];
       this.disableUpload = false;
     }
@@ -95,7 +95,7 @@ export class StudentProfileComponent implements OnInit {
     }
   }
 
-  remove(skill : {name: string}): void {
+  remove(skill: {name: string}): void {
     const index = this.skills.indexOf(skill);
 
     if (index >= 0) {
@@ -105,46 +105,46 @@ export class StudentProfileComponent implements OnInit {
 
   uploadProfilePic() {
    this.setProgressBar = true;
-   this.authService.uid.subscribe(sUID=> this.uploadPicture(sUID));
-  };
+   this.authService.uid.subscribe(sUID => this.uploadPicture(sUID));
+  }
 
   uploadPicture(sUID: any) {
-   let path = `users/students/${sUID}/photoURL`;
+   const path = `users/students/${sUID}/photoURL`;
    const ref = this.afStorage.ref(path);
    console.log(this.file);
-     if(this.file) {
+     if (this.file) {
            const task = ref.put(this.file);
            this.uploadPercent = task.percentageChanges();
            task.snapshotChanges().pipe(
-                finalize(() => { 
-                  this.downloadURL = ref.getDownloadURL(); 
+                finalize(() => {
+                  this.downloadURL = ref.getDownloadURL();
                   this.updateDB(sUID, this.downloadURL);
                 })
             ).subscribe();
           this.uploadPercent.subscribe((value) => {
           this.progressBarValue = value!.toFixed(2);
-      })
+      });
     }
   }
 
   updateDB(sUID: any, dURL: Observable<string>) {
     dURL.subscribe(x => {
-      let updates = {
+      const updates = {
         [`users/${sUID}/photoURL`]: x
-        }
+        };
       this.db.object(`/`).update(updates);
-      })
-  };
+      });
+  }
 
   submitSkills() {
-    let skills = this.skills.map(skill => ({ [skill.name]: true }))
-    let obj = {}
-    skills.forEach(x=> Object.assign(obj,x))
-    this.authService.uid.subscribe(sUID=> {
-      let updates = {
+    const skills = this.skills.map(skill => ({ [skill.name]: true }));
+    const obj = {};
+    skills.forEach(x => Object.assign(obj, x));
+    this.authService.uid.subscribe(sUID => {
+      const updates = {
         [`users/${sUID}/skills`]: obj
-      }
+      };
       this.db.object(`/`).update(updates);
-    })
+    });
   }
 }

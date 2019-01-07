@@ -13,25 +13,24 @@ import { first, map } from 'rxjs/operators';
   styleUrls: ['./user-navigation.component.css']
 })
 export class UserNavigationComponent implements OnInit {
-  loggedIn: Observable<boolean>
-  url: ""
+  loggedIn: Observable<boolean>;
+  url: '';
   user_name: string;
   email: string;
   user: Observable<any>;
   constructor(public auth: AuthService, private router: Router, private afAuth: AngularFireAuth, private db: AngularFireDatabase, private Profile: StudentprofileService) {
     this.loggedIn = auth.loggedIn;
     this.user = afAuth.authState;
-    this.url = "";
-    this.user_name = "";
-    this.email = "";
+    this.url = '';
+    this.user_name = '';
+    this.email = '';
     this.fetchProfilePicture();
     this.user.subscribe((user) => {
-      if(user) {
+      if (user) {
         console.log(user);
         this.user_name = user.displayName;
-        this.email = user.email;  
-      }
-      else {
+        this.email = user.email;
+      } else {
         console.log('not logged in');
       }
   // constructor(route: ActivatedRoute) {
@@ -41,19 +40,19 @@ export class UserNavigationComponent implements OnInit {
   //   }
    });
   }
- 
+
   dashboard() {
     this.auth.redirectURL.pipe(first()).subscribe(url => this.router.navigate([url]));
   }
-  
+
   profile() {
     this.auth.student.pipe(map(student => student ? 'student' : 'teacher')).subscribe(url => this.router.navigate([url]));
   }
 
   fetchProfilePicture() {
-    this.Profile.fetchProfilePic().subscribe(x=> { this.url=x });
+    this.Profile.fetchProfilePic().subscribe(x => { this.url = x; });
   }
-  
+
   get profilePic() {
     return this.Profile.fetchProfilePic();
   }
