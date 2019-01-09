@@ -24,6 +24,7 @@ export class AppliedOffersComponent implements OnInit {
   disableSave = false;
 
   constructor(private dragula: DragulaService, private AO: AppliedOffersService, route: ActivatedRoute) {
+    window.addEventListener('touchmove', function() {})
   	this.dragula.dropModel(this.DRAGULA_GROUP_NAME).subscribe(ret => {
   	  const targetModel = ret.targetModel;
   	  targetModel.map((element, index) => {

@@ -38,7 +38,8 @@ export class DatatableComponent implements OnInit {
   }
 
   ngOnInit(): void {
-
+    this.dataSource.paginator = this.paginator;
+    this.dataSource.sort = this.sort;
   }
 
   objectKeys(branch: string) {

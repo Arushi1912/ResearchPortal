@@ -13,7 +13,7 @@
 	  <ng-container matColumnDef="branch">
 	    <mat-header-cell *matHeaderCellDef> Department </mat-header-cell>
 	    <mat-cell *matCellDef="let element"> <span class="mobile-label"> Branch: </span>
-	    		<mat-label *ngFor="let branch of objectKeys(element.branch)">{{branch}}<br> </mat-label>
+	    		<mat-label *ngFor="let branch of objectKeys(element.branch)">{{branch}} <br> </mat-label>
 	    </mat-cell>
 	  </ng-container>
 	  <!-- Duration Column -->
@@ -34,7 +34,7 @@
 	  <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
 	  <mat-row *matRowDef="let row; columns: displayedColumns;" (click)="openDialog(row._id)"></mat-row>
 	</mat-table>
-	<mat-paginator  [length]="dataTableLength"  [pageSize]="7" [pageSizeOptions]="[1, 5, 10, 25, 100]" > </mat-paginator>
+	<mat-paginator [pageSize]="5" [pageSizeOptions]="[1, 5, 10, 25, 100]" > </mat-paginator>
 </div>
 
 

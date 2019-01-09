@@ -21,14 +21,17 @@ export class EnrollOfferComponent implements OnInit {
   isLoaded = false;
   pdf: File | null = null;
   uid$: Observable<string>;
+  title$: Observable<string>;
   mode = 'determinate';
   uploadPercent?: Observable<number | undefined>;
   downloadURL?: Observable<string>;
   progressBarValue = '';
   setProgressBar = false;
+  hasEnrolled=false;
 
   constructor(public afStorage: AngularFireStorage, route: ActivatedRoute, offersService: OffersService, private authService: AuthService, private db: AngularFireDatabase, public snackBar: MatSnackBar) {
     this.uid$ = route.queryParams.pipe( map(params => params['offer']) );
+    this.title$ = route.queryParams.pipe( map(params => params['offerName']));
     const name$ = this.uid$.pipe( switchMap(uid => offersService.fetchOfferPDF(uid)) );
     // this.pdfSrc = zip(this.uid$, name$).pipe(
     //   switchMap(zval => from(afStorage.ref(`offers/${zval[0]}/${zval[1]}`).getDownloadURL()) )
@@ -75,6 +78,7 @@ export class EnrollOfferComponent implements OnInit {
                   this.openSnackBar('Enrolled successfully!', 'Close');
                   this.downloadURL = ref.getDownloadURL();
                   this.updateDB(sUID, oUID, this.downloadURL);
+                  this.hasEnrolled = true;
                 })
             ).subscribe();
          this.uploadPercent.subscribe((value) => {
