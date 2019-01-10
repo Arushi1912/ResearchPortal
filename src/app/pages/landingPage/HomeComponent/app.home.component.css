@@ -1,21 +1,19 @@
+.a {
+  background-color: inherit;
+  text-align: center;
+}
 
-    div.a {
-    text-align: center;
-    background-color: inherit;
+mat-card-header {
+  margin: 15%;
+}
 
-  }
-  div.b{
+ mat-card {
+  border-radius: 2px;
+  margin-left: 20%;
+  margin-right: 20%;
+  margin-top: 30px;
+}
 
-  }
- mat-card-header{
-   margin:15%;
- }
- mat-card{
-   border-radius: 2px;
-    margin-left: 20%;
-    margin-right: 20%;
-    margin-top: 30px;
- }
 mat-card{
   background-color: #ededed;
 }

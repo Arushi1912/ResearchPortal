@@ -1,35 +1,39 @@
 .project {
 	width: 100%;
 }
+
 .dashboard {
-	width: 70%;
-	margin-right: auto;
 	margin-left: auto;
+	margin-right: auto;
+	width: 70%;
 }
+
 .spinner-container{
 	min-height: 500px;
 	padding:100px;
 }
+
 .spinner {
-	margin-right:auto;
+	height: 24px;
 	margin-left:auto;
+	margin-right:auto;
 	width: 24px; 
-  height: 24px; 
 }
+
 .enroll {
 	padding:40px;
 }
 
 .has-enrolled {
 	align-self: center;
-	text-align:center;
-	padding:40px;
+	padding: 40px;
+	text-align: center;
 }
 
 .enroll-icon {
+	border-radius: 100%;
 	clear: both; 
-  display: block;
-  max-width: 150px;
-  margin: 0 auto 30px;
-  border-radius: 100%;
+	display: block;
+	margin: 0 auto 30px;
+  	max-width: 150px;
 }

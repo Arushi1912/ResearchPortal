@@ -1,7 +1,6 @@
-
 mat-toolbar {
-  position: relative;
   overflow-x: auto;
+  position: relative;
   z-index: 10;
 }
 

@@ -1,13 +1,13 @@
-.mat-elevation-z8{
-	width:100%;
+.mat-elevation-z8 {
 	margin-bottom: 30px;
+	width: 100%;
 }
 
 .dashboard {
-	width:90%;
-	height:98vh;
-	margin-right: auto;
+	height: 98vh;
 	margin-left: auto;
+	margin-right: auto;
+	width: 90%;
 }
 
 mat-grid-tile {
@@ -19,11 +19,7 @@ mat-grid-tile {
 }
 
 .grid2 {
-		background-color:#f7f7f7;
-}
-
-mat-card {
-
+	background-color:#f7f7f7;
 }
 
 .chip-list {
@@ -35,22 +31,18 @@ table {
 
 }
 
-td {
-
-}
-
 .profilePicture {
-    cursor:pointer;
-    width: 200px;
-    height: 200px;
-    border-radius: 50%;
+	border-radius: 50%;
+    cursor :pointer;
+	height: 200px;
+	width: 200px;
 }
 
 .col2 {
-	padding:100px;
 	min-width:400px;
+	padding:100px;
 	position:absolute;
-	top:20px;
+	top: 20px;
 }
 
 .col3 {
@@ -64,19 +56,14 @@ td {
 img {
 	border-radius:50%;
 	height:160px;
-	width:160px;
 	margin-bottom:30px;
+	width:160px;
 }
 
-.dashboard {
-/*	width: 70%;
-	margin-right: auto;
-	margin-left: auto;*/
-
-}
 .save {
 	float:right;
 }
+
 .upload {
 	left:60px;
 }
