@@ -1,6 +1,7 @@
 import { Injectable, OnDestroy } from '@angular/core';
 import { AngularFireAuth  } from '@angular/fire/auth';
 import { AngularFireDatabase } from '@angular/fire/database';
+import * as firebase from 'firebase/app';
 import { Router } from '@angular/router';
 import { Observable, of, BehaviorSubject, Subscription } from 'rxjs';
 import { map, switchMap } from 'rxjs/operators';
@@ -84,6 +85,11 @@ export class AuthService implements OnDestroy {
 
   ngOnDestroy() {
     this.subscription.unsubscribe();
+  }
+
+  async signInWithEmailAndPassword(email: string, password: string, remember: boolean): Promise<firebase.auth.UserCredential> {
+    await this.afAuth.auth.setPersistence(remember ? firebase.auth.Auth.Persistence.LOCAL : firebase.auth.Auth.Persistence.SESSION);
+    return await this.afAuth.auth.signInWithEmailAndPassword(email, password);
   }
 
 }

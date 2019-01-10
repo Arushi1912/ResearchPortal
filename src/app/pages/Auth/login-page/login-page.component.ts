@@ -29,33 +29,23 @@ export class LoginPageComponent implements OnInit {
     this.redirectURL = route.queryParams.pipe(map(queryParams => queryParams['redirectURL']));
   }
 
-  ngOnInit() {
-  }
+  ngOnInit() { }
 
   login(email: string, password: string, remember: boolean): void {
     if (this.emailControl.valid && this.passwordControl.valid) {
-
-        this.afAuth.auth.setPersistence(remember ? firebase.auth.Auth.Persistence.LOCAL : firebase.auth.Auth.Persistence.SESSION).then(_ => {
-
-        this.afAuth.auth.signInWithEmailAndPassword(email, password)
-          .then(() =>  this.redirectURL
-            .pipe(switchMap(url => url ? of(url) : this.authService.redirectURL), first())
-            .subscribe(url => this.router.navigate([url]))
-          )
-          .catch((error: firebase.FirebaseError) => {
-
-            if (error.code === 'auth/wrong-password') {
-                this.passwordControl.setErrors({wrongPassword: true});
-            } else if (error.code === 'auth/user-not-found') {
-                this.emailControl.setErrors({userNotFound: true});
-            } else if (error.code === 'auth/user-disabled') {
-                this.emailControl.setErrors({userDisabled: true});
-            } else {
-                console.log(`Unknown error ${error.code}: ${error.message}`);
-            }
-
-          });
-
+      this.authService.signInWithEmailAndPassword(email, password, remember).then(() =>  
+        this.redirectURL.pipe(switchMap(url => url ? of(url) : this.authService.redirectURL), first())
+                        .subscribe(url => this.router.navigate([url]))
+        ).catch((error: firebase.FirebaseError) => {
+          if (error.code === 'auth/wrong-password') {
+              this.passwordControl.setErrors({wrongPassword: true});
+          } else if (error.code === 'auth/user-not-found') {
+              this.emailControl.setErrors({userNotFound: true});
+          } else if (error.code === 'auth/user-disabled') {
+              this.emailControl.setErrors({userDisabled: true});
+          } else {
+              console.log(`Unknown error ${error.code}: ${error.message}`);
+          }
         });
     } else {
       this.emailControl.markAsTouched();
