@@ -24,10 +24,11 @@ export class AppliedOffersComponent implements OnInit {
   disableSave = false;
 
   constructor(private dragula: DragulaService, private AO: AppliedOffersService, route: ActivatedRoute) {
+    window.addEventListener('touchmove', function() {})
   	this.dragula.dropModel(this.DRAGULA_GROUP_NAME).subscribe(ret => {
   	  const targetModel = ret.targetModel;
   	  targetModel.map((element, index) => {
-  	  	element['preference'] = index + 1;
+  	  	element['preference']['rank'] = index + 1;
   	  });
   	  const isEqual = _.isEqual(new Set(targetModel), new Set(this.list));
   	  this.disableSave = isEqual;

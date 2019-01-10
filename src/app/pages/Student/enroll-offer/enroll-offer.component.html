@@ -1,5 +1,5 @@
 <div class="dashboard mat-elevation-z8">
-	<form>
+	<form *ngIf="!hasEnrolled">
 	 <div class="enroll">
 	    <mat-label> Upload Document </mat-label>
 	    <app-file-upload (fileSelected)="fileSelected($event)"></app-file-upload>
@@ -27,6 +27,17 @@
 			></pdf-viewer>
 		</div>
 	</form>
+	<div class="has-enrolled" *ngIf="hasEnrolled"> 
+		<div class="enroll-icon">
+			<img src="./assets/images/upload.svg" alt="Enrolled">
+		</div>
+		 Congratulations! You have successfully enrolled to offer {{ title$ }}. 
+		 You can try looking up other offers or set your preferences here.
+		 <div> 
+			 <button mat-raised-button color="primary" style="float:left" (click)="router.navigate(['student/dashboard'])"> View Offers </button>
+			 	<button mat-raised-button color="primary" style="float:right" (click)="router.navigate(['student/applied-offers'])"> Applied Offers </button>
+		 </div>
+	</div>
 	<div class="spinner-container" *ngIf="!isLoaded"> 
 		<mat-spinner class="spinner"> </mat-spinner>
 	</div>

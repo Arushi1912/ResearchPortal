@@ -2,4 +2,25 @@ mat-sidenav-container {
 	height: 100%;
 }
 
+mat-toolbar {
+  position: relative;
+  z-index: 10;
+  overflow-x: auto;
+}
+
+mat-toolbar-row {
+  justify-content:space-between;
+}
+
+.title-center {
+ float: left;
+}
+
+.fill-remaining-space {
+  flex: 1 1 auto;
+}
+
+.sidenav {
+	background-color: #6a57b7;
+}
 

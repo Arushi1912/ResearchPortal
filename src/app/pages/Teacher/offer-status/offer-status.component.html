@@ -1,3 +1,4 @@
+
 <div class="offer-status mat-elevation-z8">
 	<mat-horizontal-stepper [linear]="false" (selectionChange)="$event.selectedIndex === 2 ? saveChanges() : null">
 	  <mat-step [stepControl]="selection">
@@ -40,21 +41,21 @@
 	  </mat-step>
 
 	  <mat-step [stepControl]="ranking">
-			<table mat-table [dataSource]="selectedApplicants$">
+			<mat-table [dataSource]="selectedApplicants$">
 				<ng-container matColumnDef="name">
-					<th mat-header-cell *matHeaderCellDef> Title </th>
+					<mat-header-cell *matHeaderCellDef> Title </mat-header-cell>
 				</ng-container>
 				<ng-container matColumnDef="skills">
-					<th mat-header-cell *matHeaderCellDef> Skills </th>
+					<mat-header-cell *matHeaderCellDef> Skills </mat-header-cell>
 				</ng-container>
 				<ng-container matColumnDef="pdf">
-					<th mat-header-cell *matHeaderCellDef> PDF </th>
+					<mat-header-cell *matHeaderCellDef> PDF </mat-header-cell>
 				</ng-container>
 				<ng-container matColumnDef="rank">
-					<th mat-header-cell *matHeaderCellDef> Rank </th>
+					<mat-header-cell *matHeaderCellDef> Rank </mat-header-cell>
 				</ng-container>
-				<tr mat-header-row *matHeaderRowDef="rankingColumns"></tr>
-			</table>
+				<mat-header-row *matHeaderRowDef="rankingColumns"></mat-header-row>
+			</mat-table>
 			<mat-table [dragula]="DRAGULA_GROUP_NAME" [dragulaModel]="selectedApplicants$ | async" [dataSource]="selectedApplicants$">
 				<ng-container matColumnDef="name">
 					<td mat-cell *matCellDef="let row">{{row.name}}</td>
@@ -78,15 +79,17 @@
 	  </mat-step>
 
 	  <mat-step>
-		<ng-template matStepLabel>Done</ng-template>
-		Put a nice image here.
-		<mat-icon>done</mat-icon>
+			<ng-template matStepLabel>Done</ng-template>
+			<div class="submitted">
+				<img src="./assets/images/thumb-up-sign.svg" class="submit-icon" alt="Submitted">
+				 You have successfully approved {{checked}} students. The results will be announced shortly.
 	    <div>
-		  <button mat-raised-button routerLink="/teacher" color="primary">View your offers</button>
-		  <button mat-raised-button routerLink="/teacher/upload" color="primary">Upload a new offer</button>
+				<button mat-raised-button style="float:left" routerLink="/teacher" color="primary">View your offers</button>
+			  <button mat-raised-button style="float:right" routerLink="/teacher/upload" color="primary">Upload a new offer</button>
 	    </div>
+	  	</div>
 	  </mat-step>
-
 	</mat-horizontal-stepper>
 
 </div>
+

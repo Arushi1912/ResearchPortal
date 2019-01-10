@@ -35,7 +35,7 @@
 
 		<!-- Title Column -->
 		<ng-container matColumnDef="title">
-			<td mat-cell *matCellDef="let element"> <div> <a style="color:purple"> {{ element.title }} </a> </div> </td>
+			<td mat-cell *matCellDef="let element"> <div> {{ element.title }} </div> </td>
 		</ng-container>
 
 		<!-- Status Column -->
@@ -50,14 +50,14 @@
 
 		<!-- Preferences -->
 		<ng-container matColumnDef="preference">
-			<td mat-cell *matCellDef="let element"> <div> {{ element.preference }} </div> </td>
+			<td mat-cell *matCellDef="let element"> <div> {{ element.preference['rank'] }} </div> </td>
 		</ng-container>
 
 		<tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
 
 	</mat-table>
 	<button mat-flat-button class="save-changes" [disabled]="disableSave" (click)="saveChanges()">Save Changes</button>
-	<mat-paginator  [length]="dataTableLength"  [pageSize]="7" [pageSizeOptions]="[1, 5, 10, 25, 100]" > </mat-paginator>
+	<mat-paginator [pageSize]="5" [pageSizeOptions]="[1, 5, 10, 25, 100]" > </mat-paginator>
 
 
 </div>

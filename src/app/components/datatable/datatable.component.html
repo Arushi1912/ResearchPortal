@@ -3,38 +3,38 @@
 		<input matInput placeholder="Filter..." (keyup)="applyFilter($event.target.value)">
 		<mat-icon matSuffix>search</mat-icon>
 	</mat-form-field>
-	<table mat-table [dataSource]="dataSource" matSort>
+	<mat-table [dataSource]="dataSource" matSort [class.isMobile]="isMobile">
 	  <!-- Title Column -->
 	  <ng-container matColumnDef="title">
-	    <th mat-header-cell *matHeaderCellDef mat-sort-header> Title </th>
-	    <td mat-cell *matCellDef="let element"> <div>  {{element.title }}  </div> </td>
+	    <mat-header-cell *matHeaderCellDef mat-sort-header> Title </mat-header-cell>
+	    <mat-cell *matCellDef="let element"> <span class="mobile-label"> Title: </span>  {{element.title }} </mat-cell>
 	  </ng-container>
 	<!-- 	  Departments Column -->
 	  <ng-container matColumnDef="branch">
-	    <th mat-header-cell *matHeaderCellDef> Department </th>
-	    <td mat-cell *matCellDef="let element"> 
-	    		<mat-label *ngFor="let branch of objectKeys(element.branch)">{{branch}}<br></mat-label>
-	    </td>
+	    <mat-header-cell *matHeaderCellDef> Department </mat-header-cell>
+	    <mat-cell *matCellDef="let element"> <span class="mobile-label"> Branch: </span>
+	    		<mat-label *ngFor="let branch of objectKeys(element.branch)">{{branch}} <br> </mat-label>
+	    </mat-cell>
 	  </ng-container>
 	  <!-- Duration Column -->
 	   <ng-container matColumnDef="duration">
-	    <th mat-header-cell *matHeaderCellDef mat-sort-header> Duration (in weeks) </th>
-	    <td mat-cell *matCellDef="let element"> {{element.duration}} </td>
+	    <mat-header-cell *matHeaderCellDef mat-sort-header> Duration (in weeks) </mat-header-cell>
+	    <mat-cell *matCellDef="let element"> <span class="mobile-label"> Duration: </span>{{element.duration}} </mat-cell>
 	  </ng-container>	
 		<!-- 	Prerequisites -->
 	   <ng-container matColumnDef="prerequisites">
-	    <th mat-header-cell *matHeaderCellDef> Prerequisites  </th>
-	    <td mat-cell *matCellDef="let element"> {{element.prerequisites}} </td>
+	    <mat-header-cell *matHeaderCellDef> Prerequisites  </mat-header-cell>
+	    <mat-cell *matCellDef="let element"> <span class="mobile-label"> Prerequisites </span>{{element.prerequisites}} </mat-cell>
 	  </ng-container>
 	  <!-- Positions -->
 	  <ng-container matColumnDef="positions">
-	  	 <th mat-header-cell *matHeaderCellDef mat-sort-header> Positions </th>
-	  	 <td mat-cell *matCellDef="let element"> {{element.positions}} </td>
+	  	 <mat-header-cell *matHeaderCellDef mat-sort-header> Positions </mat-header-cell>
+	  	 <mat-cell *matCellDef="let element"> <span class="mobile-label"> Positions </span>{{element.positions}} </mat-cell>
 	  </ng-container>
-	  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-	  <tr mat-row *matRowDef="let row; columns: displayedColumns;" (click)="openDialog(row._id)"></tr>
-	</table>
-	<mat-paginator  [length]="dataTableLength"  [pageSize]="7" [pageSizeOptions]="[1, 5, 10, 25, 100]" > </mat-paginator>
+	  <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+	  <mat-row *matRowDef="let row; columns: displayedColumns;" (click)="openDialog(row._id)"></mat-row>
+	</mat-table>
+	<mat-paginator [pageSize]="5" [pageSizeOptions]="[1, 5, 10, 25, 100]" > </mat-paginator>
 </div>
 
 

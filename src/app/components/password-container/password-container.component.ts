@@ -11,7 +11,8 @@ import { Validation } from '../../validations/validations';
 export class PasswordContainerComponent implements OnInit {
 	panelOpenState = false;
 	form: FormGroup;
-
+  hide: boolean = false;
+  hide_: boolean = false;
   constructor(private auth: AuthService, fb: FormBuilder) {
     this.form = fb.group({
       password: ['', Validators.minLength(9)],
