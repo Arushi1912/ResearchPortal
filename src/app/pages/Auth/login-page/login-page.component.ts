@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { AngularFireAuth } from '@angular/fire/auth';
 import { FormControl, Validators } from '@angular/forms';
 import * as firebase from 'firebase/app';
-import 'firebase/auth';
 import { AuthService } from '../../../services/auth.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Observable, of } from 'rxjs';
@@ -33,7 +32,7 @@ export class LoginPageComponent implements OnInit {
 
   login(email: string, password: string, remember: boolean): void {
     if (this.emailControl.valid && this.passwordControl.valid) {
-      this.authService.signInWithEmailAndPassword(email, password, remember).then(() =>  
+      this.authService.signInWithEmailAndPassword(email, password, remember).then(() =>
         this.redirectURL.pipe(switchMap(url => url ? of(url) : this.authService.redirectURL), first())
                         .subscribe(url => this.router.navigate([url]))
         ).catch((error: firebase.FirebaseError) => {

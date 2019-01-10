@@ -1,14 +1,14 @@
 
 .mat-table {
-  margin-right: auto;
   margin-left: auto;
+  margin-right: auto;
   width:100%;
 }
 
 .mat-form-field {
-	width:100%;
 	display: flex;
-	justify-content: center;
+  justify-content: center;
+  width:100%;
 }
 
 .mat-row {
@@ -16,12 +16,12 @@
 }
 
 .mat-row:hover {
-  transform: scale(1);
-  -webkit-transform: scale(1);
+  -moz-box-shadow: 0 0 5px rgba(0,0,0,0.3);
+  -webkit-box-shadow: 0 0 5px rgba(0,0,0,0.3);
+  box-shadow: 0 0 5px rgba(0,0,0,0.3);
   -moz-transform: scale(1);
-  box-shadow: 0px 0px 5px rgba(0,0,0,0.3);
-  -webkit-box-shadow: 0px 0px 5px rgba(0,0,0,0.3);
-  -moz-box-shadow: 0px 0px 5px rgba(0,0,0,0.3);
+  -webkit-transform: scale(1);
+  transform: scale(1);
 }
 
 .dashboard {
@@ -62,33 +62,3 @@
     padding-right: 0;
   }
 }
-
-
-/*.offers-container {
-  display: flex;
-  flex-direction: column;
-  max-width: 900px;
-  justify-content: center;
-  padding:'10%';
-  margin: auto;
-}
-
-
-.filter {
-	width: 90%;
-	margin-right: auto;
-	margin-left: auto;
-}
-*/
-
-/*.mat-column-title {
-  width: 35%;
-}
-.mat-column-fields {
-  width: 35%;
-}
-
-.mat-column-responses {
-  width:10%;
-}
-*/
