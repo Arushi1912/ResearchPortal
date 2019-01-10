@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { AngularFireAuth } from 'angularfire2/auth';
-import { FirebaseError } from 'firebase';
+import { AngularFireAuth } from '@angular/fire/auth';
 import { FormControl, Validators } from '@angular/forms';
-import { auth as fireAuth } from 'firebase';
+import * as firebase from 'firebase/app';
+import 'firebase/auth';
 import { AuthService } from '../../../services/auth.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Observable, of } from 'rxjs';
@@ -16,31 +16,33 @@ import { map, switchMap, first } from 'rxjs/operators';
 
 export class LoginPageComponent implements OnInit {
   hide = true;
-  remember = true;
   emailControl = new FormControl('', [Validators.required, Validators.email]);
   passwordControl = new FormControl('', [Validators.required]);
   redirectURL: Observable<string | null>;
   showLogin = true;
   resetEmail: string | null = null;
 
-  constructor(private afAuth: AngularFireAuth, private auth: AuthService, private router: Router, route: ActivatedRoute) {
+  constructor(private afAuth: AngularFireAuth,
+              private authService: AuthService,
+              private router: Router,
+              route: ActivatedRoute) {
     this.redirectURL = route.queryParams.pipe(map(queryParams => queryParams['redirectURL']));
   }
 
   ngOnInit() {
   }
 
-  login(email: string, password: string) {
+  login(email: string, password: string, remember: boolean): void {
     if (this.emailControl.valid && this.passwordControl.valid) {
 
-        this.afAuth.auth.setPersistence(this.remember ? fireAuth.Auth.Persistence.LOCAL : fireAuth.Auth.Persistence.SESSION).then(_ => {
+        this.afAuth.auth.setPersistence(remember ? firebase.auth.Auth.Persistence.LOCAL : firebase.auth.Auth.Persistence.SESSION).then(_ => {
 
         this.afAuth.auth.signInWithEmailAndPassword(email, password)
-          .then(credential =>  this.redirectURL
-            .pipe(switchMap(url => url ? of(url) : this.auth.redirectURL), first())
+          .then(() =>  this.redirectURL
+            .pipe(switchMap(url => url ? of(url) : this.authService.redirectURL), first())
             .subscribe(url => this.router.navigate([url]))
           )
-          .catch((error: FirebaseError) => {
+          .catch((error: firebase.FirebaseError) => {
 
             if (error.code === 'auth/wrong-password') {
                 this.passwordControl.setErrors({wrongPassword: true});

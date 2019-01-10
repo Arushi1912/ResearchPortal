@@ -69,11 +69,11 @@ export class OfferStatusComponent implements OnInit {
 
     this.applicants$ = this.rawApplicants$.pipe(
       flatMap(data => this.filter$.pipe(
-        map(filter => filter.toLocaleLowerCase()),
-        map(filter => data.filter(x => x.name.toLocaleLowerCase().includes(filter) ||
-                                      x.skills.some(y => y.toLocaleLowerCase().includes(filter)) ||
-                                      x.status.toLocaleLowerCase().includes(filter) ||
-                                      x.rank.toString() === filter
+        map(pattern => pattern.toLocaleLowerCase()),
+        map(pattern => data.filter(x => x.name.toLocaleLowerCase().includes(pattern) ||
+                                      x.skills.some(y => y.toLocaleLowerCase().includes(pattern)) ||
+                                      x.status.toLocaleLowerCase().includes(pattern) ||
+                                      x.rank.toString() === pattern
                                   ))
       )),
       flatMap(data => this.sort$.pipe(
@@ -121,11 +121,11 @@ export class OfferStatusComponent implements OnInit {
   ngOnInit() {}
 
   statusUpdate(uid: string, newStatus: boolean): void {
-    const updateMap = <K, V>(map: Map<K, V>, uid: K, status: V) => {
-      if (map.delete(uid)) {
-        return map;
+    const updateMap = <K, V>(oldMap: Map<K, V>, key: K, value: V) => {
+      if (oldMap.delete(key)) {
+        return oldMap;
       }
-      return map.set(uid, status);
+      return oldMap.set(key, value);
     };
     this.statusUpdates$.next(updateMap(this.statusUpdates$.getValue(), uid, newStatus ? 'approved' : 'pending'));
   }
@@ -146,8 +146,7 @@ export class OfferStatusComponent implements OnInit {
       flatMap(rankUpdates => zip(this.uid$, this.statusUpdates$).pipe(
         first(),
         map(([ouid, statusUpdates]) => (Array.from(statusUpdates.entries()).map(([suid, status]) => ({
-                                                                  [`offers/${ouid}/status/students/${suid}/status`]: status,
-                                                                  [`users/${suid}/my_offers/${ouid}/status`]: status
+                                                                  [`offers/${ouid}/status/students/${suid}/status`]: status
                                                                 })) as {[key: string]: string | number}[]).concat(rankUpdates)
         )
       )),

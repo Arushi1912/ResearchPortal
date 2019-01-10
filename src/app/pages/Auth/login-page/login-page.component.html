@@ -2,35 +2,28 @@
 	<button mat-raised-button color="primary" (click)=home() > Back </button>
 </div>
 <div class="login-container" *ngIf="showLogin; else resetPasswordContainer">
-	<mat-card>
+	<form><mat-card>
 		<mat-card-title>Log In</mat-card-title>
-
 		<mat-card-content>
 			<mat-form-field appearance="standard">
     			<mat-label>Email</mat-label>
-    			<input #email matInput placeholder="username@domain.com" [formControl]="emailControl">
+    			<input #email matInput placeholder="username@domain.com" [formControl]="emailControl" autocomplete="email">
     			<mat-hint>The email address asociated with your SLcM account</mat-hint>
     			<mat-error *ngIf="emailControl.invalid">{{emailInvalidReason()}}</mat-error>
   			</mat-form-field>
-  		</mat-card-content>
-
-		<mat-card-content>
 			<mat-form-field>
-				<input #password matInput placeholder="Password" [type]="hide ? 'password' : 'text'" [formControl]="passwordControl">
+				<input #password matInput placeholder="Password" [type]="hide ? 'password' : 'text'" [formControl]="passwordControl" autocomplete="current-password">
 		    	<mat-icon matSuffix (click)="hide = !hide">{{hide ? 'visibility' : 'visibility_off'}}</mat-icon>
 		    	<mat-error *ngIf="passwordControl.invalid">{{passwordInvalidReason()}}</mat-error>
   			</mat-form-field>
-  		</mat-card-content>
-
-  		<mat-card-content>
-			<mat-checkbox [(ngModel)]="remember">Remember me</mat-checkbox>
+			<mat-checkbox #remember [checked]="true">Remember me</mat-checkbox>
 		</mat-card-content>
 
 		<mat-card-actions>
+			<button mat-raised-button color="primary" (click)="login(email.value, password.value, remember.checked)" style="float: right;"  type="submit">Log In</button>
 			<button mat-button (click)="showLogin = false">Forgot password?</button>
-  			<button mat-raised-button color="primary" (click)="login(email.value, password.value)" style="float: right;">Log In</button>
   		</mat-card-actions>
-  	</mat-card>
+	  </mat-card></form>
 </div>
 <ng-template #resetPasswordContainer>
 	<mat-card class="sent-email">

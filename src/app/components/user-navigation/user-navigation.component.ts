@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { AuthService, UserType } from '../../services/auth.service';
+import { AuthService } from '../../services/auth.service';
 import { StudentprofileService } from '../../services/studentprofile.service';
 import { AngularFireAuth } from 'angularfire2/auth' ;
 import { AngularFireDatabase } from 'angularfire2/database' ;
