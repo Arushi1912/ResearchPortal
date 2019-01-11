@@ -7,34 +7,47 @@
 	  <!-- Title Column -->
 	  <ng-container matColumnDef="title">
 	    <mat-header-cell *matHeaderCellDef mat-sort-header> Title </mat-header-cell>
-	    <mat-cell *matCellDef="let element"> <span class="mobile-label"> Title: </span>  {{element.title }} </mat-cell>
+	    <mat-cell *matCellDef="let element" (click)="openDialog(element._id)" > <span class="mobile-label"> Title: </span>  {{element.title }} </mat-cell>
 	  </ng-container>
 	<!-- 	  Departments Column -->
 	  <ng-container matColumnDef="branch">
 	    <mat-header-cell *matHeaderCellDef> Department </mat-header-cell>
-	    <mat-cell *matCellDef="let element"> <span class="mobile-label"> Branch: </span>
+	    <mat-cell *matCellDef="let element" (click)="openDialog(element._id)"> <span class="mobile-label"> Branch: </span>
 	    		<mat-label *ngFor="let branch of objectKeys(element.branch)">{{branch}} <br> </mat-label>
 	    </mat-cell>
 	  </ng-container>
 	  <!-- Duration Column -->
-	   <ng-container matColumnDef="duration">
+	  <ng-container matColumnDef="duration">
 	    <mat-header-cell *matHeaderCellDef mat-sort-header> Duration (in weeks) </mat-header-cell>
-	    <mat-cell *matCellDef="let element"> <span class="mobile-label"> Duration: </span>{{element.duration}} </mat-cell>
+	    <mat-cell *matCellDef="let element" (click)="openDialog(element._id)"> <span class="mobile-label"> Duration: </span>{{element.duration}} </mat-cell>
 	  </ng-container>	
 		<!-- 	Prerequisites -->
-	   <ng-container matColumnDef="prerequisites">
+	  <ng-container matColumnDef="prerequisites">
 	    <mat-header-cell *matHeaderCellDef> Prerequisites  </mat-header-cell>
-	    <mat-cell *matCellDef="let element"> <span class="mobile-label"> Prerequisites </span>{{element.prerequisites}} </mat-cell>
+	    <mat-cell *matCellDef="let element" (click)="openDialog(element._id)"> <span class="mobile-label"> Prerequisites </span>{{element.prerequisites}} </mat-cell>
 	  </ng-container>
 	  <!-- Positions -->
 	  <ng-container matColumnDef="positions">
 	  	 <mat-header-cell *matHeaderCellDef mat-sort-header> Positions </mat-header-cell>
 	  	 <mat-cell *matCellDef="let element"> <span class="mobile-label"> Positions </span>{{element.positions}} </mat-cell>
 	  </ng-container>
-	  <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
-	  <mat-row *matRowDef="let row; columns: displayedColumns;" (click)="openDialog(row._id)"></mat-row>
+	  <!-- View PDF -->
+	  <ng-container *ngIf="teacherhead | async" matColumnDef="pdf">
+			<mat-header-cell *matHeaderCellDef> PDF </mat-header-cell>
+			<mat-cell *matCellDef="let element"><button mat-button (click)="showPDF(element.pdf)">View</button></mat-cell>
+		</ng-container>
+	  <!--Verify Offer -->
+		<ng-container *ngIf="teacherhead | async" matColumnDef="status">
+			<mat-header-cell *matHeaderCellDef mat-sort-header> Status </mat-header-cell>
+			<mat-cell *matCellDef="let row"><mat-checkbox aria-label="select applicant" 						(change)="statusUpdate(row._id, $event.checked)"></mat-checkbox></mat-cell>
+		</ng-container>
+	  <mat-header-row *matHeaderRowDef="displayedColumns | async"></mat-header-row>
+	  <mat-row *matRowDef="let row; columns: displayedColumns | async;"></mat-row>
 	</mat-table>
 	<mat-paginator [pageSize]="5" [pageSizeOptions]="[1, 5, 10, 25, 100]" > </mat-paginator>
+	<div *ngIf="(teacherhead | async) && (statusUpdates$ | async).size!==0"style="margin-left:auto; padding:1%">
+		<button style="width:10%" mat-raised-button color="primary" (click)="approveOffers()"> Approve </button>
+	</div>
 </div>
 
 

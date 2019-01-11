@@ -6,7 +6,7 @@ import { map } from 'rxjs/operators';
 import { NavItem } from './menu-list-item/nav-item';
 import { NavService } from '../../services/nav.service';
 
-const STUDENT_ENTRIES = [
+const STUDENT_ENTRIES: NavItem[] = [
     {
       displayName: 'Departments',
       iconName: 'recent_actors',
@@ -50,7 +50,25 @@ const STUDENT_ENTRIES = [
 
   ];
 
-const TEACHER_ENTRIES = [
+const TEACHER_ENTRIES: NavItem[] = [
+  {
+    displayName: 'Applications Due',
+    iconName: 'person',
+    route: 'teacher/dashboard'
+  },
+  {
+    displayName: 'Upload Offer',
+    iconName: 'person',
+    route: 'teacher/upload'
+  },
+  {
+    displayName: 'Profile',
+    iconName: 'person',
+    route: 'teacher/profile'
+    }
+];
+
+const TEACHER_ENTRIES_HEAD: NavItem[] = [
   {
     displayName: 'Applications Due',
     iconName: 'person',
@@ -66,7 +84,22 @@ const TEACHER_ENTRIES = [
     iconName: 'person',
     route: 'teacher/profile'
     },
+  {
+    displayName: 'Approve Offers',
+    iconName: 'person',
+    route: 'teacher/approve-offers'
+  }
 ];
+
+
+const ADMIN_ENTRIES: NavItem[] = [
+  {
+    displayName: 'Profile',
+    iconName: 'person',
+    route: 'teacher/profile'
+  }
+];
+
 
 @Component({
   selector: 'app-sidenav',
@@ -77,14 +110,23 @@ const TEACHER_ENTRIES = [
 export class SidenavComponent  implements OnInit, AfterViewInit {
   @ViewChild('appDrawer') appDrawer!: ElementRef;
   loggedIn: Observable<boolean>;
-  navItems!: Observable<NavItem[]>;
+  navItems!: Observable<NavItem[] | null>;
 
   constructor(private auth: AuthService, private router: Router, public navService: NavService) {
     this.loggedIn = auth.loggedIn;
   }
 
   ngOnInit() {
-    this.navItems = this.auth.student.pipe(map(isStudent => isStudent ? STUDENT_ENTRIES : TEACHER_ENTRIES));
+    this.navItems = this.auth.userType.pipe(map(userType => {
+      switch(userType) {
+                    case 1:  return STUDENT_ENTRIES;
+                    case 2:  return TEACHER_ENTRIES;
+                    case 3:  return TEACHER_ENTRIES_HEAD;
+                    case 4:  return ADMIN_ENTRIES;
+                    default: return null
+                  }
+    }))
+   // this.navItems = this.auth.role.pipe(map(isStudent => isStudent ? STUDENT_ENTRIES : TEACHER_ENTRIES));
   }
 
   ngAfterViewInit() {

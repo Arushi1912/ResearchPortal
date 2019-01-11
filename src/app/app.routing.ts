@@ -18,8 +18,11 @@ import { LoginPageComponent } from './pages/Auth/login-page/login-page.component
 import { DetailOfferComponent } from './components/detail-offer/detail-offer.component';
 import { StudentGuard } from './guards/student.guard';
 import { TeacherGuard } from './guards/teacher.guard';
+import { TeacherHeadGuard } from './guards/teacherhead.guard';
+
 import { OfferStatusGuard } from './guards/offer-status.guard';
 import { SidenavComponent } from './components/sidenav/sidenav.component';
+import { ApproveOffersComponent } from './pages/Teacher/approve-offers/approve-offers.component';
 
 const routes: Routes = [
     { path: '', redirectTo: '/home', pathMatch: 'full'},
@@ -40,7 +43,8 @@ const routes: Routes = [
         { path: 'dashboard', component: TeacherDashboardComponent},
         { path: 'profile', component: TeacherProfileComponent },
         { path: 'offers', canActivate: [OfferStatusGuard], component: OfferStatusComponent },
-        { path: 'upload', component: UploadOffersComponent}
+        { path: 'upload', component: UploadOffersComponent},
+        { path: 'approve-offers', canActivate: [TeacherHeadGuard], component: ApproveOffersComponent}
     ]},
     { path: 'login', component: LoginPageComponent },
     { path: '**', component: NotFoundComponent}

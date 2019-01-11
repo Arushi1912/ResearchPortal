@@ -1,9 +1,10 @@
 import { Injectable } from '@angular/core';
 import { AngularFireAuth  } from 'angularfire2/auth';
 import { AngularFireDatabase } from 'angularfire2/database';
+import { AuthService } from './auth.service';
 import { Router } from '@angular/router';
 import { Observable, of } from 'rxjs';
-import { map, switchMap } from 'rxjs/operators';
+import { map, flatMap, tap } from 'rxjs/operators';
 
 export interface IOffer {
   title: string;
@@ -14,6 +15,7 @@ export interface IOffer {
   _id: string | null;
   positions: number;
   branch: any;
+  verified: boolean;
 }
 
 export const DEFAULT_OFFER: IOffer = {
@@ -24,7 +26,8 @@ export const DEFAULT_OFFER: IOffer = {
   prerequisites: '',
   _id: '',
   positions: 0,
-  branch: {}
+  branch: {},
+  verified: false
 };
 
 @Injectable({
@@ -33,18 +36,18 @@ export const DEFAULT_OFFER: IOffer = {
 export class OffersService {
   public offers: Observable<IOffer[] | null> = of(null);
 
-  constructor(private db: AngularFireDatabase) {
+  constructor(private auth: AuthService, private db: AngularFireDatabase) {
   }
 
-  fetchOffers() {
-   // this.db.object('/offers').valueChanges().subscribe((offers: IOffer) => {
-    //    //processing
-    //    console.log(offers)
-    //    this.offers = offers
-    //    return this.offers
-    // })
-    return this.db.list<IOffer>('offers').snapshotChanges();
+  fetchOffers(department?: Observable<string>){
+    return department?  this.fetchNVOffers(department as Observable<string>) : this.fetchVerifiedOffers(); 
   }
+
+  fetchVerifiedOffers() {
+    return this.db.list<IOffer>('offers', ref => ref.orderByChild('verified').equalTo(true)
+    ).snapshotChanges();
+  }
+
   getBranches() {
     return this.db.object('/branches').valueChanges();
   }
@@ -52,4 +55,10 @@ export class OffersService {
   fetchOfferPDF(uid: string): Observable<string | null> {
     return this.db.object(`offers/${uid}/pdf`).valueChanges() as Observable<string | null>;
   }
+
+  fetchNVOffers(param$: Observable<string>) {
+   return param$.pipe(flatMap(param => this.db.list<IOffer>('offers', ref => ref.orderByChild(`branch/${param}`).equalTo(true)
+    ).snapshotChanges().pipe(map(actions => actions.filter(action => !action.payload.val().verified)))), tap(x => console.log(x.map(y => y.payload.val()))));
+}
+
 }

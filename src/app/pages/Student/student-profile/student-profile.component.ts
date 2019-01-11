@@ -20,7 +20,7 @@ export class StudentProfileComponent implements OnInit {
   displayedColumns: string[] = ['name', 'symbol'];
   dataSource: MatTableDataSource<ProfileData> = new MatTableDataSource();
   columns = ['Name', 'Branch', 'Year'];
-  url: '';
+  url: any;
   show: boolean;
   breakpoint!: number;
   file: any;

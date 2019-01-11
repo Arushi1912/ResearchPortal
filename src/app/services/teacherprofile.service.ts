@@ -32,6 +32,11 @@ export class TeacherprofileService {
     return interests$;
   }
 
+  fetchBranch(): Observable<string> {
+    const uid$ = this.afAuth.authState.pipe(map(user => user!.uid));
+    return uid$.pipe(switchMap(uid => this.db.object(`/users/${uid}/branch`).valueChanges())) as Observable<string>;
+  }
+
   updateProfilePic() {
     console.log('updating');
   }

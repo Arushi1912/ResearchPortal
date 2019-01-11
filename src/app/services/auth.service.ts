@@ -3,11 +3,11 @@ import { AngularFireAuth  } from '@angular/fire/auth';
 import { AngularFireDatabase } from '@angular/fire/database';
 import * as firebase from 'firebase/app';
 import { Router } from '@angular/router';
-import { Observable, of, BehaviorSubject, Subscription } from 'rxjs';
+import { Observable, of, BehaviorSubject, Subscription, zip } from 'rxjs';
 import { map, switchMap } from 'rxjs/operators';
 
 export enum UserType {
-  Anonymous, Student, Teacher
+  Anonymous, Student, Teacher, TeacherHead, Admin
 }
 
 @Injectable({
@@ -29,6 +29,10 @@ export class AuthService implements OnDestroy {
   get teacher(): Observable<boolean> {
     return this.userType.pipe(map(userType => userType === UserType.Teacher));
   }
+  
+  get teacherhead(): Observable<boolean> {
+    return this.userType.pipe(map(userType => userType === UserType.TeacherHead));
+  }
 
   get redirectURL(): Observable<string> {
     return this.userType.pipe(map(userType => {
@@ -36,7 +40,10 @@ export class AuthService implements OnDestroy {
         return 'student';
       } else if (userType === UserType.Teacher) {
         return 'teacher';
-      } else {
+      } else if (userType === UserType.TeacherHead) {
+        return 'teacherhead';
+      }
+      else {
         return 'home';
       }
     }));
@@ -45,8 +52,15 @@ export class AuthService implements OnDestroy {
   constructor(private afAuth: AngularFireAuth, db: AngularFireDatabase, private router: Router) {
     this.subscription.add(afAuth.authState.pipe(switchMap((user) => {
       if (user) {
-        return db.object(`/users/${user.uid}/isStudent`).valueChanges()
-                .pipe(map(student => student ? UserType.Student : UserType.Teacher));
+        return db.object(`/users/${user.uid}/role`).valueChanges()
+                .pipe(map(role => { 
+                  switch(role) {
+                    case 'Student':     return UserType.Student
+                    case 'Teacher':     return UserType.Teacher
+                    case 'TeacherHead': return UserType.TeacherHead
+                    case 'Admin':       return UserType.Admin
+                  }
+                 } ));
       } else {
         return of(UserType.Anonymous);
       }
@@ -55,12 +69,10 @@ export class AuthService implements OnDestroy {
     this.subscription.add(this.afAuth.authState.subscribe(user => this.uid.next(user ? user.uid : null)));
   }
 
-  guardHelper(allow: Observable<boolean>, url: string): Observable<boolean> {
-    return allow.pipe(map(isAllowed => {
-      if (!isAllowed) {
-        this.router.navigate(['login'], { queryParams: {redirectURL: url} });
-      }
-      return isAllowed;
+  guardHelper(url: string, ...allow: Observable<boolean>[]): Observable<boolean> {
+    return zip(...allow).pipe(map(isAllowed => {
+      return isAllowed.some(Boolean) ? true :  this.router.navigate(['login'], { queryParams: {redirectURL: url} });
+
     }));
   }
 
