@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from '../../services/auth.service';
-import { FormControl, Validators, AbstractControl, FormBuilder, FormGroup } from '@angular/forms';
+import { Validators, FormBuilder, FormGroup } from '@angular/forms';
 import { Validation } from '../../validations/validations';
 
 @Component({
@@ -9,10 +9,10 @@ import { Validation } from '../../validations/validations';
   styleUrls: ['./password-container.component.css']
 })
 export class PasswordContainerComponent implements OnInit {
-	panelOpenState = false;
-	form: FormGroup;
-  hide: boolean = false;
-  hide_: boolean = false;
+  panelOpenState = false;
+  form: FormGroup;
+  hide = false;
+  hide_ = false;
   constructor(private auth: AuthService, fb: FormBuilder) {
     this.form = fb.group({
       password: ['', Validators.minLength(9)],
@@ -30,8 +30,8 @@ export class PasswordContainerComponent implements OnInit {
     const confirm = window.confirm('Are you sure you want to change your password?');
     if (confirm) {
       this.checkCurrentPassword();
-	  }
-	}
+    }
+  }
 
   checkCurrentPassword() {
     this.auth.reAuthenticateAndChangePassword(this.form.value.currentPassword, this.form.value.password);

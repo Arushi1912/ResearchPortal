@@ -1,8 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from '../../services/auth.service';
 import { StudentprofileService } from '../../services/studentprofile.service';
-import { AngularFireAuth } from 'angularfire2/auth' ;
-import { AngularFireDatabase } from 'angularfire2/database' ;
+import { AngularFireAuth } from '@angular/fire/auth' ;
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import { first, map } from 'rxjs/operators';
@@ -18,7 +17,10 @@ export class UserNavigationComponent implements OnInit {
   user_name: string;
   email: string;
   user: Observable<any>;
-  constructor(public auth: AuthService, private router: Router, private afAuth: AngularFireAuth, private db: AngularFireDatabase, private Profile: StudentprofileService) {
+  constructor(public auth: AuthService,
+              private router: Router,
+              afAuth: AngularFireAuth,
+              private Profile: StudentprofileService) {
     this.loggedIn = auth.loggedIn;
     this.user = afAuth.authState;
     this.url = '';

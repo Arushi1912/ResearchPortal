@@ -3,7 +3,7 @@ import { OffersService, IOffer, DEFAULT_OFFER } from '../../services/offers.serv
 import { Router, ActivatedRoute } from '@angular/router';
 import {DetailOfferComponent} from '../detail-offer/detail-offer.component';
 import { Observable, of, from, zip } from 'rxjs';
-import { map } from 'rxjs/operators';
+import { map, pluck } from 'rxjs/operators';
 import {MatDialog, MatDialogConfig} from '@angular/material';
 import {MatPaginator, MatTableDataSource, MatSort} from '@angular/material';
 // interface for offers
@@ -29,7 +29,7 @@ export class DatatableComponent implements OnInit {
   }
 
   constructor(private Offers: OffersService, public dialog: MatDialog, route: ActivatedRoute) {
-    this.branch = route.queryParams.pipe( map(params => params['branch']) );
+    this.branch = route.queryParams.pipe( pluck('branch') );
     this.fetchOfferKeys(this.branch);
   }
 
@@ -46,7 +46,7 @@ export class DatatableComponent implements OnInit {
     return Object.keys(branch);
   }
 
-  private fetchOfferKeys(branch: Observable<string>) {
+  private fetchOfferKeys(branch$: Observable<string>) {
     this.Offers.fetchOffers().subscribe(actions => {
       actions.forEach(action => {
         const value = action.payload.val() || DEFAULT_OFFER;
@@ -54,8 +54,10 @@ export class DatatableComponent implements OnInit {
         value['_id'] = id;
         this.offerKeyValues.set(id || '', value);
       });
-      branch.subscribe(branch => {
-          this.dataSource = new MatTableDataSource(Array.from(this.offerKeyValues.values()).filter((offer: IOffer) => branch ? offer.branch.hasOwnProperty(branch) : true));
+      branch$.subscribe(branch => {
+          this.dataSource = new MatTableDataSource(
+            Array.from(this.offerKeyValues.values()).filter((offer: IOffer) => branch ? offer.branch.hasOwnProperty(branch) : true)
+          );
       });
       this.dataSource.paginator = this.paginator;
       this.dataSource.sort = this.sort;

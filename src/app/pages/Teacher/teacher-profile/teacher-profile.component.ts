@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { MatTableDataSource } from '@angular/material';
 import { TeacherprofileService, ProfileData } from '../../../services/teacherprofile.service';
-import { AngularFireStorage, AngularFireStorageReference, AngularFireUploadTask } from 'angularfire2/storage';
+import { AngularFireStorage } from 'angularfire2/storage';
 import { AngularFireDatabase } from 'angularfire2/database';
 import { Observable } from 'rxjs';
-import { map, switchMap, finalize } from 'rxjs/operators';
+import { map, finalize } from 'rxjs/operators';
 import {COMMA, ENTER} from '@angular/cdk/keycodes';
 import {MatChipInputEvent} from '@angular/material';
 import { AuthService } from '../../../services/auth.service';
@@ -20,7 +20,7 @@ export class TeacherProfileComponent implements OnInit {
   displayedColumns: string[] = ['name', 'symbol'];
   dataSource: MatTableDataSource<ProfileData> = new MatTableDataSource();
   columns = ['Name', 'Branch', 'Year'];
-  url: '';
+  url: any;
   show: boolean;
   breakpoint!: number;
   file: any;
@@ -38,7 +38,11 @@ export class TeacherProfileComponent implements OnInit {
   readonly separatorKeysCodes: number[] = [ENTER, COMMA];
   interests: any[] = [];
 
-  constructor(private teacherprofile: TeacherprofileService, private authService: AuthService, public afStorage: AngularFireStorage, private db: AngularFireDatabase) {
+  constructor(private teacherprofile: TeacherprofileService,
+              private authService: AuthService,
+              public afStorage: AngularFireStorage,
+              private db: AngularFireDatabase
+            ) {
     this.url = '';
     this.show = false;
   }
@@ -67,14 +71,14 @@ export class TeacherProfileComponent implements OnInit {
     this.breakpoint = ((event.target as Window).innerWidth <= 400) ? 1 : 3;
   }
 
-  onFileInput(event: Event): void {
-    const target = event.target as HTMLInputElement & EventTarget;
+  onFileInput(onInputEvent: Event): void {
+    const target = onInputEvent.target as HTMLInputElement & EventTarget;
     const file = (target.files || [{}] )[0];
     if (target.files && target.files[0]) {
       const reader = new FileReader();
       reader.readAsDataURL(target.files[0]);
-      reader.onload = (event) => {
-        this.url = (event.target as FileReader).result;
+      reader.onload = (onLoadEvent) => {
+        this.url = (onLoadEvent.target as FileReader).result;
       };
       this.file = target.files[0];
       this.disableUpload = false;
@@ -123,7 +127,9 @@ export class TeacherProfileComponent implements OnInit {
                 })
             ).subscribe();
           this.uploadPercent.subscribe((value) => {
-          this.progressBarValue = value!.toFixed(2);
+          if (value) {
+            this.progressBarValue = value.toFixed(2);
+          }
       });
     }
   }
