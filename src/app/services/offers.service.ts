@@ -58,7 +58,7 @@ export class OffersService {
 
   fetchNVOffers(param$: Observable<string>) {
    return param$.pipe(flatMap(param => this.db.list<IOffer>('offers', ref => ref.orderByChild(`branch/${param}`).equalTo(true)
-    ).snapshotChanges().pipe(map(actions => actions.filter(action => !action.payload.val().verified)))), tap(x => console.log(x.map(y => y.payload.val()))));
+    ).snapshotChanges().pipe(map(actions => actions.filter(action => !action.payload.val()!.verified)))), tap(x => console.log(x.map(y => y.payload.val()))));
 }
 
 }

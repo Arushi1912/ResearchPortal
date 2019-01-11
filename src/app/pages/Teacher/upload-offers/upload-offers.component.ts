@@ -89,7 +89,7 @@ export class UploadOffersComponent implements OnInit {
     this.filteredFields = this.tagFilter(this.fieldControl, this.allFields, this.fields);
 
     this.allPrereqs = db.list<OfferData>('offers').valueChanges().pipe(
-      map(offers => [].concat.apply([], offers.map(offer => offer.prerequisites.toLowerCase().split(/\s*,\s*/))))
+      map(offers => ([] as string[]).concat.apply([], offers.map(offer => offer.prerequisites.toLowerCase().split(/\s*,\s*/))))
     );
 
     this.filteredPrereqs = this.tagFilter(this.prereqControl, this.allPrereqs, this.prereqs);

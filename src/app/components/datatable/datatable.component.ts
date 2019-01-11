@@ -87,6 +87,7 @@ export class DatatableComponent implements OnInit {
 
   private fetchOfferKeys(branch: Observable<string>,department?: Observable<string>) {
     this.Offers.fetchOffers(department).subscribe(actions => {
+      this.offerKeyValues.clear();
       actions.forEach(action => {
         console.log('action')
         const value = action.payload.val() || DEFAULT_OFFER;
@@ -96,7 +97,6 @@ export class DatatableComponent implements OnInit {
       });
 
       branch.subscribe(branch => {
-        console.log('in here')
           this.dataSource = new MatTableDataSource(Array.from(this.offerKeyValues.values()).filter((offer: IOffer) => branch ? offer.branch.hasOwnProperty(branch) : true));
       });
 
