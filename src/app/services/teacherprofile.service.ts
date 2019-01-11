@@ -27,7 +27,7 @@ export class TeacherprofileService {
   }
 
   fetchInterests(): Observable<any> {
-    const uid$ = this.afAuth.authState.pipe(pluck('uid')));
+    const uid$ = this.afAuth.authState.pipe(pluck('uid'));
     const interests$ = uid$.pipe(switchMap(uid => this.db.object(`/users/${uid}/interests`).valueChanges()));
     return interests$;
   }
