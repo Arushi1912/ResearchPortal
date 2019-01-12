@@ -44,7 +44,6 @@ export class DatatableComponent implements OnInit {
   }
 
   applyFilter(filterValue: string): void {
-    console.table(this.dataSource.data);
     this.dataSource.filter = filterValue.trim().toLowerCase();
   }
 
