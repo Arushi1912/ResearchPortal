@@ -29,7 +29,7 @@ export class AuthService implements OnDestroy {
   get teacher(): Observable<boolean> {
     return this.userType.pipe(map(userType => userType === UserType.Teacher));
   }
-  
+
   get teacherhead(): Observable<boolean> {
     return this.userType.pipe(map(userType => userType === UserType.TeacherHead));
   }
@@ -42,8 +42,7 @@ export class AuthService implements OnDestroy {
         return 'teacher';
       } else if (userType === UserType.TeacherHead) {
         return 'teacherhead';
-      }
-      else {
+      } else {
         return 'home';
       }
     }));
@@ -53,13 +52,13 @@ export class AuthService implements OnDestroy {
     this.subscription.add(afAuth.authState.pipe(switchMap((user) => {
       if (user) {
         return db.object(`/users/${user.uid}/role`).valueChanges()
-                .pipe(map(role => { 
-                  switch(role) {
-                    case 'Student':     return UserType.Student
-                    case 'Teacher':     return UserType.Teacher
-                    case 'TeacherHead': return UserType.TeacherHead
-                    case 'Admin':       return UserType.Admin
-                    default:            return UserType.Anonymous
+                .pipe(map(role => {
+                  switch (role) {
+                    case 'Student':     return UserType.Student;
+                    case 'Teacher':     return UserType.Teacher;
+                    case 'TeacherHead': return UserType.TeacherHead;
+                    case 'Admin':       return UserType.Admin;
+                    default:            return UserType.Anonymous;
                   }
                  } ));
       } else {

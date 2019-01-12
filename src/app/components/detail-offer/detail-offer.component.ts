@@ -21,7 +21,7 @@ export class DetailOfferComponent {
   }
 
   goRoute() {
-    this.auth.teacherhead.subscribe(x=> x? window.open(this.data.detailOffer.pdf) :  this.router.navigate(['student/enroll'], { queryParams: {offer: this.data.detailOffer._id, offerName: this.data.detailOffer.title} }));
+    this.auth.teacherhead.subscribe(x => x ? window.open(this.data.detailOffer.pdf) :  this.router.navigate(['student/enroll'], { queryParams: {offer: this.data.detailOffer._id, offerName: this.data.detailOffer.title} }));
   }
 
   closeModal( $event: any) {

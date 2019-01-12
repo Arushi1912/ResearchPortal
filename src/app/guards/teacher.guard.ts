@@ -12,6 +12,6 @@ export class TeacherGuard implements CanActivate {
   canActivate(
     next: ActivatedRouteSnapshot,
     state: RouterStateSnapshot): Observable<boolean> | Promise<boolean> | boolean {
-    return this.auth.guardHelper(state.url,this.auth.teacherhead,this.auth.teacher);
+    return this.auth.guardHelper(state.url, this.auth.teacherhead, this.auth.teacher);
   }
 }

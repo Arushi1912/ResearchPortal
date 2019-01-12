@@ -39,8 +39,8 @@ export class OffersService {
   constructor(private auth: AuthService, private db: AngularFireDatabase) {
   }
 
-  fetchOffers(department?: Observable<string>){
-    return department?  this.fetchNVOffers(department as Observable<string>) : this.fetchVerifiedOffers(); 
+  fetchOffers(department?: Observable<string>) {
+    return department ?  this.fetchNVOffers(department as Observable<string>) : this.fetchVerifiedOffers();
   }
 
   fetchVerifiedOffers() {
@@ -57,7 +57,7 @@ export class OffersService {
   }
 
   fetchNVOffers(param$: Observable<string>) {
-    console.log(param$)
+    console.log(param$);
    return param$.pipe(flatMap(param => this.db.list<IOffer>('offers', ref => ref.orderByChild(`branch/${param}`).equalTo(true)
     ).snapshotChanges().pipe(map(actions => actions.filter(action => !action.payload.val()!.verified)))), tap(x => console.log(x.map(y => y.payload.val()))));
 }
