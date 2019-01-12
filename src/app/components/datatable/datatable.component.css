@@ -20,16 +20,17 @@
   -webkit-box-shadow: 0 0 5px rgba(0,0,0,0.3);
   box-shadow: 0 0 5px rgba(0,0,0,0.3);
   -moz-transform: scale(1);
+  -ms-transform: scale(1);
   -webkit-transform: scale(1);
   transform: scale(1);
 }
 
 .dashboard {
-	width: 70%;
-	margin-right: auto;
-	margin-left: auto;
   display: flex;
   flex-direction: column;
+  margin-left: auto;
+  margin-right: auto;
+  width: 70%;
 }
 
 .mobile-label {
@@ -38,19 +39,19 @@
 
 @media(max-width: 600px) {
   .mobile-label {
-    width: 100px;
     display: inline-block;
     font-weight: bold;
+    width: 100px;
   }
 
   .mat-header-row {
     display: none;
   }
 
-  .mat-row { 
-    flex-direction: column;
+  .mat-row {
     align-items: start;
     cursor: pointer;
+    flex-direction: column;
     padding: 8px 24px;
   }
   

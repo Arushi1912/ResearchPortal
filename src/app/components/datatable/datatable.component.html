@@ -4,7 +4,7 @@
 		<mat-icon matSuffix>search</mat-icon>
 	</mat-form-field>
 	<mat-table [dataSource]="dataSource" matSort [class.isMobile]="isMobile">
-	  <!-- Title Column -->
+		<!-- Title Column -->
 	  <ng-container matColumnDef="title">
 	    <mat-header-cell *matHeaderCellDef mat-sort-header> Title </mat-header-cell>
 	    <mat-cell *matCellDef="let element" (click)="openDialog(element._id)" > <span class="mobile-label"> Title: </span>  {{element.title }} </mat-cell>
@@ -49,11 +49,3 @@
 		<button style="width:10%" mat-raised-button color="primary" (click)="approveOffers()"> Approve </button>
 	</div>
 </div>
-
-
-<!-- <ul>
-  <li>
-    <a [routerLink]="[ {outlets: { modal: 'login' } } ]">Login</a>
-  </li>
-</ul>
- -->

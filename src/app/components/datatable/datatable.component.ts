@@ -2,9 +2,9 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { OffersService, IOffer, DEFAULT_OFFER } from '../../services/offers.service';
 import { TeacherprofileService } from '../../services/teacherprofile.service';
 import { AuthService } from '../../services/auth.service';
-import { Router, ActivatedRoute } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { DetailOfferComponent } from '../detail-offer/detail-offer.component';
-import { Observable, of, from, zip, BehaviorSubject } from 'rxjs';
+import { Observable, of, BehaviorSubject } from 'rxjs';
 import { map, first, flatMap} from 'rxjs/operators';
 import { MatDialog, MatDialogConfig } from '@angular/material';
 import { AngularFireDatabase } from '@angular/fire/database';
@@ -44,6 +44,7 @@ export class DatatableComponent implements OnInit {
   }
 
   applyFilter(filterValue: string): void {
+    console.table(this.dataSource.data);
     this.dataSource.filter = filterValue.trim().toLowerCase();
   }
 

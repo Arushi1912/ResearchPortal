@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { MatTableDataSource } from '@angular/material';
 import { StudentprofileService, ProfileData } from '../../../services/studentprofile.service';
-import { AngularFireStorage, AngularFireStorageReference, AngularFireUploadTask } from 'angularfire2/storage';
-import { AngularFireDatabase } from 'angularfire2/database';
+import { AngularFireStorage } from '@angular/fire/storage';
+import { AngularFireDatabase } from '@angular/fire/database';
 import { Observable } from 'rxjs';
-import { map, switchMap, finalize } from 'rxjs/operators';
+import { map, finalize } from 'rxjs/operators';
 import {COMMA, ENTER} from '@angular/cdk/keycodes';
 import {MatChipInputEvent} from '@angular/material';
 import { AuthService } from '../../../services/auth.service';
@@ -38,7 +38,10 @@ export class StudentProfileComponent implements OnInit {
   readonly separatorKeysCodes: number[] = [ENTER, COMMA];
   skills: any[] = [];
 
-  constructor(private studentProfile: StudentprofileService, private authService: AuthService, public afStorage: AngularFireStorage, private db: AngularFireDatabase) {
+  constructor(private studentProfile: StudentprofileService,
+              private authService: AuthService,
+              public afStorage: AngularFireStorage,
+              private db: AngularFireDatabase) {
     this.url = '';
     this.show = false;
   }
@@ -66,14 +69,14 @@ export class StudentProfileComponent implements OnInit {
     this.breakpoint = ((event.target as Window).innerWidth <= 400) ? 1 : 3;
   }
 
-  onFileInput(event: Event): void {
-    const target = event.target as HTMLInputElement & EventTarget;
+  onFileInput(onInputEvent: Event): void {
+    const target = onInputEvent.target as HTMLInputElement & EventTarget;
     const file = (target.files || [{}] )[0];
     if (target.files && target.files[0]) {
       const reader = new FileReader();
       reader.readAsDataURL(target.files[0]);
-      reader.onload = (event) => {
-        this.url = (event.target as FileReader).result;
+      reader.onload = (onLoadEvent) => {
+        this.url = (onLoadEvent.target as FileReader).result;
       };
       this.file = target.files[0];
       this.disableUpload = false;
@@ -122,7 +125,9 @@ export class StudentProfileComponent implements OnInit {
                 })
             ).subscribe();
           this.uploadPercent.subscribe((value) => {
-          this.progressBarValue = value!.toFixed(2);
+            if (value) {
+              this.progressBarValue = value.toFixed(2);
+            }
       });
     }
   }

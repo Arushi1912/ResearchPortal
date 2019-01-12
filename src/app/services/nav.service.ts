@@ -1,6 +1,6 @@
-import {EventEmitter, Injectable} from '@angular/core';
-import {Event, NavigationEnd, Router} from '@angular/router';
-import {BehaviorSubject} from 'rxjs';
+import { Injectable } from '@angular/core';
+import { Event, NavigationEnd, Router } from '@angular/router';
+import { BehaviorSubject } from 'rxjs';
 
 @Injectable()
 export class NavService {
@@ -10,10 +10,10 @@ export class NavService {
   screenWidth: number;
 
   constructor(private router: Router) {
-  	this.screenWidth = window.innerWidth;
+    this.screenWidth = window.innerWidth;
     window.onresize = () => {
-    	this.screenWidth = window.innerWidth;
-  	};
+      this.screenWidth = window.innerWidth;
+    };
     this.router.events.subscribe((event: Event) => {
       if (event instanceof NavigationEnd) {
         this.currentUrl.next(event.urlAfterRedirects);
@@ -22,7 +22,7 @@ export class NavService {
   }
 
   public closeNav() {
-  	console.log(this.appDrawer);
+    console.log(this.appDrawer);
     // this.appDrawer.close();
   }
 
@@ -30,9 +30,9 @@ export class NavService {
     this.appDrawer.open();
   }
 
-	public statusNav() {
-		return this.status;
-	}
+  public statusNav() {
+    return this.status;
+  }
 
   public open() {
      this.status = true;
@@ -47,7 +47,7 @@ export class NavService {
   this.status = !this.status;
  }
 
- 	public isMobile() {
- 		return this.screenWidth < 840;
- 	}
+   public isMobile() {
+     return this.screenWidth < 840;
+   }
 }

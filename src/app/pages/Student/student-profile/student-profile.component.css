@@ -1,12 +1,12 @@
 .mat-elevation-z8{
-	width:100%;
 	margin-bottom: 30px;
+	width: 100%;
 }
 
 .dashboard {
-	width:90%;
-	margin-right: auto;
 	margin-left: auto;
+	margin-right: auto;
+	width: 90%;
 }
 
 mat-grid-tile {
@@ -29,19 +29,16 @@ table {
 	margin-bottom:30px;
 }
 
-td {
-}
-
 .profilePicture {
-    cursor:pointer;
+	border-radius: 50%;
+	cursor: pointer;
+	height: 200px;
     width: 200px;
-    height: 200px;
-    border-radius: 50%;
 }
 
 .col3 {
-	padding:100px;
-	top:0px;
+	padding: 100px;
+	top: 0;
 }
 
 .skillschips{
@@ -49,10 +46,10 @@ td {
 }
 
 img {
-	border-radius:50%;
-	height:160px;
-	width:160px;
-	margin-bottom:30px;
+	border-radius: 50%;
+	height: 160px;
+	margin-bottom: 30px;
+	width: 160px;
 }
 
 .save {
@@ -62,18 +59,3 @@ img {
 .upload {
 	left:60px;
 }
-
-/*.col2 {
-	padding:100px;
-	min-width:00px;
-	position:absolute;
-	top:20px;
-}*/
-
-/*.dashboard {
-	width: 70%;
-	margin-right: auto;
-	margin-left: auto;
-
-}
-*/

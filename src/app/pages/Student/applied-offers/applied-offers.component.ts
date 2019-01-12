@@ -1,8 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { Router, ActivatedRoute } from '@angular/router';
-import { AppliedOffersService, AO, DEFAULT_AO} from '../../../services/applied-offers.service';
-import { Observable, of, from, zip } from 'rxjs';
-import { map } from 'rxjs/operators';
+import { ActivatedRoute } from '@angular/router';
+import { AppliedOffersService, AO } from '../../../services/applied-offers.service';
 import { DragulaService } from 'ng2-dragula';
 import { MatPaginator, MatTableDataSource, MatSort } from '@angular/material';
 import * as _ from 'lodash';
@@ -15,7 +13,7 @@ import * as _ from 'lodash';
 
 export class AppliedOffersComponent implements OnInit {
   public readonly DRAGULA_GROUP_NAME = 'applied-offers';
-	@ViewChild(MatPaginator) paginator!: MatPaginator;
+  @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
   dataSource: MatTableDataSource<AO>;
   displayedColumns = ['title', 'status', 'name', 'preference'];
@@ -23,20 +21,20 @@ export class AppliedOffersComponent implements OnInit {
   update: AO[] = [];
   disableSave = false;
 
-  constructor(private dragula: DragulaService, private AO: AppliedOffersService, route: ActivatedRoute) {
-    window.addEventListener('touchmove', function() {})
-  	this.dragula.dropModel(this.DRAGULA_GROUP_NAME).subscribe(ret => {
-  	  const targetModel = ret.targetModel;
-  	  targetModel.map((element, index) => {
-  	  	element['preference']['rank'] = index + 1;
-  	  });
-  	  const isEqual = _.isEqual(new Set(targetModel), new Set(this.list));
-  	  this.disableSave = isEqual;
+  constructor(private dragula: DragulaService, private appliedOffersService: AppliedOffersService, route: ActivatedRoute) {
+    window.addEventListener('touchmove', function() {});
+    this.dragula.dropModel(this.DRAGULA_GROUP_NAME).subscribe(ret => {
+      const targetModel = ret.targetModel;
+      targetModel.map((element, index) => {
+        element['preference']['rank'] = index + 1;
+      });
+      const isEqual = _.isEqual(new Set(targetModel), new Set(this.list));
+      this.disableSave = isEqual;
     });
 
     this.dataSource = new MatTableDataSource();
-    this.AO.fetchOffers().subscribe(data => {
-    	data = data.sort((a, b) => (a.preference < b.preference) ? -1 : 1);
+    this.appliedOffersService.fetchOffers().subscribe(data => {
+      data = data.sort((a, b) => (a.preference < b.preference) ? -1 : 1);
       this.dataSource.data = data;
       this.paginator.length = data.length;
       this.list = JSON.parse(JSON.stringify(data));
@@ -44,7 +42,7 @@ export class AppliedOffersComponent implements OnInit {
   }
 
 
-    applyFilter(filterValue: string): void {
+  applyFilter(filterValue: string): void {
     this.dataSource.filter = filterValue.trim().toLowerCase();
   }
 
@@ -66,8 +64,4 @@ export class AppliedOffersComponent implements OnInit {
     this.dataSource.paginator = this.paginator;
     this.dataSource.sort = this.sort;
   }
-
-
-
 }
-

@@ -3,12 +3,12 @@ import { FormControl, Validators, AbstractControl } from '@angular/forms';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DateAdapter, MAT_DATE_FORMATS } from '@angular/material/core';
 import { MatSnackBar } from '@angular/material';
-import { AngularFireDatabase } from 'angularfire2/database';
-import { AngularFireStorage } from 'angularfire2/storage';
+import { AngularFireDatabase } from '@angular/fire/database';
+import { AngularFireStorage } from '@angular/fire/storage';
 import { MatAutocompleteSelectedEvent, MatChipInputEvent, ThemePalette } from '@angular/material';
 import { COMMA, ENTER } from '@angular/cdk/keycodes';
 import { Observable, of } from 'rxjs';
-import { map, startWith, switchMap, filter, first, finalize } from 'rxjs/operators';
+import { map, startWith, switchMap, first, finalize } from 'rxjs/operators';
 import { AuthService } from '../../../services/auth.service';
 import * as moment from 'moment';
 import 'moment/locale/en-gb';
@@ -76,7 +76,12 @@ export class UploadOffersComponent implements OnInit {
     return moment(control.value).isValid() ? null : {'invalidDate': {value: control.value}};
   }
 
-  constructor(adapter: DateAdapter<MomentDateAdapter>, private db: AngularFireDatabase, private authService: AuthService, private storage: AngularFireStorage, public snackBar: MatSnackBar) {
+  constructor(adapter: DateAdapter<MomentDateAdapter>,
+              private db: AngularFireDatabase,
+              private authService: AuthService,
+              private storage: AngularFireStorage,
+              public snackBar: MatSnackBar) {
+
     adapter.setLocale('en-gb');
 
     this.fieldToUID = db.list('branches').snapshotChanges().pipe(
@@ -262,7 +267,7 @@ export class UploadOffersComponent implements OnInit {
               teacherUID: tUID,
               title: this.nameControl.value,
             }).then(oUID => {
-              const path = `offers/${oUID.key}/${this.pdf!.name}`;
+              const path = `offers/${oUID.key}/${(this.pdf as File).name}`;
               const ref = this.storage.ref(path);
                 if (this.pdf) {
                   this.storage.ref(`offers/${oUID.key}/${this.pdf.name}`).put(this.pdf);
@@ -276,7 +281,9 @@ export class UploadOffersComponent implements OnInit {
                       })
                   ).subscribe();
                   this.uploadPercent.subscribe((value) => {
-                  this.progressBarValue = value!.toFixed(2);
+                    if (value) {
+                      this.progressBarValue = value.toFixed(2);
+                    }
                 });
                 }
                 // TODO: implement as cloud function

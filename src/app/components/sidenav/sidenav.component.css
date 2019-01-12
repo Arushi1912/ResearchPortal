@@ -3,9 +3,9 @@ mat-sidenav-container {
 }
 
 mat-toolbar {
+  overflow-x: auto;
   position: relative;
   z-index: 10;
-  overflow-x: auto;
 }
 
 mat-toolbar-row {
@@ -23,4 +23,3 @@ mat-toolbar-row {
 .sidenav {
 	background-color: #6a57b7;
 }
-
