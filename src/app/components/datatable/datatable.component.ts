@@ -5,7 +5,7 @@ import { AuthService } from '../../services/auth.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { DetailOfferComponent } from '../detail-offer/detail-offer.component';
 import { Observable, of, from, zip, BehaviorSubject } from 'rxjs';
-import { map, first } from 'rxjs/operators';
+import { map, first, flatMap} from 'rxjs/operators';
 import { MatDialog, MatDialogConfig } from '@angular/material';
 import { AngularFireDatabase } from '@angular/fire/database';
 import { MatPaginator, MatTableDataSource, MatSort } from '@angular/material';
@@ -21,7 +21,6 @@ const TEACHER_COLUMNS = ['title', 'branch', 'duration', 'prerequisites', 'positi
 })
 export class DatatableComponent implements OnInit {
   public offers$: Observable<IOffer[] | null> = of(null);
- // displayedColumns = ['title', 'branch', 'duration', 'prerequisites', 'positions'];
   offerKeyValues: Map<string, IOffer> = new Map();
   dataSource!: MatTableDataSource<IOffer>;
   branch: Observable<string>;
@@ -39,9 +38,8 @@ export class DatatableComponent implements OnInit {
   constructor(public db: AngularFireDatabase,private Offers: OffersService, private auth: AuthService, public dialog: MatDialog, route: ActivatedRoute, teacherProfile: TeacherprofileService) {
     this.teacherhead = this.auth.teacherhead;
     this.branch = route.queryParams.pipe( map(params => params['branch']) );
-    const department$ = teacherProfile.fetchBranch();
-    this.fetchOfferKeys(this.branch,department$)
-   // this.auth.teacherhead.pipe(map(teacherhead=> teacherhead? this.fetchOfferKeys(department$) : this.fetchOfferKeys()))
+    const department$ = this.auth.teacherhead.pipe(flatMap(teacherhead => teacherhead? teacherProfile.fetchBranch() : []));
+    this.auth.teacherhead.subscribe(teacherhead => teacherhead? this.fetchOfferKeys(this.branch,department$) : this.fetchOfferKeys(this.branch));
     this.displayedColumns = this.auth.teacherhead.pipe(map(teacherhead => teacherhead? TEACHER_COLUMNS : STUDENT_COLUMNS));
   }
 
@@ -50,8 +48,6 @@ export class DatatableComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    // this.dataSource.paginator = this.paginator;
-    // this.dataSource.sort = this.sort;
   }
 
   objectKeys(branch: string) {
@@ -72,14 +68,13 @@ export class DatatableComponent implements OnInit {
     this.statusUpdates$.next(updateMap(this.statusUpdates$.getValue(), uid, newStatus));
   }
 
-  approveOffers(){
+  approveOffers() {
     let confirm=window.confirm('Are you sure you want to approve these offers?');
     if(confirm)
       this.updateDB();
   }
 
   updateDB() {
-    console.log('updating DB..')
     this.statusUpdates$.pipe(first(),map(status => Array.from(status.entries()).map(([ouid, verify]) => ({
                                               [`offers/${ouid}/verified`]: verify
                                             })).reduce((acc, curr) => ({...acc, ...curr}),{}))).subscribe(x=> this.db.object('/').update(x));
@@ -89,7 +84,6 @@ export class DatatableComponent implements OnInit {
     this.Offers.fetchOffers(department).subscribe(actions => {
       this.offerKeyValues.clear();
       actions.forEach(action => {
-        console.log('action')
         const value = action.payload.val() || DEFAULT_OFFER;
         const id = action.payload.key;
         value['_id'] = id;
