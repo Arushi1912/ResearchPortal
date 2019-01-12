@@ -36,7 +36,6 @@ export class TeacherDashboardComponent implements OnInit {
   }
 
   applyFilter(filterValue: string): void {
-    console.log(this.dataSource);
     this.dataSource.filter = filterValue.trim().toLowerCase();
   }
 

@@ -312,7 +312,6 @@ export class UploadOffersComponent implements OnInit {
         [`offers/${offerID}/pdf`]: x
         };
       this.db.object(`/`).update(updates);
-      console.log(updates);
       });
   }
 
