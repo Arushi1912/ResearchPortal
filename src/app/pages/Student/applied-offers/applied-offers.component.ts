@@ -62,7 +62,7 @@ export class AppliedOffersComponent implements OnInit {
           obj[`users/${suid}/my_offers/${element._id}/rank`] = element.preference['rank'];
       } );    
     })
-    this.db.object(`/`).update(obj).then(x=> this.openSnackBar('Updated successfully!', 'Close'););
+    this.db.object(`/`).update(obj).then(x=> this.openSnackBar('Updated successfully!', 'Close'));
     
   }
 
