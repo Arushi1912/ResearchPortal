@@ -141,4 +141,8 @@ export class SidenavComponent  implements OnInit, AfterViewInit {
     return this.navService.isMobile();
   }
 
+  toggle() {
+    this.navService.toggle();
+  }
+
 }
