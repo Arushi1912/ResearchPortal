@@ -35,16 +35,15 @@ export class DatatableComponent implements OnInit {
     return this.offerKeyValues.size;
   }
 
-  constructor(public db: AngularFireDatabase,private Offers: OffersService, private auth: AuthService, public dialog: MatDialog, route: ActivatedRoute, teacherProfile: TeacherprofileService) {
+  constructor(public db: AngularFireDatabase, private Offers: OffersService, private auth: AuthService, public dialog: MatDialog, route: ActivatedRoute, teacherProfile: TeacherprofileService) {
     this.teacherhead = this.auth.teacherhead;
     this.branch = route.queryParams.pipe( map(params => params['branch']) );
-    const department$ = this.auth.teacherhead.pipe(flatMap(teacherhead => teacherhead? teacherProfile.fetchBranch() : []));
-    this.auth.teacherhead.subscribe(teacherhead => teacherhead? this.fetchOfferKeys(this.branch,department$) : this.fetchOfferKeys(this.branch));
-    this.displayedColumns = this.auth.teacherhead.pipe(map(teacherhead => teacherhead? TEACHER_COLUMNS : STUDENT_COLUMNS));
+    const department$ = this.auth.teacherhead.pipe(flatMap(teacherhead => teacherhead ? teacherProfile.fetchBranch() : []));
+    this.auth.teacherhead.subscribe(teacherhead => teacherhead ? this.fetchOfferKeys(this.branch, department$) : this.fetchOfferKeys(this.branch));
+    this.displayedColumns = this.auth.teacherhead.pipe(map(teacherhead => teacherhead ? TEACHER_COLUMNS : STUDENT_COLUMNS));
   }
 
   applyFilter(filterValue: string): void {
-    console.table(this.dataSource.data);
     this.dataSource.filter = filterValue.trim().toLowerCase();
   }
 
@@ -58,7 +57,7 @@ export class DatatableComponent implements OnInit {
   showPDF(url: string): void {
     window.open(url);
   }
-  
+
   statusUpdate(uid: string, newStatus: boolean): void {
     const updateMap = <K, V>(oldMap: Map<K, V>, key: K, value: V) => {
       if (oldMap.delete(key)) {
@@ -70,18 +69,19 @@ export class DatatableComponent implements OnInit {
   }
 
   approveOffers() {
-    let confirm=window.confirm('Are you sure you want to approve these offers?');
-    if(confirm)
+    const confirm = window.confirm('Are you sure you want to approve these offers?');
+    if (confirm) {
       this.updateDB();
+    }
   }
 
   updateDB() {
-    this.statusUpdates$.pipe(first(),map(status => Array.from(status.entries()).map(([ouid, verify]) => ({
+    this.statusUpdates$.pipe(first(), map(status => Array.from(status.entries()).map(([ouid, verify]) => ({
                                               [`offers/${ouid}/verified`]: verify
-                                            })).reduce((acc, curr) => ({...acc, ...curr}),{}))).subscribe(x=> this.db.object('/').update(x));
+                                            })).reduce((acc, curr) => ({...acc, ...curr}), {}))).subscribe(x => this.db.object('/').update(x));
   }
 
-  private fetchOfferKeys(branch: Observable<string>,department?: Observable<string>) {
+  private fetchOfferKeys(branch: Observable<string>, department?: Observable<string>) {
     this.Offers.fetchOffers(department).subscribe(actions => {
       this.offerKeyValues.clear();
       actions.forEach(action => {

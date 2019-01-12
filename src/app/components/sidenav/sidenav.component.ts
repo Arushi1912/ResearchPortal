@@ -118,14 +118,14 @@ export class SidenavComponent  implements OnInit, AfterViewInit {
 
   ngOnInit() {
     this.navItems = this.auth.userType.pipe(map(userType => {
-      switch(userType) {
+      switch (userType) {
                     case 1:  return STUDENT_ENTRIES;
                     case 2:  return TEACHER_ENTRIES;
                     case 3:  return TEACHER_ENTRIES_HEAD;
                     case 4:  return ADMIN_ENTRIES;
-                    default: return null
+                    default: return null;
                   }
-    }))
+    }));
    // this.navItems = this.auth.role.pipe(map(isStudent => isStudent ? STUDENT_ENTRIES : TEACHER_ENTRIES));
   }
 
