@@ -5,6 +5,7 @@ import { AuthService } from '../../../services/auth.service';
 import { DragulaService } from 'ng2-dragula';
 import { MatPaginator, MatTableDataSource, MatSort } from '@angular/material';
 import { AngularFireDatabase } from '@angular/fire/database';
+import { MatSnackBar } from '@angular/material';
 import * as _ from 'lodash';
 
 @Component({
@@ -23,7 +24,7 @@ export class AppliedOffersComponent implements OnInit {
   update: AO[] = [];
   disableSave = false;
 
-  constructor(private dragula: DragulaService, private db: AngularFireDatabase, private auth: AuthService, private appliedOffersService: AppliedOffersService, route: ActivatedRoute) {
+  constructor(private dragula: DragulaService, private db: AngularFireDatabase, private auth: AuthService, private appliedOffersService: AppliedOffersService, route: ActivatedRoute, public snackBar: MatSnackBar) {
     window.addEventListener('touchmove', function() {});
     this.dragula.dropModel(this.DRAGULA_GROUP_NAME).subscribe(ret => {
       const targetModel = ret.targetModel;
@@ -48,6 +49,12 @@ export class AppliedOffersComponent implements OnInit {
     this.dataSource.filter = filterValue.trim().toLowerCase();
   }
 
+  openSnackBar(message: string, action: string) {
+    this.snackBar.open(message, action, {
+      duration: 2000,
+    });
+  }
+
   saveChanges(): void {
     const obj:{[key: string]: any} = {};
     this.auth.uid.subscribe(suid => {
@@ -55,7 +62,7 @@ export class AppliedOffersComponent implements OnInit {
           obj[`users/${suid}/my_offers/${element._id}/rank`] = element.preference['rank'];
       } );    
     })
-    this.db.object(`/`).update(obj);
+    this.db.object(`/`).update(obj).then(x=> this.openSnackBar('Updated successfully!', 'Close'););
     
   }
 
