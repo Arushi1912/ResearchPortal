@@ -9,7 +9,9 @@ export interface AO {
   status: string | null;
   name: string | null;
   _id: string | null;
-  preference: number | null;
+  preference: {
+    rank: number | string;
+  }
 
 }
 
@@ -18,7 +20,9 @@ export const DEFAULT_AO: AO = {
   status: '',
   name: '',
   _id: '',
-  preference: 0
+  preference: {
+    rank: '-'
+  }
 };
 
 
