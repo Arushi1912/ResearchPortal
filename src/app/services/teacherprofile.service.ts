@@ -38,7 +38,7 @@ export class TeacherprofileService {
   }
 
   updateProfilePic() {
-    console.log('updating');
+    
   }
 }
 

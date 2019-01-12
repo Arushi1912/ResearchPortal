@@ -34,7 +34,6 @@ export class StudentprofileService {
   }
 
   updateProfilePic() {
-    console.log('updating');
   }
 }
 

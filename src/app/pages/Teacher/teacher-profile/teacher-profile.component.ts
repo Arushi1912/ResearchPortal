@@ -116,7 +116,6 @@ export class TeacherProfileComponent implements OnInit {
   uploadPicture(sUID: any) {
    const path = `users/students/${sUID}/photoURL`;
    const ref = this.afStorage.ref(path);
-   console.log(this.file);
      if (this.file) {
            const task = ref.put(this.file);
            this.uploadPercent = task.percentageChanges();

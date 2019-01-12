@@ -30,7 +30,6 @@ export class AppliedOffersService {
   appliedOffers: Observable<AO[]> = of([]); // {status:string, title:string}[]
 
   constructor(private db: AngularFireDatabase,  private auth: AuthService) {
-    console.log('hey!');
   }
 
   fetchOffers() {
