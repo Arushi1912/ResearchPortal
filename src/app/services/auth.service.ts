@@ -3,8 +3,8 @@ import { AngularFireAuth  } from '@angular/fire/auth';
 import { AngularFireDatabase } from '@angular/fire/database';
 import * as firebase from 'firebase/app';
 import { Router } from '@angular/router';
-import { Observable, of, BehaviorSubject, Subscription, zip } from 'rxjs';
-import { map, switchMap } from 'rxjs/operators';
+import { Observable, of, BehaviorSubject, Subscription, zip, from, ReplaySubject } from 'rxjs';
+import { map, switchMap, flatMap } from 'rxjs/operators';
 
 export enum UserType {
   Anonymous, Student, Teacher, TeacherHead, Admin
@@ -14,7 +14,7 @@ export enum UserType {
   providedIn: 'root'
 })
 export class AuthService implements OnDestroy {
-  userType = new BehaviorSubject(UserType.Anonymous);
+  userType = new ReplaySubject<UserType>(1);
   subscription = new Subscription();
   uid = new BehaviorSubject<string | null>(null);
 
@@ -59,6 +59,7 @@ export class AuthService implements OnDestroy {
                     case 'Teacher':     return UserType.Teacher
                     case 'TeacherHead': return UserType.TeacherHead
                     case 'Admin':       return UserType.Admin
+                    default:            return UserType.Anonymous
                   }
                  } ));
       } else {
@@ -70,8 +71,8 @@ export class AuthService implements OnDestroy {
   }
 
   guardHelper(url: string, ...allow: Observable<boolean>[]): Observable<boolean> {
-    return zip(...allow).pipe(map(isAllowed => {
-      return isAllowed.some(Boolean) ? true :  this.router.navigate(['login'], { queryParams: {redirectURL: url} });
+    return zip(...allow).pipe(flatMap(isAllowed => {
+      return isAllowed.some(Boolean) ? of(true) :  from(this.router.navigate(['login'], { queryParams: {redirectURL: url} }));
 
     }));
   }
