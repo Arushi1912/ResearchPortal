@@ -3,8 +3,8 @@ import { AngularFireAuth  } from 'angularfire2/auth';
 import { AngularFireDatabase } from 'angularfire2/database';
 import { AuthService } from './auth.service';
 import { Router } from '@angular/router';
-import { Observable, of } from 'rxjs';
-import { map, flatMap, tap } from 'rxjs/operators';
+import { Observable, of, zip } from 'rxjs';
+import { map, flatMap, tap, first} from 'rxjs/operators';
 
 export interface IOffer {
   title: string;
@@ -61,5 +61,13 @@ export class OffersService {
    return param$.pipe(flatMap(param => this.db.list<IOffer>('offers', ref => ref.orderByChild(`branch/${param}`).equalTo(true)
     ).snapshotChanges().pipe(map(actions => actions.filter(action => !action.payload.val()!.verified)))), tap(x => console.log(x.map(y => y.payload.val()))));
 }
+  checkPreviouslyEnroll(OUID$: any) {
+    console.log('in here')
+
+    return zip(this.auth.uid,OUID$).pipe(flatMap(([SUID,OUID]) => 
+      this.db.object(`users/${SUID}/my_offers/${OUID}`).valueChanges()
+    ));
+
+  }
 
 }
