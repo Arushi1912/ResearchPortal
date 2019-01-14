@@ -5,8 +5,10 @@
 	    <app-file-upload (fileSelected)="fileSelected($event)"></app-file-upload>
 	     <mat-progress-bar *ngIf="setProgressBar" [mode]="mode" [value]="progressBarValue"></mat-progress-bar>
 	     <br>
-	    <button mat-raised-button color="primary" style="float:right" (click)="submit()"> Enroll </button> 
-	   
+	     <div class="has-enrolled" *ngIf="previouslyEnrolled | async"> 
+				Looks like you have already enrolled to this offer. Good luck!
+	 		</div>
+	    <button [disabled]="(previouslyEnrolled | async)" mat-raised-button color="primary" style="float:right" (click)="submit()"> Enroll </button> 
 	 </div>
 		 <br><br>
 			<div *ngIf="isLoaded" style="text-align: center;" class="project">
@@ -31,7 +33,7 @@
 		<div class="enroll-icon">
 			<img src="./assets/images/upload.svg" alt="Enrolled">
 		</div>
-		 Congratulations! You have successfully enrolled to offer {{ title$ }}. 
+		 Congratulations! You have successfully enrolled to offer "{{ title$ | async }}". 
 		 You can try looking up other offers or set your preferences here.
 		 <div> 
 			 <button mat-raised-button color="primary" style="float:left" (click)="router.navigate(['student/dashboard'])"> View Offers </button>
