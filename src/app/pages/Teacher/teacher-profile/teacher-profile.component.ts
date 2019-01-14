@@ -49,7 +49,7 @@ export class TeacherProfileComponent implements OnInit {
 
   ngOnInit() {
     const interests$ = this.teacherprofile.fetchInterests().pipe(map(x => x ? Object.keys(x).map(y => ({'name': y})) : null));
-    interests$.subscribe(x => x ? x.forEach(y => this.interests.push(y)) : null);
+    interests$.subscribe(x => {this.interests = []; x ? x.forEach(y => this.interests.push(y)) : null});
     this.fetchProfilePicture();
     this.teacherprofile.fetchData().pipe(
       map(data => Object.keys(data).map(key => ({name: key, symbol: data[key]}))))
@@ -151,7 +151,6 @@ export class TeacherProfileComponent implements OnInit {
         [`users/${sUID}/interests`]: obj
       };
       this.db.object(`/`).update(updates);
-      this.interests = [];
     });
   }
 }
