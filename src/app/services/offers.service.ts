@@ -61,11 +61,9 @@ export class OffersService {
    return param$.pipe(flatMap(param => this.db.list<IOffer>('offers', ref => ref.orderByChild(`branch/${param}`).equalTo(true)
     ).snapshotChanges().pipe(map(actions => actions.filter(action => !action.payload.val()!.verified)))), tap(x => console.log(x.map(y => y.payload.val()))));
 }
-  checkPreviouslyEnroll(OUID$: any) {
-    console.log('in here')
-
-    return zip(this.auth.uid,OUID$).pipe(flatMap(([SUID,OUID]) => 
-      this.db.object(`users/${SUID}/my_offers/${OUID}`).valueChanges()
+  checkPreviouslyEnroll(OUID$: Observable<string | null>) {
+    return zip(this.auth.uid, OUID$).pipe(flatMap(([suid, ouid]) => 
+      this.db.object(`users/${suid}/my_offers/${ouid}`).valueChanges()
     ));
 
   }
