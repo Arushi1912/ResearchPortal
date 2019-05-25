@@ -1,8 +1,11 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { AngularFireDatabase } from '@angular/fire/database';
 import { AppliedOffersService, AO } from '../../../services/applied-offers.service';
 import { DragulaService } from 'ng2-dragula';
 import { MatPaginator, MatTableDataSource, MatSort } from '@angular/material';
+import { map, flatMap, pluck, filter, tap, startWith, first } from 'rxjs/operators';
+import { AuthService } from '../../../services/auth.service';
 import * as _ from 'lodash';
 
 @Component({
@@ -21,7 +24,8 @@ export class AppliedOffersComponent implements OnInit {
   update: AO[] = [];
   disableSave = false;
 
-  constructor(private dragula: DragulaService, private appliedOffersService: AppliedOffersService, route: ActivatedRoute) {
+  constructor(private authService: AuthService, private dragula: DragulaService, private appliedOffersService: AppliedOffersService, 
+              route: ActivatedRoute, private db: AngularFireDatabase) {
     window.addEventListener('touchmove', function() {});
     this.dragula.dropModel(this.DRAGULA_GROUP_NAME).subscribe(ret => {
       const targetModel = ret.targetModel;
@@ -29,12 +33,13 @@ export class AppliedOffersComponent implements OnInit {
         element['preference']['rank'] = index + 1;
       });
       const isEqual = _.isEqual(new Set(targetModel), new Set(this.list));
+      this.update = targetModel
       this.disableSave = isEqual;
     });
 
     this.dataSource = new MatTableDataSource();
     this.appliedOffersService.fetchOffers().subscribe(data => {
-      data = data.sort((a, b) => (a.preference < b.preference) ? -1 : 1);
+      data = data.sort((a, b) => (a['preference']['rank'] < b['preference']['rank']) ? -1 : 1);
       this.dataSource.data = data;
       this.paginator.length = data.length;
       this.list = JSON.parse(JSON.stringify(data));
@@ -47,18 +52,24 @@ export class AppliedOffersComponent implements OnInit {
   }
 
    saveChanges(): void {
-    // const uid$ = this.activatedRoute.queryParams.pipe(map(params => params['uid']));
-    // const dbUpdate$ = uid$.pipe(map(ouid => {
-    //   const obj:{[key: string]: any} = {};
-    //   this.update.forEach((status, suid) => {
-    //     obj[`offers/${ouid}/status/students/${suid}/status`] = status;
-    //     obj[`students/${suid}/my_offers/${ouid}`] = status;
-    //   });
-    //   return obj;
-    // }));
-
-    // dbUpdate$.subscribe(dbUpdate => this.db.object('/').update(dbUpdate).then(_ => this.update.clear()));
+    const obj2 = {};
+    this.update.forEach(x => {
+      let id = x['_id'];
+      let obj = {
+        [`${id}`] : x['preference']
+      }
+      Object.assign(obj2, obj);
+    })
+    this.authService.uid.subscribe(sUID => this.updateDB(sUID, obj2));
   }
+
+  updateDB(sUID: any, obj: any) {
+    const updates = {
+        [`users/${sUID}/my_offers`]: obj
+        };
+      this.db.object(`/`).update(updates);
+  }
+
 
    ngOnInit() {
     this.dataSource.paginator = this.paginator;
