@@ -1,6 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { AppliedOffersService, AO } from '../../../services/applied-offers.service';
+import { NavService } from '../../../services/nav.service';
 import { DragulaService } from 'ng2-dragula';
 import { MatPaginator, MatTableDataSource, MatSort } from '@angular/material';
 import * as _ from 'lodash';
@@ -16,12 +17,17 @@ export class AppliedOffersComponent implements OnInit {
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
   dataSource: MatTableDataSource<AO>;
-  displayedColumns = ['title', 'status', 'name', 'preference'];
   list: AO[] = [];
   update: AO[] = [];
   disableSave = false;
 
-  constructor(private dragula: DragulaService, private appliedOffersService: AppliedOffersService, route: ActivatedRoute) {
+  get displayedColumns() {
+   let temp = this.navService.isMobile() ? ['title', 'status', 'preference'] : ['title', 'status', 'name', 'preference'];
+   return temp
+  }
+
+  constructor(private dragula: DragulaService, private appliedOffersService: AppliedOffersService, 
+              private navService: NavService, route: ActivatedRoute) {
     window.addEventListener('touchmove', function() {});
     this.dragula.dropModel(this.DRAGULA_GROUP_NAME).subscribe(ret => {
       const targetModel = ret.targetModel;
