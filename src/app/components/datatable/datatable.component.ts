@@ -6,6 +6,7 @@ import { Observable, of, from, zip } from 'rxjs';
 import { map, pluck } from 'rxjs/operators';
 import {MatDialog, MatDialogConfig} from '@angular/material';
 import {MatPaginator, MatTableDataSource, MatSort} from '@angular/material';
+import { NavService } from '../../services/nav.service';
 // interface for offers
 
 @Component({
@@ -15,7 +16,7 @@ import {MatPaginator, MatTableDataSource, MatSort} from '@angular/material';
 })
 export class DatatableComponent implements OnInit {
   public offers$: Observable<IOffer[] | null> = of(null);
-  displayedColumns = ['title', 'branch', 'duration', 'prerequisites', 'positions'];
+  //displayedColumns = ['title', 'branch', 'duration', 'prerequisites', 'positions'];
   offerKeyValues: Map<string, IOffer> = new Map();
   dataSource!: MatTableDataSource<IOffer>;
   branch: Observable<string>;
@@ -28,7 +29,16 @@ export class DatatableComponent implements OnInit {
     return this.offerKeyValues.size;
   }
 
-  constructor(private Offers: OffersService, public dialog: MatDialog, route: ActivatedRoute) {
+  get isMobile() {
+    return this.navService.isMobile();
+  }
+
+  get displayedColumns() {
+   let temp = this.navService.isMobile() ? ['title','duration', 'prerequisites'] : ['title', 'branch', 'duration', 'prerequisites', 'positions'];
+   return temp
+  }
+
+  constructor(private Offers: OffersService, public dialog: MatDialog, route: ActivatedRoute, private navService: NavService) {
     this.branch = route.queryParams.pipe( pluck('branch') );
     this.fetchOfferKeys(this.branch);
   }

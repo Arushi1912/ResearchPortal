@@ -2,6 +2,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { AngularFireDatabase } from '@angular/fire/database';
 import { AppliedOffersService, AO } from '../../../services/applied-offers.service';
+import { NavService } from '../../../services/nav.service';
 import { DragulaService } from 'ng2-dragula';
 import { MatPaginator, MatTableDataSource, MatSort } from '@angular/material';
 import { map, flatMap, pluck, filter, tap, startWith, first } from 'rxjs/operators';
@@ -19,10 +20,14 @@ export class AppliedOffersComponent implements OnInit {
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
   dataSource: MatTableDataSource<AO>;
-  displayedColumns = ['title', 'status', 'name', 'preference'];
   list: AO[] = [];
   update: AO[] = [];
   disableSave = false;
+
+  get displayedColumns() {
+   let temp = this.navService.isMobile() ? ['title', 'status', 'preference'] : ['title', 'status', 'name', 'preference'];
+   return temp
+  }
 
   constructor(private authService: AuthService, private dragula: DragulaService, private appliedOffersService: AppliedOffersService, 
               route: ActivatedRoute, private db: AngularFireDatabase) {
