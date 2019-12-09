@@ -80,6 +80,7 @@ import { SidenavComponent } from './components/sidenav/sidenav.component';
 import { FileUploadComponent } from './components/file-upload/file-upload.component';
 import { PasswordContainerComponent } from './components/password-container/password-container.component';
 import { MenuListItemComponent } from './components/sidenav/menu-list-item/menu-list-item.component';
+import { ApproveOffersComponent } from './pages/Teacher/approve-offers/approve-offers.component';
 
 
 
@@ -107,6 +108,7 @@ import { MenuListItemComponent } from './components/sidenav/menu-list-item/menu-
     FileUploadComponent,
     PasswordContainerComponent,
     MenuListItemComponent,
+    ApproveOffersComponent
   ],
   imports: [
     BrowserModule,

@@ -27,7 +27,7 @@ export class EnrollOfferComponent implements OnInit {
   progressBarValue = '';
   setProgressBar = false;
   hasEnrolled = false;
-
+  previouslyEnrolled: Observable<boolean>;
   constructor(public afStorage: AngularFireStorage,
               route: ActivatedRoute,
               offersService: OffersService,
@@ -40,6 +40,9 @@ export class EnrollOfferComponent implements OnInit {
     // this.pdfSrc = zip(this.uid$, name$).pipe(
     //   switchMap(zval => from(afStorage.ref(`offers/${zval[0]}/${zval[1]}`).getDownloadURL()) )
     //   );
+    this.previouslyEnrolled = offersService.checkPreviouslyEnroll(this.uid$).pipe(map(x => x? true : false));
+    console.log(this.previouslyEnrolled)
+    
     this.pdfSrc = name$;
     this.pdfSrc.subscribe(url => console.log(url) );
   }

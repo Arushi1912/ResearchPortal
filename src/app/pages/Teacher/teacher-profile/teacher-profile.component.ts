@@ -48,8 +48,8 @@ export class TeacherProfileComponent implements OnInit {
   }
 
   ngOnInit() {
-    const interests$ = this.teacherprofile.fetchInterests().pipe(map(x => Object.keys(x).map(y => ({'name': y}))));
-    interests$.subscribe(x => x.forEach(y => this.interests.push(y)));
+    const interests$ = this.teacherprofile.fetchInterests().pipe(map(x => x ? Object.keys(x).map(y => ({'name': y})) : null));
+    interests$.subscribe(x => x ? x.forEach(y => this.interests.push(y)) : null);
     this.fetchProfilePicture();
     this.teacherprofile.fetchData().pipe(
       map(data => Object.keys(data).map(key => ({name: key, symbol: data[key]}))))
@@ -116,7 +116,6 @@ export class TeacherProfileComponent implements OnInit {
   uploadPicture(sUID: any) {
    const path = `users/students/${sUID}/photoURL`;
    const ref = this.afStorage.ref(path);
-   console.log(this.file);
      if (this.file) {
            const task = ref.put(this.file);
            this.uploadPercent = task.percentageChanges();
