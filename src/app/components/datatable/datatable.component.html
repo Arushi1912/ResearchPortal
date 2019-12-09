@@ -7,29 +7,29 @@
 		<!-- Title Column -->
 	  <ng-container matColumnDef="title">
 	    <mat-header-cell *matHeaderCellDef mat-sort-header> Title </mat-header-cell>
-	    <mat-cell *matCellDef="let element"> <span class="mobile-label"> Title: </span>  {{element.title }} </mat-cell>
+	    <mat-cell *matCellDef="let element"> {{element.title }} </mat-cell>
 	  </ng-container>
 	<!-- 	  Departments Column -->
 	  <ng-container matColumnDef="branch">
 	    <mat-header-cell *matHeaderCellDef> Department </mat-header-cell>
-	    <mat-cell *matCellDef="let element"> <span class="mobile-label"> Branch: </span>
-	    		<mat-label *ngFor="let branch of objectKeys(element.branch)">{{branch}} <br> </mat-label>
+	    <mat-cell *matCellDef="let element"> 
+	    		<mat-label *ngFor="let branch of objectKeys(element.branch)"> {{branch + '&nbsp;' }} </mat-label>
 	    </mat-cell>
 	  </ng-container>
 	  <!-- Duration Column -->
 	   <ng-container matColumnDef="duration">
-	    <mat-header-cell *matHeaderCellDef mat-sort-header> Duration (in weeks) </mat-header-cell>
-	    <mat-cell *matCellDef="let element"> <span class="mobile-label"> Duration: </span>{{element.duration}} </mat-cell>
+	    <mat-header-cell *matHeaderCellDef mat-sort-header> Duration</mat-header-cell>
+	    <mat-cell *matCellDef="let element"> {{element.duration}} </mat-cell>
 	  </ng-container>	
 		<!-- 	Prerequisites -->
 	   <ng-container matColumnDef="prerequisites">
 	    <mat-header-cell *matHeaderCellDef> Prerequisites  </mat-header-cell>
-	    <mat-cell *matCellDef="let element"> <span class="mobile-label"> Prerequisites </span>{{element.prerequisites}} </mat-cell>
+	    <mat-cell *matCellDef="let element"> {{element.prerequisites}} </mat-cell>
 	  </ng-container>
 	  <!-- Positions -->
 	  <ng-container matColumnDef="positions">
 	  	 <mat-header-cell *matHeaderCellDef mat-sort-header> Positions </mat-header-cell>
-	  	 <mat-cell *matCellDef="let element"> <span class="mobile-label"> Positions </span>{{element.positions}} </mat-cell>
+	  	 <mat-cell *matCellDef="let element"> {{element.positions}} </mat-cell>
 	  </ng-container>
 	  <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
 	  <mat-row *matRowDef="let row; columns: displayedColumns;" (click)="openDialog(row._id)"></mat-row>
